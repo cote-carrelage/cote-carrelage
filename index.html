@@ -455,6 +455,37 @@ label.mrow{display:flex!important;align-items:center!important;margin:0!importan
  .hello{padding-top:6px!important;margin-top:0!important}body.home #main>.colrow{display:none!important}.pahide{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
 }
 #sbox{position:relative}#sugg{position:absolute;left:0;right:0;top:100%;margin-top:6px;max-height:min(60vh,460px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:30;padding:4px}#sugg .sgh{font-size:12px;color:var(--ink2);padding:6px 10px}#sugg button{display:flex;width:100%;align-items:baseline;gap:8px;border:0;background:none;text-align:left;padding:9px 10px;border-radius:10px;font-size:15px;cursor:pointer;color:inherit}#sugg button:hover,#sugg button:focus{background:var(--bg)}#sugg small{color:var(--ink2);font-size:12px}#sugg span{margin-left:auto;color:var(--ink3);font-size:12px}
+/* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) */
+html{-webkit-text-size-adjust:100%}
+button,a,.row,.mrow,.sitem,label{-webkit-tap-highlight-color:transparent}
+.btn,.btn2,.fbtn,.mrow,.tabbar button,.remc,.go,.sendb,.ibtn{transition:transform .12s ease,opacity .12s ease,background-color .15s ease}
+.btn:active,.btn2:active,.fbtn:active,.remc:active,.go:active,.sendb:active,.ibtn:active{transform:scale(.96);opacity:.85}
+.mrow:active{background:rgba(127,127,127,.12)!important}
+.tabbar button:active{transform:scale(.9)}
+/* iPhone : pas de zoom automatique quand on touche un champ */
+@media (hover:none) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:max(16px,1em)}}
+/* entrée douce des pages */
+#main.pgin{animation:pgin .2s ease-out}
+@keyframes pgin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#main.pgback{animation:pgback .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes pgback{from{opacity:.55;transform:translateX(-28%)}to{opacity:1;transform:none}}
+/* retour par balayage depuis le bord gauche */
+body.edgesw{overflow-x:hidden}
+body.edgesw #main{box-shadow:-12px 0 24px rgba(0,0,0,.12);will-change:transform}
+#edgeshade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:15;display:none}
+body.edgesw #edgeshade{display:block}
+/* suppression par balayage */
+body.rowsw{overflow-x:hidden}
+.swd{position:relative;will-change:transform;touch-action:pan-y}
+.swd::after{content:"Supprimer";position:absolute;top:0;bottom:0;left:calc(100% + 8px);width:min(70vw,420px);background:#FF3B30;color:#fff;border-radius:14px;display:flex;align-items:center;padding-left:22px;font-weight:600;font-size:15px}
+.swd.swfull::after{padding-left:calc(100% - 140px)}
+.swgone{transition:transform .2s ease,opacity .2s ease,max-height .25s ease .15s,margin .25s ease .15s,padding .25s ease .15s!important;opacity:0;overflow:hidden}
+/* barre « Annuler » */
+#undobar{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:14px;padding:10px 10px 10px 16px;display:flex;gap:14px;align-items:center;font-size:14px;z-index:210;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:calc(100vw - 24px)}
+#undobar.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#undobar button{border:0;background:rgba(255,255,255,.16);color:#FFD60A;font-weight:600;padding:7px 12px;border-radius:10px;cursor:pointer}
+@media (prefers-color-scheme:dark){#undobar{background:#2C2C2E}}
+/* UX-IOS:END */
 </style>
 </head>
 <body>
@@ -2307,6 +2338,74 @@ document.addEventListener('click',async e=>{
     await buildFile(await newCodes(u,a));toast('Version téléchargée avec les nouveaux codes.')}
 });
 
+/* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) : retour par balayage du bord, bouton Retour du navigateur, suppression par balayage + Annuler, transitions */
+(function(){
+  const $m=()=>document.getElementById('main');
+  const blocked=()=>(typeof GATED!=='undefined'&&GATED)||document.body.classList.contains('present')||document.body.classList.contains('gate');
+  const anim=(el,c)=>{if(!el)return;el.classList.remove('pgin','pgback','swl','swr');void el.offsetWidth;el.classList.add(c);clearTimeout(anim.t);anim.t=setTimeout(()=>el.classList.remove(c),320)};
+  let skipIn=0;
+  /* 2. historique du navigateur : bouton Retour (Android, souris, Alt+←, balayage du pavé tactile) = page précédente de l'appli */
+  if(typeof navRec==='function'&&typeof NAV!=='undefined'){
+    const key=x=>x?(x.tab||x.n||''):'';
+    const nr0=navRec;window.navRec=function(e){const n=NAV.s.length,prev=key(NAV.s[n-1]);const r=nr0.call(this,e);if(!NAV.r){if(NAV.s.length>n){try{history.pushState({cc:NAV.s.length},'');CUR=NAV.s.length}catch(x){}}
+      /* 1. entrée douce quand on change de page (pas à chaque mise à jour de la même page) */
+      if(!skipIn&&key(e)!==prev)requestAnimationFrame(()=>anim($m(),'pgin'))}return r};
+    let CUR=1;try{history.replaceState({cc:1},'')}catch(x){}
+    let viaSwipe=0;
+    window.ccBack=function(fromSwipe){viaSwipe=fromSwipe?1:0;if(history.state&&history.state.cc>1){history.back();return true}const ok=navBack();if(ok&&!fromSwipe){skipIn=1;anim($m(),'pgback');skipIn=0}return ok};
+    addEventListener('popstate',ev=>{const c=(ev.state&&ev.state.cc)||1,fwd=c>CUR;CUR=c;if(blocked()){viaSwipe=0;return}skipIn=1;let ok=false;try{ok=fwd?navFwd():navBack()}finally{skipIn=0}
+      if(ok){const M=$m();if(viaSwipe){M.style.transition='none';M.style.transform='translateX(-28%)';M.style.opacity='.55';void M.offsetWidth;M.style.transition='transform .24s cubic-bezier(.2,.8,.2,1),opacity .24s';M.style.transform='';M.style.opacity='';setTimeout(()=>{M.style.transition=''},300)}else anim(M,fwd?'pgin':'pgback')}
+      viaSwipe=0});
+  }
+  /* 3. retour par balayage depuis le bord gauche (la page suit le doigt, comme sur iPhone) */
+  const shade=document.createElement('div');shade.id='edgeshade';document.body.appendChild(shade);
+  let E=null;
+  addEventListener('touchstart',e=>{E=null;if(e.touches.length!==1||blocked())return;const p=e.touches[0];
+    if(p.clientX>24||!(typeof NAV!=='undefined'&&NAV.s.length>1))return;const t=e.target;if(t.closest&&t.closest('input,textarea,select,#side,.tabbar'))return;
+    E={sx:p.clientX,sy:p.clientY,t:Date.now(),dx:0,on:false,lx:p.clientX,lt:Date.now(),v:0}},{capture:true,passive:true});
+  addEventListener('touchmove',e=>{if(!E)return;const p=e.touches[0],dx=p.clientX-E.sx,dy=p.clientY-E.sy;
+    if(!E.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){E=null;return}if(dx<8)return;if(!e.cancelable){E=null;return}E.on=true;document.body.classList.add('edgesw')}
+    e.preventDefault();const now=Date.now();E.v=(p.clientX-E.lx)/Math.max(1,now-E.lt);E.lx=p.clientX;E.lt=now;E.dx=Math.max(0,dx);
+    const M=$m();M.style.transition='none';M.style.transform='translateX('+E.dx+'px)';shade.style.opacity=String(.12*(1-E.dx/innerWidth))},{capture:true,passive:false});
+  const edgeEnd=e=>{if(!E)return;const s=E;E=null;if(!s.on)return;e.stopPropagation();const M=$m(),go=s.dx>innerWidth*.33||(s.v>.45&&s.dx>40);
+    M.style.transition='transform .2s ease-out';
+    if(go){M.style.transform='translateX('+innerWidth+'px)';setTimeout(()=>{document.body.classList.remove('edgesw');shade.style.opacity='0';M.style.transition='none';M.style.transform='';try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}window.ccBack?ccBack(true):navBack()},190)}
+    else{M.style.transform='';setTimeout(()=>{document.body.classList.remove('edgesw');shade.style.opacity='0';M.style.transition=''},210)}};
+  addEventListener('touchend',edgeEnd,{capture:true});addEventListener('touchcancel',edgeEnd,{capture:true});
+  /* 4. balayage d'une ligne vers la gauche = supprimer (avec confirmation ou Annuler) */
+  const DEL='[data-sdel],[data-grm],[data-agdel],[data-cmddel],[data-adel],[data-udel]';
+  const ub=document.createElement('div');ub.id='undobar';ub.setAttribute('role','status');ub.innerHTML='<span></span><button type="button">Annuler</button>';document.body.appendChild(ub);
+  function undoBar(msg,fn){ub.querySelector('span').textContent=msg;ub.classList.add('on');const b=ub.querySelector('button');b.onclick=()=>{ub.classList.remove('on');clearTimeout(undoBar.t);try{fn()}catch(x){}toast('Rétabli.')};clearTimeout(undoBar.t);undoBar.t=setTimeout(()=>ub.classList.remove('on'),6000)}
+  window.ccUndoBar=undoBar;
+  function doDelete(item,btn){
+    if(btn.matches('[data-sdel]')){const snap=SEL();collapse(item,()=>{btn.click();undoBar('Article retiré de la sélection.',()=>{SELset(snap);selPage()})});return}
+    if(btn.matches('[data-grm]')){const snap=JSON.parse(JSON.stringify(GS.gam||{}));collapse(item,()=>{btn.click();undoBar('Article retiré de la gamme.',()=>{for(const k in snap){const c=GS.gam[k];if(!c||JSON.stringify(c.it)!==JSON.stringify(snap[k].it)){gsPut(k,snap[k]);gamPage(k);break}}})});return}
+    reset(item);setTimeout(()=>btn.click(),60); /* suppressions partagées : la confirmation habituelle s'affiche */
+  }
+  function collapse(item,cb){item.style.maxHeight=item.offsetHeight+'px';item.classList.add('swgone');item.style.transform='translateX(-110%)';try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}
+    setTimeout(()=>{item.style.maxHeight='0px';item.style.marginTop=item.style.marginBottom='0px';item.style.paddingTop=item.style.paddingBottom='0px'},170);setTimeout(()=>{document.body.classList.remove('rowsw');cb()},380)}
+  function reset(item){if(!item)return;item.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';item.style.transform='';setTimeout(()=>{item.classList.remove('swd','swfull');item.style.transition='';document.body.classList.remove('rowsw')},230);if(OPEN===item)OPEN=null}
+  let S=null,OPEN=null;const REVEAL=104;
+  addEventListener('touchstart',e=>{S=null;if(E||e.touches.length!==1||blocked())return;const t=e.target;if(!t.closest)return;
+    if(OPEN&&!OPEN.contains(t)){reset(OPEN)}
+    if(t.closest('input,textarea,select,button,a,label,.chin2'))return;const item=t.closest('.sitem,.agti');if(!item)return;
+    const btn=[...item.querySelectorAll(DEL)].find(b=>b.closest('.sitem,.agti')===item);if(!btn)return;const p=e.touches[0];
+    S={item,btn,sx:p.clientX,sy:p.clientY,on:false,dx:0,base:OPEN===item?-REVEAL:0}},{capture:true,passive:true});
+  addEventListener('touchmove',e=>{if(!S)return;const p=e.touches[0],dx=p.clientX-S.sx,dy=p.clientY-S.sy;
+    if(!S.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){S=null;return}if(Math.abs(dx)<10)return;if(dx>0&&!S.base){S=null;return}if(!e.cancelable){S=null;return}S.on=true;S.item.classList.add('swd');document.body.classList.add('rowsw')}
+    e.preventDefault();let x=Math.min(0,S.base+dx);const w=S.item.offsetWidth;S.item.classList.toggle('swfull',x<-w*.55);S.dx=x;S.item.style.transition='none';S.item.style.transform='translateX('+x+'px)'},{capture:true,passive:false});
+  const rowEnd=e=>{if(!S)return;const s=S;S=null;if(!s.on)return;e.stopPropagation();const w=s.item.offsetWidth;
+    if(s.dx<-w*.55){doDelete(s.item,s.btn)}
+    else if(s.dx<-60){s.item.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';s.item.style.transform='translateX(-'+REVEAL+'px)';OPEN=s.item;OPEN._btn=s.btn}
+    else reset(s.item)};
+  addEventListener('touchend',rowEnd,{capture:true});addEventListener('touchcancel',rowEnd,{capture:true});
+  /* touche sur la zone rouge = supprimer ; ailleurs = refermer */
+  document.addEventListener('click',e=>{if(!OPEN)return;const it=OPEN,r=it.getBoundingClientRect();if(it.contains(e.target)||e.clientX>r.right){e.preventDefault();e.stopPropagation();
+    if(e.clientX>r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){OPEN=null;doDelete(it,it._btn)}else reset(it)}},true);
+  /* astuce affichée une fois */
+  if(typeof selPage==='function'){const sp0=selPage;window.selPage=function(...a){const r=sp0.apply(this,a);try{if(matchMedia('(pointer:coarse)').matches&&!LS.get('cc_tipsw',false)&&document.querySelector('#main .sitem [data-sdel]')){LS.set('cc_tipsw',true);setTimeout(()=>toast('Astuce : balayez une ligne vers la gauche pour la retirer, et depuis le bord gauche pour revenir en arrière.'),600)}}catch(x){}return r}}
+})();
+/* UX-IOS:END */
 </script>
 </body>
 </html>
