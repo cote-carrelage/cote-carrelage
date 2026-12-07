@@ -1296,6 +1296,10 @@ const CRF=[['n','N° fiche','text'],['dt','Date','date'],['ref','Références ma
 function crPrep(f){return new Promise((ok,ko)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{let s=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight)),q=.8,d='';
   for(let k=0;k<6;k++){const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q).split(',')[1];if(d.length<=700000)break;s*=.85;q=Math.max(.55,q-.05)}
   URL.revokeObjectURL(u);ok(d)};im.onerror=()=>ko(new Error('image illisible'));im.src=u})}
+function crCalc(fmt,fc,nc){const rx=/(\d+(?:[.,]\d+)?)\s*[\/xX*×]\s*(\d+(?:[.,]\d+)?)/,p=String(fmt||'').match(rx),c=String(fc||'').match(rx),n=parseFloat(String(nc||'').replace(',','.'));
+  if(!p||!c)return null;const f=x=>parseFloat(x.replace(',','.')),H=f(p[1]),L=f(p[2]),A=f(c[1]),B=f(c[2]);if(!(H>0&&L>0&&A>0&&B>0))return null;
+  let k=0;[[A,B],[B,A]].forEach(([u,o])=>{const x=Math.floor(o/H+1e-9)*Math.floor(u/L+1e-9);if(x>k)k=x});if(!k)return null;
+  const per=Math.round(k*L)/100;return {k,per,ml:n>0?Math.round(n*k*L)/100:null}}
 function crPrint(L){const w=window.open('','_blank');if(!w){toast('Impression bloquée : autorisez les fenêtres pour l’appli.');return}
   const e=s=>esc(s==null?'':s),ck=v=>v?'X':'';
   w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Fiche de travail CERAM DECOUPE</title><style>body{font-family:Arial,sans-serif;margin:18px;color:#000}h1{font-size:20px;margin:0}p{margin:4px 0 12px;font-size:12px}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #000;padding:5px 4px;text-align:center;vertical-align:middle}th{background:#eee;font-size:10px}td.l{text-align:left}@page{size:A4 landscape;margin:10mm}</style></head><body>
@@ -1313,7 +1317,7 @@ function ceramPage(edit,recv){if(!ceramOK())return;setTab('hub');scrollTo(0,0);c
   const inp=([k,l,ty,ph])=>ty==='sel'?`<label>${l}<select id="cr_${k}">${['','x','3 stries','5 stries'].map(v=>`<option value="${v}"${(e[k]||'')===v?' selected':''}>${v||'—'}</option>`).join('')}</select></label>`:
     `<label>${l}<input id="cr_${k}" type="${ty==='number'?'text':ty}"${ty==='number'?' inputmode="decimal"':''} value="${esc(e[k]==null?'':ty==='number'?String(e[k]).replace('.',','):e[k])}"${ph?` placeholder="${ph}"`:''}></label>`;
   const form=e?`<div class="panel"><h2>${edit==='new'?'Nouvelle ligne (comme sur la fiche de travail)':'Modifier la ligne'}</h2><div class="g2">${CRF.map(inp).join('')}</div>
-    <div class="crck"><label><input type="checkbox" id="cr_ba"${e.ba?' checked':''}> Bord arrondi</label><label><input type="checkbox" id="cr_bd"${e.bd?' checked':''}> Bord droit</label></div>
+    <p class="muted sm" id="cr_calc"></p><div class="crck"><label><input type="checkbox" id="cr_ba"${e.ba?' checked':''}> Bord arrondi</label><label><input type="checkbox" id="cr_bd"${e.bd?' checked':''}> Bord droit</label></div>
     <div class="acts"><button class="btn2" id="crsave">Enregistrer</button><button class="btn2 light" id="crcan">Annuler</button></div></div>`:'';
   const rv=recv&&GS.inf[recv]?GS.inf[recv]:null;
   const rform=rv&&ISADM?`<div class="panel"><h2>Réception à la main · ${esc(rv.cli||'')} · ${esc(rv.ref||'')}</h2><div class="g2"><label>N° note d’envoi<input id="crr_n"></label><label>Date<input id="crr_d" type="date" value="${t}"></label><label>ML reçus<input id="crr_ml" type="text" inputmode="decimal"></label></div>
@@ -1344,6 +1348,10 @@ function ceramPage(edit,recv){if(!ceramOK())return;setTab('hub');scrollTo(0,0);c
   g('crpr').onclick=()=>{const P=ALL.filter(([k,o])=>crSt(o)==='att'&&(!fc||(o.cli||'').trim()===fc)).reverse();if(!P.length){toast('Aucune ligne en attente à imprimer.');return}crPrint(P)};
   if(g('crmp'))g('crmp').onclick=()=>{ceramPage.mp=(ceramPage.mp||4)+10;go()};
   if(g('crcan'))g('crcan').onclick=()=>ceramPage();
+  if(g('cr_nc')){const ml=g('cr_ml'),hint=g('cr_calc');let man=edit!=='new'&&ml.value!=='';
+    const run=force=>{const r=crCalc(g('cr_fmt').value,g('cr_fc').value,g('cr_nc').value);hint.textContent=r?r.k+' plinthe'+(r.k>1?'s':'')+'/carreau = '+r.per.toFixed(2).replace('.',',')+' ML/carreau'+(r.ml!=null?' → '+r.ml.toFixed(2).replace('.',',')+' ML':''):'';
+      if(r&&r.ml!=null&&(force||!man))ml.value=String(r.ml.toFixed(2)).replace('.',',')};
+    ['cr_fmt','cr_fc','cr_nc'].forEach(i=>g(i).addEventListener('input',()=>{man=false;run(true)}));ml.addEventListener('input',()=>{man=true});run(false)}
   M.querySelectorAll('[data-cred]').forEach(b=>b.onclick=()=>ceramPage(b.dataset.cred));
   M.querySelectorAll('[data-crrc]').forEach(b=>b.onclick=()=>ceramPage(null,b.dataset.crrc));
   M.querySelectorAll('[data-crcl]').forEach(b=>b.onclick=()=>{const k=b.dataset.crcl,o=GS.inf[k];if(!o)return;if(o.st==='clos'){delete o.st;delete o.cl}else{o.st='clos';o.cl={by:me,d:Date.now()}}gsPut(k,o,1);syFlush();toast(o.st==='clos'?'Ligne clôturée.':'Ligne rouverte.');go()});
