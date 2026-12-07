@@ -485,6 +485,47 @@ body.rowsw{overflow-x:hidden}
 #undobar.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #undobar button{border:0;background:rgba(255,255,255,.16);color:#FFD60A;font-weight:600;padding:7px 12px;border-radius:10px;cursor:pointer}
 @media (prefers-color-scheme:dark){#undobar{background:#2C2C2E}}
+/* 5. Design accueil + Équipe */
+.hhead{margin:4px 0 14px}
+.hhead h1{font-family:var(--font-d);font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:0}
+.hhead p{margin:3px 0 0;color:var(--ink2);font-size:14px}
+.tcards2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 6px}
+.tcards2.one{grid-template-columns:1fr}
+.tc2{position:relative;border:0;border-radius:18px;padding:14px 14px 13px;text-align:left;background:var(--surface);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:1px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);transition:transform .12s ease}
+.tc2:active{transform:scale(.97)}
+.tci{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal}
+.tci .ic{width:17px;height:17px}
+.tcn{font-family:var(--font-d);font-size:30px;font-weight:700;line-height:1.05;letter-spacing:-.02em}
+.tcl{font-size:14px;font-weight:600}
+.tcs{font-size:12.5px;color:var(--ink2);line-height:1.3;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tc2.red .tci{background:#FF3B30}.tc2.red .tcn{color:#D70015}
+.tc2.blue .tci{background:#007AFF}.tc2.blue .tcn{color:#0060DF}
+.tc2.green .tci{background:#34C759}.tc2.green .tcn{color:#248A3D}
+.tc2.orange .tci{background:#FF9500}.tc2.orange .tcn{color:#C93400}
+.tnone2{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:18px;padding:14px 16px;margin:0 0 6px}
+.tnone2 i{width:34px;height:34px;border-radius:50%;background:#E8F5EC;color:#248A3D;display:flex;align-items:center;justify-content:center;font-style:normal}
+.tnone2 i .ic{width:18px;height:18px}
+.tnone2 div{display:flex;flex-direction:column}.tnone2 small{color:var(--ink2)}
+.hl2{margin:20px 0 8px;font-size:13px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 10px}
+.qt{border:0;background:var(--surface);border-radius:16px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;color:var(--ink);font-size:12.5px;font-weight:500;line-height:1.2;text-align:center;transition:transform .12s ease}
+.qt:active{transform:scale(.95)}
+.qt i{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal}
+.qt i .ic{width:21px;height:21px}
+.qt.blue i{background:#007AFF}.qt.gold i{background:#C79A00}.qt.green i{background:#34C759}.qt.gray i{background:#8E8E93}
+.hgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:700px){.hgrid{grid-template-columns:repeat(3,1fr)}.tcards2{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
+.ht{border:0;background:var(--surface);border-radius:18px;padding:14px;text-align:left;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:3px;min-height:118px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);transition:transform .12s ease}
+.ht:active{transform:scale(.97)}
+.htop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:auto;padding-bottom:10px}
+.hti{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal}
+.hti .ic{width:21px;height:21px}
+.htb{font-size:12px;padding:2px 8px;border-radius:999px}
+.htt{font-size:15px;line-height:1.2}
+.hts{font-size:12.5px;color:var(--ink2);line-height:1.3}
+.ht.blue .hti{background:#007AFF}.ht.green .hti{background:#34C759}.ht.orange .hti{background:#FF9500}.ht.indigo .hti{background:#5856D6}.ht.brown .hti{background:#A2845E}.ht.teal .hti{background:#30B0C7}
+.hday .htime{min-width:48px;color:var(--focus);font-size:15px}
+@media (prefers-color-scheme:dark){.tc2,.ht,.qt,.tnone2{background:#1C1C1E!important;box-shadow:none}.tnone2 i{background:#163A22}}
 /* UX-IOS:END */
 </style>
 </head>
@@ -2404,6 +2445,48 @@ document.addEventListener('click',async e=>{
     if(e.clientX>r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){OPEN=null;doDelete(it,it._btn)}else reset(it)}},true);
   /* astuce affichée une fois */
   if(typeof selPage==='function'){const sp0=selPage;window.selPage=function(...a){const r=sp0.apply(this,a);try{if(matchMedia('(pointer:coarse)').matches&&!LS.get('cc_tipsw',false)&&document.querySelector('#main .sitem [data-sdel]')){LS.set('cc_tipsw',true);setTimeout(()=>toast('Astuce : balayez une ligne vers la gauche pour la retirer, et depuis le bord gauche pour revenir en arrière.'),600)}}catch(x){}return r}}
+})();
+/* 5. Design : écran d'accueil et onglet Équipe (tuiles façon iPhone) */
+(function(){
+  const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+  const dateLong=()=>cap(new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}));
+  const hello=()=>{const h=new Date().getHours();return h<5||h>=18?'Bonsoir':'Bonjour'};
+  const first=()=>{const n=(typeof ME_U!=='undefined'&&ME_U&&ME_U.n)||'';return n?String(n).trim().split(/\s+/)[0]:''};
+  /* Accueil : « Aujourd'hui » */
+  if(typeof todayHtml==='function')window.todayHtml=function(){const x=todayInfo(),c=[];
+    const card=(cls,icn,n,lab,sub,on)=>`<button class="tc2 ${cls}" onclick="${on}"><i class="tci">${ic(icn)}</i><span class="tcn num">${n}</span><span class="tcl">${lab}</span>${sub?`<span class="tcs">${sub}</span>`:''}</button>`;
+    if(x.adm)c.push(card('red','shield',x.adm,'à traiter','Administration','admPage()'));
+    if(x.amsg)c.push(card('blue','mail',x.amsg,'message'+(x.amsg>1?'s':'')+' de l’admin','','msgPage()'));
+    if(x.chat)c.push(card('blue','chat',x.chat,'non lu'+(x.chat>1?'s':''),'Messagerie','chatPage()'));
+    if(x.rel)c.push(card('orange','phone',x.rel,'client'+(x.rel>1?'s':'')+' à relancer','','relPage()'));
+    if(x.cal.length)c.push(card('green','cal',x.cal.length,'rendez-vous',esc(x.cal.slice(0,2).map(o=>((o.h||'')+' '+(o.t||'')).trim()).join(' · ')),'calPage()'));
+    if(x.trp.length)c.push(card('orange','truck',x.trp.length,'livraison'+(x.trp.length>1?'s':''),'Aujourd’hui','trpPage(0)'));
+    const fn=first();
+    return `<div class="hhead"><h1>${hello()}${fn&&!(ME_U&&ME_U.adm)?' '+esc(fn):''}</h1><p>${dateLong()}</p></div>`+
+      (c.length?`<div class="tcards2${c.length===1?' one':''}">${c.join('')}</div>`:`<div class="tnone2"><i>${ic('check')}</i><div><b>Rien en attente</b><small>Bonne journée !</small></div></div>`)};
+  /* Accueil : raccourcis en tuiles */
+  if(typeof quickHtml==='function')window.quickHtml=function(){const q=(cls,icn,lab,on)=>`<button class="qt ${cls}" onclick="${on}"><i>${ic(icn)}</i><span>${lab}</span></button>`;
+    return `<h4 class="hl2">Raccourcis</h4><div class="qgrid">${q('blue','home','Gamme pro','gamPage()')}${q('gold','euro','Tarifs pro','proPage()')}${q('green','bucket','Mise en œuvre',"document.querySelector('[data-cat=meo]').click()")}${q('gray','tool','Outillage',"document.querySelector('[data-cat=outil]').click()")}</div>`};
+  /* Onglet Équipe */
+  if(typeof hubPage==='function'){
+    const draw=function(){setTab('hub');scrollTo(0,0);const today=iso(new Date()),off=(myPf().hubOff)||[];
+      const C=Object.values(GS.cal||{}).filter(o=>o.dt===today).sort((a,b)=>String(a.h).localeCompare(String(b.h))),T=Object.values(GS.trp||{}).filter(o=>o.dt===today),cu=chatUnread(),tu=trpUnseen();
+      const tile=(cls,icn,title,sub,badge,on)=>`<button class="ht ${cls}" onclick="${on}"><span class="htop"><i class="hti">${ic(icn)}</i>${badge?`<b class="unb htb">${badge}</b>`:''}</span><b class="htt">${title}</b><small class="hts">${sub}</small></button>`;
+      const lund=(()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7+7);return d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})})();
+      const t=[];
+      if(!off.includes('chat'))t.push(tile('blue','chat','Messagerie',cu?cu+' non lu'+(cu>1?'s':''):'Équipe et messages privés',cu,'chatPage()'));
+      if(!off.includes('cal'))t.push(tile('green','cal','Agenda',C.length?C.length+' RDV aujourd’hui'+(C[0].h?' · '+esc(C[0].h):''):'Rendez-vous de l’équipe',0,'calPage()'));
+      if(!off.includes('trp'))t.push(tile('orange','truck','Planning transport',T.length?T.length+' livraison'+(T.length>1?'s':'')+' aujourd’hui':'Livraisons lun-ven',tu,'trpPage()'));
+      if(camOK())t.push(tile('indigo','truck','Camions Italie / Espagne','Réception lundi '+lund,0,'camPage()'));
+      if(ceramOK())t.push(tile('brown','cam','CERAM DECOUPE','Fiches et notes d’envoi',crNew(),'ceramPage()'));
+      if(vpiOK())t.push(tile('teal','bucket','VPI','Dispo et récupération',vpiTodo(),'vpiPage()'));
+      const fn=first();
+      document.getElementById('main').innerHTML=`<section class="rem-page plin hubp hub2"><div class="hhead"><h1>Équipe</h1><p>${dateLong()}${fn?' · '+esc(fn):''}</p></div>
+      <div class="hgrid">${t.join('')}</div>
+      ${!off.includes('cal')&&C.length?`<h4 class="hl2">Aujourd’hui à l’agenda</h4><div class="mlist hday">${C.slice(0,5).map(o=>`<button class="mrow" onclick="calPage()"><span><b class="htime num">${esc(o.h||'–')}</b><span class="mtx"><b>${esc(o.t||'Rendez-vous')}</b>${o.who&&o.who.length?`<small>${esc(o.who.join(', '))}</small>`:''}</span></span><span>${ic('chevron')}</span></button>`).join('')}</div>`:''}
+      ${pushHere()||!pushOK()?'':`<div class="notice">${ic('bell')}<div><b>Activez les notifications</b><small>Pour être prévenu même appli fermée (sur iPhone : appli ajoutée à l’écran d’accueil).</small></div><button class="btn2" onclick="pushOn()">Activer</button></div>`}</section>`};
+    window.hubPage=function(){try{navRec({n:'hubPage',a:[]})}catch(x){}return draw()};
+  }
 })();
 /* UX-IOS:END */
 </script>
