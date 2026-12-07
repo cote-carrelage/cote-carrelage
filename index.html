@@ -1129,7 +1129,7 @@ const AGDEF=[{id:'alfred',nom:'ALFRED',src:['Factures (auto)'],role:'Factures fo
   fait:['Repère les factures et avoirs d’usines dans la boîte mail (pas les transporteurs)','Les enregistre dans FACTURES EN ATTENTES\\AAAA-MM sous le nom FCT-USINE-AAMMJJ','Les imprime sur la HP','Écrit « FACTURE REÇU » sur la commande dans SUIVI CAMIONS ITALIE / ESPAGNE','Range le mail dans FACTURE FOURNISSEURS en non lu','CMR et déclarations de marchandises : dossier LENA','En cas de doute : laisse le mail dans la boîte et vous prévient']},
  {id:'michel',nom:'MICHEL',src:['Confirmations (auto)'],role:'Confirmations de commande',quand:'toutes les 30 min, de 7 h à 19 h, du lundi au samedi',
   fait:['Lit les confirmations de commande des usines','Rako / Novoceram : dossier SOFIAN','Italie / Espagne : PDF « USINE CLIENT » + ligne dans SUIVI CAMIONS, mail dans ANTOINE','Contrôle quantités et prix, vous prévient en cas d’écart','VPI : confirmations dans l’onglet VPI, BL VPI = commande récupérée']},
- {id:'camions',nom:'',src:['Camions (auto)'],role:'Alerte camions du jeudi',quand:'chaque jeudi à 9 h',
+ {id:'camions',nom:'TONI',src:['Camions (auto)'],role:'Camions',quand:'chaque jeudi à 9 h',
   fait:['Vérifie le camion Italie de la semaine suivante (minimum 3 t, sauf URGENT)','Fait le point des commandes Espagne en attente','Vous envoie une notification']}];
 const agNom=a=>((GS.inf||{})['inf:agn:'+a.id]||{}).nom||a.nom||'';
 const agList=()=>{const o=(GS.inf||{})[AGK],P={};((o&&o.a)||[]).forEach(x=>P[x.id]=x);return AGDEF.map(a=>({...a,...(P[a.id]||{}),fait:(P[a.id]||{}).fait||a.fait}))};
