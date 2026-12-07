@@ -1441,10 +1441,14 @@ function ceramPage(edit,recv){if(!ceramOK())return;setTab('hub');scrollTo(0,0);c
   g('crpr').onclick=()=>{const P=ALL.filter(([k,o])=>crSt(o)==='att'&&(!fc||(o.cli||'').trim()===fc)).reverse();if(!P.length){toast('Aucune ligne en attente à imprimer.');return}crPrint(P)};
   if(g('crmp'))g('crmp').onclick=()=>{ceramPage.mp=(ceramPage.mp||4)+10;go()};
   if(g('crcan'))g('crcan').onclick=()=>ceramPage();
-  if(g('cr_nc')){const ml=g('cr_ml'),hint=g('cr_calc');let man=edit!=='new'&&ml.value!=='';
-    const run=force=>{const r=crCalc(g('cr_fmt').value,g('cr_fc').value,g('cr_nc').value);hint.textContent=r?r.k+' plinthe'+(r.k>1?'s':'')+'/carreau = '+r.per.toFixed(2).replace('.',',')+' ML/carreau'+(r.ml!=null?' → '+r.ml.toFixed(2).replace('.',',')+' ML':''):'';
-      if(r&&r.ml!=null&&(force||!man))ml.value=String(r.ml.toFixed(2)).replace('.',',')};
-    ['cr_fmt','cr_fc','cr_nc'].forEach(i=>g(i).addEventListener('input',()=>{man=false;run(true)}));ml.addEventListener('input',()=>{man=true});run(false)}
+  if(g('cr_nc')){const ml=g('cr_ml'),nc=g('cr_nc'),hint=g('cr_calc');let last=edit==='new'?'':'keep';
+    const num=v=>parseFloat(String(v||'').replace(',','.')),f2=x=>x.toFixed(2).replace('.',','),cx=n=>n+' carreau'+(n>1?'x':'');
+    const run=()=>{const r=crCalc(g('cr_fmt').value,g('cr_fc').value,1);if(!r){hint.textContent='';return}let t=r.k+' plinthe'+(r.k>1?'s':'')+'/carreau = '+f2(r.per)+' ML/carreau';
+      if(last==='ml'){const m=num(ml.value);if(m>0){const n=Math.ceil(m/r.per-1e-9);nc.value=n;t+=' → '+cx(n)+' = '+f2(Math.round(n*r.per*100)/100)+' ML'}}
+      else{const n=num(nc.value);if(n>0){const m=Math.round(n*r.per*100)/100;if(last==='nc')ml.value=f2(m);t+=' → '+cx(n)+' = '+f2(m)+' ML'}}
+      hint.textContent=t};
+    nc.addEventListener('input',()=>{last='nc';run()});ml.addEventListener('input',()=>{last='ml';run()});
+    ['cr_fmt','cr_fc'].forEach(i=>g(i).addEventListener('input',()=>{if(last===''||last==='keep')last=num(nc.value)>0?'nc':num(ml.value)>0?'ml':'';run()}));run()}
   M.querySelectorAll('[data-cred]').forEach(b=>b.onclick=()=>ceramPage(b.dataset.cred));
   M.querySelectorAll('[data-crrc]').forEach(b=>b.onclick=()=>ceramPage(null,b.dataset.crrc));
   M.querySelectorAll('[data-crcl]').forEach(b=>b.onclick=()=>{const k=b.dataset.crcl,o=GS.inf[k];if(!o)return;if(o.st==='clos'){delete o.st;delete o.cl}else{o.st='clos';o.cl={by:me,d:Date.now()}}gsPut(k,o,1);syFlush();toast(o.st==='clos'?'Ligne clôturée.':'Ligne rouverte.');go()});
