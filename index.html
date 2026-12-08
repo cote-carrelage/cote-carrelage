@@ -2451,6 +2451,8 @@ document.addEventListener('click',async e=>{
 });
 
 
+
+
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) : retour par balayage du bord, bouton Retour du navigateur, suppression par balayage + Annuler, transitions */
 (function(){
   const $m=()=>document.getElementById('main');
@@ -2785,10 +2787,17 @@ window.dbPage=function(){try{navRec({n:'dbPage',a:[]})}catch(e){}setTab('hub');s
   ${card(`Paiements à réclamer avant livraison (${pa.length})`,pa.length?`<div class="mlist">${pa.map(([id,x])=>{const l=S.livOf(x);return row(id,x,'livraison le '+fr(l&&l.d)+' · '+esc(S.payState(x).t))}).join('')}</div>`:'<p class="muted">Aucun.</p>')}
   ${card(`Clients à relancer (${rl.length})`,rl.length?`<div class="mlist">${rl.map(([id,x])=>row(id,x,x.dv?'devis du '+fr(x.dv)+' · '+eur(tot(x).ht)+' HT':'relance prévue le '+fr(x.rel))).join('')}</div><div class="acts"><button class="btn2 light" onclick="relPage()">Préparer les relances</button></div>`:'<p class="muted">Aucun.</p>')}
   ${card(`Commandes usine en retard (${late.length})`,late.length?`<div class="mlist">${late.map(o=>`<button class="mrow" onclick="camOK()&&camPage()"><span class="mtx"><b>${esc([o.x.u,o.x.c].filter(Boolean).join(' · '))}</b><small>${esc([o.x.n?'cde '+o.x.n:'',o.r.t,o.x.st].filter(Boolean).join(' · '))}</small></span><span>${ic('chevron')}</span></button>`).join('')}</div>`:'<p class="muted">Aucune : toutes les réceptions prévues sont à venir.</p>')}
+  ${rmpHtml()?card('Camions',rmpHtml()):''}
   ${card(`Hausses usine sur des devis en cours (${H.length})`,H.length?`<div class="mlist">${H.map(o=>row(o.id,o.x,o.H.map(h=>esc(h.t)+' +'+String(h.pct.toFixed(1)).replace('.',',')+' %').join(' ; '))).join('')}</div>`:'<p class="muted">Aucune hausse depuis les devis des 4 derniers mois.</p>')}
   ${card(`Stock qui dort (${D.length})`,`<div class="acts"><button class="btn2 light" onclick="stkPage()">${D.length?'Voir les '+D.length+' articles en stock depuis plus de 6 mois':'Voir le stock qui dort'}</button> <button class="btn2 light" onclick="cliPage()">${ic('users')} Fiches clients</button></div>`)}
   </section>`;
   M.querySelectorAll('[data-dbo]').forEach(b=>b.onclick=()=>{const s=SEL();s.cur=b.dataset.dbo;LS.set('cc_sel',s);selPage()})};
+/* 4. remplissage des camions (calculé par TONI sur le PC : poids, palettes, coût, conseil) */
+function rmpHtml(){const o=(GS.inf||{})['inf:_camions'],R=o&&o.rmp;if(!R)return '';const kg=x=>Math.round(+x||0).toLocaleString('fr-FR')+' kg';
+  const one=(k,lab)=>{const x=R[k];if(!x)return '';return `<div class="fee">${x.ok?'✅':'⏳'} <b>${lab}</b> : ${esc(x.av)}<br><small>${x.n} commande${x.n>1?'s':''}${k==='es'?' prête'+(x.n>1?'s':''):''} · ${kg(x.kg)}${x.pal?' · '+x.pal+' palette'+(x.pal>1?'s':''):''} · ${x.enl} enlèvement${x.enl>1?'s':''}${x.cout?' · coût estimé '+eur(x.cout)+' HT hors gazole':''}${k==='es'&&x.nt>x.n?' · '+(x.nt-x.n)+' autre'+(x.nt-x.n>1?'s':'')+' en attente ('+kg(x.kgt-x.kg)+')':''}</small></div>`};
+  return `<div class="fees rmp"><b>Remplissage des camions (TONI)</b>${one('it','Italie (Bayon)')}${one('es','Espagne (Serret)')}</div>`}
+window.rmpHtml=rmpHtml;
+setTimeout(()=>{if(typeof camPage!=='function')return;const cp0=window.camPage;window.camPage=function(...a){const r=cp0.apply(this,a);try{const h=document.querySelector('#main h1');if(h&&!document.querySelector('#main .rmp'))h.insertAdjacentHTML('afterend',rmpHtml())}catch(e){}return r}},0);
 /* notification une fois par jour : hausses qui touchent des devis en cours */
 function hNotify(){if(typeof GATED!=='undefined'&&GATED)return;const H=hausses();if(!H.length)return;const t=td();if(LS.get('cc_hnot','')===t)return;LS.set('cc_hnot',t);
   toast('Hausse usine sur '+H.length+' devis en cours : voir le tableau de bord.');try{if(window.Notification&&Notification.permission==='granted')new Notification('Côté Carrelage – hausse de tarif',{body:H.map(o=>cname(o.x)+' : '+o.H.map(h=>h.t).join(', ')).join('\n')})}catch(e){}}
