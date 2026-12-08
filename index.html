@@ -549,6 +549,14 @@ body.rowsw{overflow-x:hidden}
 .afold .agtc{margin:0}
 @media (prefers-color-scheme:dark){.at,.afold{background:#1C1C1E!important;box-shadow:none}}
 /* UX-IOS:END */
+/* SUIVI:BEGIN */
+.svf .adrg{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.svf select,.svf input{font:inherit}
+.svinfo{font-size:13px;margin:8px 0 6px;line-height:1.5}.svp{font-weight:700}.svp.ok{color:#1e8a3d}.svp.part{color:#b25000}.svp.no{color:#C9302C}
+.svtag{display:inline-block;margin-left:4px;font-size:11px;font-weight:600;border-radius:6px;padding:1px 6px;background:rgba(11,87,208,.1);color:#0b57d0}.svtag.ok{background:rgba(30,138,61,.12);color:#1e8a3d}.svtag.ref{background:rgba(120,120,120,.15);color:#666}
+.svalert{outline:2px solid #C9302C;outline-offset:-2px;border-radius:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}.kpis>div{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.kpis b{display:block;font-size:20px}.kpis small{color:var(--muted,#666)}
+#payban{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(186px + env(safe-area-inset-bottom));z-index:39;background:#C9302C;color:#fff;border:0;border-radius:14px;padding:12px 16px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw}
+/* SUIVI:END */
 </style>
 </head>
 <body>
@@ -2592,6 +2600,112 @@ document.addEventListener('click',async e=>{
     S.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;if(k==='chat')return chatPage();if(k[0]==='#'){const t=document.querySelector(k);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}const t=g(k);if(t)t.click()})}
 })();
 /* UX-IOS:END */
+/* SUIVI:BEGIN (suivi des devis, fiches clients, paiements – 2026-12-08). Bloc séparé, inséré par modules\apply_suivi.py */
+(function(){
+const td=()=>new Date().toISOString().slice(0,10);
+const addD=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const fr=d=>d?String(d).slice(0,10).split('-').reverse().join('/'):'';
+const RES={'':'En attente de réponse',acc:'Accepté (commandé)',ref:'Refusé / perdu'};
+const me=()=>(typeof ME_U!=='undefined'&&ME_U&&ME_U.n)||'';
+const visible=x=>ISADM||selMine(x);
+const cname=x=>String(x.name||'').trim();
+const ckey=x=>norm(cname(x)).replace(/\s+/g,' ');
+/* totaux d'une sélection : vente HT nette (frais usines et remise compris), achat, marge */
+function tot(c){const p=SELPRO;try{SELPRO=!!c.pro;const L=(c.items||[]).map(selLine);let ht=L.reduce((a,l)=>a+(l.sht||0),0);const ach=L.reduce((a,l)=>a+(l.ta||0),0);
+  try{ht+=feesFor(c,L).reduce((a,f)=>a+(f.amt||0),0)}catch(e){}const net=ht*(1-(+c.rem||0)/100);return {ht:net,ach,mg:net&&ach?(net-ach)/net*100:null}}catch(e){return {ht:0,ach:0,mg:null}}finally{SELPRO=p}}
+/* 1. relance automatique : devis envoyé depuis 7 jours sans réponse (2 relances au plus, 7 jours d'écart) */
+function relDue(x){if(!x||!x.dv||x.res||(x.rlN||0)>=2)return null;const d=addD(x.rlD||x.dv,7);return d<=td()?d:null}
+/* 3. livraison prévue : saisie, sinon camion trouvé pour ce client */
+function livOf(x){if(x.livd)return {d:x.livd,src:'saisie'};try{const L=cmdFor(x).filter(o=>String(o.st||'').toLowerCase()!=='reçu').map(cmdRecep).filter(r=>r.d).sort((a,b)=>a.d<b.d?-1:1);if(L.length)return {d:L[0].d,src:'camion'}}catch(e){}return null}
+function payState(x){const t=tot(x).ht,pm=+String(x.pam||'').replace(',','.')||0;if(x.pay&&(!pm||pm>=t-0.5))return {k:'ok',t:'Payé le '+fr(x.pay)};if(pm>0)return {k:'part',t:'Acompte '+eur(pm)+(x.pay?' le '+fr(x.pay):'')+' · reste '+eur(Math.max(0,t-pm))};return {k:'no',t:'Pas encore payé'}}
+/* alerte : livraison dans 3 jours ou moins et paiement incomplet (devis accepté ou date de livraison saisie) */
+function payAlerts(){const s=SEL(),t=td(),lim=addD(t,3);return Object.entries(s.list).filter(([id,x])=>{if(!visible(x)||x.res==='ref'||!(x.res==='acc'||x.livd))return false;const l=livOf(x);if(!l||l.d>lim||l.d<addD(t,-1))return false;return payState(x).k!=='ok'})}
+window.SUIVI={tot,relDue,livOf,payState,payAlerts,fr,td,addD,RES};
+
+const mr0=myRel;
+window.myRel=function(){const a=mr0(),ids=new Set(a.map(e=>e[0])),s=SEL(),m=me();
+  Object.entries(s.list).forEach(([id,x])=>{if(!ids.has(id)&&relDue(x)&&((x.by||'')===m||(!x.by&&ISADM)))a.push([id,x])});return a};
+function relText(x){const sig=me()||'L’équipe';return {sub:'Votre devis Côté Carrelage'+(x.chant?' – '+x.chant:''),
+  body:`Bonjour${x.name?' '+cname(x):''},\n\nJe me permets de revenir vers vous au sujet du devis que nous vous avons envoyé le ${fr(x.dv)}${x.chant?' pour '+x.chant:''}.\nAvez-vous pu en prendre connaissance ? Je reste à votre disposition pour toute question, pour ajuster le choix ou les quantités, ou pour vous montrer des échantillons au magasin.\n\nBien cordialement,\n${sig}\nCôté Carrelage`}}
+function setSel(id,f){const s=SEL(),c=s.list[id];if(!c)return;f(c);c.m=Date.now();LS.set('cc_sel',s);if(SY)syDirty(id);try{selBadge()}catch(e){}}
+window.relPage=function(){try{navRec({n:'relPage',a:[]})}catch(e){}setTab('sel');scrollTo(0,0);const M=document.getElementById('main'),L=myRel();
+  M.innerHTML=`<section class="rem-page plin sel"><h1>Clients à relancer</h1><p class="muted">Dates de relance arrivées, et devis envoyés depuis 7 jours sans réponse${me()?' ('+esc(me())+')':''}. Le brouillon s’ouvre dans votre messagerie : rien ne part sans vous.</p>${L.length?`<div class="sitems">${L.map(([id,x])=>{const au=!x.rel||x.rel>td()||x.relOk===x.rel;return `<div class="sitem"><div class="st"><b>${esc(x.name||'Sans nom')}</b>${x.soc?' · '+esc(x.soc):''}${x.chant?' · chantier '+esc(x.chant):''}<div class="sv">${au?`Devis envoyé le ${fr(x.dv)} sans réponse${x.rlN?' · déjà relancé '+x.rlN+' fois (dernière le '+fr(x.rlD)+')':''} · ${eur(tot(x).ht)} HT`:`Relance prévue le ${fr(x.rel)}`}${x.tel?` · <a href="tel:${esc(String(x.tel).replace(/\s/g,''))}">${esc(x.tel)}</a>`:''}${x.mail?` · ${esc(x.mail)}`:''}</div></div><div class="sq">${au?`<button class="btn2" data-rdraft="${esc(id)}">${ic('mail')} Brouillon de relance</button>${x.tel?` <button class="btn2 light" data-rsms="${esc(id)}">${ic('sms')} SMS</button>`:''}`:''}<button class="btn2 light" data-relo="${esc(id)}">Ouvrir</button><button class="btn2 light" data-relok="${esc(id)}" data-au="${au?1:0}">Relance faite</button>${au?`<button class="btn2 light" data-rres="acc" data-id="${esc(id)}">Accepté</button><button class="btn2 light" data-rres="ref" data-id="${esc(id)}">Refusé</button>`:''}</div></div>`}).join('')}</div>`:'<p class="muted">Aucune relance en attente.</p>'}</section>`;
+  M.querySelectorAll('[data-rdraft]').forEach(b=>b.onclick=async()=>{const x=SEL().list[b.dataset.rdraft];if(!x)return;const t=relText(x);
+    if(x.mail){location.href='mailto:'+encodeURIComponent(x.mail).replace('%40','@')+'?subject='+encodeURIComponent(t.sub)+'&body='+encodeURIComponent(t.body);toast('Brouillon ouvert dans votre messagerie : relisez puis envoyez vous-même. Ensuite, touchez « Relance faite ».')}
+    else{try{await navigator.clipboard.writeText(t.body);toast('Pas d’e-mail pour ce client : texte de relance copié.')}catch(e){prompt('Texte de relance à copier :',t.body)}}});
+  M.querySelectorAll('[data-rsms]').forEach(b=>b.onclick=()=>{const x=SEL().list[b.dataset.rsms];if(!x)return;const t=`Bonjour${x.name?' '+cname(x):''}, avez-vous pu regarder le devis Côté Carrelage du ${fr(x.dv)} ? Je reste disponible pour en parler. ${me()}`;location.href='sms:'+String(x.tel).replace(/\s/g,'')+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(t)});
+  M.querySelectorAll('[data-relo]').forEach(b=>b.onclick=()=>{const s=SEL();s.cur=b.dataset.relo;LS.set('cc_sel',s);selPage()});
+  M.querySelectorAll('[data-relok]').forEach(b=>b.onclick=()=>{const id=b.dataset.relok;setSel(id,c=>{if(b.dataset.au==='1'){c.rlN=(c.rlN||0)+1;c.rlD=td()}else c.relOk=c.rel});toast('Relance notée comme faite.');relNotify();relPage()});
+  M.querySelectorAll('[data-rres]').forEach(b=>b.onclick=()=>{setSel(b.dataset.id,c=>{c.res=b.dataset.rres;c.resd=td()});toast(b.dataset.rres==='acc'?'Devis noté accepté.':'Devis noté refusé.');relNotify();relPage()})};
+
+/* bloc « Suivi du devis » dans la sélection */
+function suiviHtml(c){const t=tot(c),l=livOf(c),p=payState(c),due=relDue(c),nx=c.dv&&!c.res&&(c.rlN||0)<2?addD(c.rlD||c.dv,7):null;
+  return `<fieldset class="adrf svf" id="svf"><legend>Suivi du devis et du paiement</legend><div class="adrg">
+  <label>Devis envoyé le<input type="date" data-sv="dv" value="${esc(c.dv||'')}"></label>
+  <label>Réponse du client<select data-sv="res">${Object.entries(RES).map(([k,v])=>`<option value="${k}"${(c.res||'')===k?' selected':''}>${v}</option>`).join('')}</select></label>
+  <label>Livraison prévue le<input type="date" data-sv="livd" value="${esc(c.livd||'')}"></label>
+  <label>Paiement reçu le<input type="date" data-sv="pay" value="${esc(c.pay||'')}"></label>
+  <label>Montant reçu (acompte)<input data-sv="pam" inputmode="decimal" placeholder="vide = tout payé" value="${esc(c.pam||'')}"></label></div>
+  <p class="svinfo">Total ${eur(t.ht)} HT · <b class="svp ${p.k}">${esc(p.t)}</b>${l?` · livraison ${l.src==='camion'?'prévue (camion) ':''}le ${fr(l.d)}`:''}${due?' · <b class="svp no">relance à faire</b>':nx?' · relance automatique le '+fr(nx):''}${c.rlN?' · relancé '+c.rlN+' fois':''}</p>
+  ${c.name?`<button type="button" class="btn2 light" data-cli-open="${esc(ckey(c))}">${ic('users')} Fiche client complète</button>`:''}</fieldset>`}
+const sp0=selPage;
+window.selPage=function(...a){const r=sp0.apply(this,a);try{selHook()}catch(e){console.warn('suivi',e)}return r};
+function selHook(){const M=document.getElementById('main');if(!M.querySelector('.selp'))return;const s=SEL(),c=s.list[s.cur];if(!c)return;
+  const ro=!ISADM&&!selMine(c),af=M.querySelector('.adrf');if(af&&!M.querySelector('#svf')){af.insertAdjacentHTML('beforebegin',suiviHtml(c))}
+  M.querySelectorAll('[data-sv]').forEach(x=>{if(ro){x.disabled=true;return}x.onchange=()=>{const s=SEL(),cc=s.list[s.cur];if(!cc)return;const k=x.dataset.sv;cc[k]=x.value.trim();if(k==='res')cc.resd=cc.res?td():'';
+    if(k==='dv'){cc.rlN=0;cc.rlD=''}SELset(s);relNotify();payNotify();const y=scrollY;selPage();scrollTo(0,y)}});
+  M.querySelectorAll('[data-cli-open]').forEach(b=>b.onclick=()=>cliPage(b.dataset.cliOpen));
+  const mark=()=>{const s=SEL(),cc=s.list[s.cur];if(cc&&!cc.dv&&!ro&&cc.items.length){cc.dv=td();SELset(s);toast('Devis noté envoyé aujourd’hui : relance proposée dans 7 jours sans réponse.')}};
+  ['spdf','scmail'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',mark)});
+  const h=M.querySelector('.clhead');if(h&&!h.querySelector('#clifb'))h.insertAdjacentHTML('beforeend',`<button class="btn2 light" id="clifb">${ic('users')} Fiches clients</button>`);const fb=document.getElementById('clifb');if(fb)fb.onclick=()=>cliPage();
+  M.querySelectorAll('.clrow[data-open]').forEach(b=>{const x=s.list[b.dataset.open];if(!x)return;const n=b.querySelector('.cln');if(!n)return;
+    if(relDue(x)&&!n.querySelector('.relance'))n.insertAdjacentHTML('beforeend','<span class="relance">à relancer</span>');
+    if(x.res==='acc')n.insertAdjacentHTML('beforeend','<span class="svtag ok">accepté</span>');else if(x.res==='ref')n.insertAdjacentHTML('beforeend','<span class="svtag ref">refusé</span>');else if(x.dv)n.insertAdjacentHTML('beforeend','<span class="svtag">devis envoyé</span>')})}
+
+/* fiche client : toutes les sélections d'un client (même nom) */
+function clients(){const s=SEL(),G={};Object.entries(s.list).forEach(([id,x])=>{if(!cname(x)||!visible(x))return;const k=ckey(x);(G[k]=G[k]||{k,name:cname(x),soc:'',tel:'',mail:'',L:[]}).L.push([id,x]);const g=G[k];g.soc=g.soc||x.soc||'';g.tel=g.tel||x.tel||'';g.mail=g.mail||x.mail||''});
+  return Object.values(G).map(g=>{g.L.sort((a,b)=>(b[1].d||0)-(a[1].d||0));g.last=Math.max(...g.L.map(e=>e[1].m||e[1].d||0));return g}).sort((a,b)=>b.last-a.last)}
+window.cliPage=function(k){try{navRec({n:'cliPage',a:k?[k]:[]})}catch(e){}setTab('sel');scrollTo(0,0);const M=document.getElementById('main'),C=clients(),A=new Set(payAlerts().map(e=>e[0]));
+  const back=`<div class="acts"><button class="btn2 light" onclick="${k?'cliPage()':'selPage()'}">Revenir</button></div>`;
+  if(k){const g=C.find(x=>x.k===k);if(!g){M.innerHTML=`<section class="rem-page plin sel"><h1>Fiche client</h1><p class="muted">Client introuvable.</p>${back}</section>`;return}
+    const T=g.L.map(([id,x])=>({id,x,t:tot(x),p:payState(x),l:livOf(x),c:(()=>{try{return cmdFor(x)}catch(e){return []}})()}));
+    const sum=(f)=>T.reduce((a,o)=>a+(f(o)||0),0),acc=T.filter(o=>o.x.res==='acc');
+    M.innerHTML=`<section class="rem-page plin sel clip"><h1>${esc(g.name)}</h1><p class="muted">${[g.soc,g.tel?`<a href="tel:${esc(String(g.tel).replace(/\s/g,''))}">${esc(g.tel)}</a>`:'',g.mail?`<a href="mailto:${esc(g.mail)}">${esc(g.mail)}</a>`:''].filter(Boolean).join(' · ')}</p>
+    <div class="kpis"><div><b>${T.length}</b><small>sélection${T.length>1?'s':''} / devis</small></div><div><b>${eur(sum(o=>o.t.ht))}</b><small>total des devis HT</small></div><div><b>${eur(acc.reduce((a,o)=>a+o.t.ht,0))}</b><small>accepté (${acc.length})</small></div><div><b>${eur(sum(o=>o.x.res!=='ref'?(o.p.k==='ok'?o.t.ht:(+String(o.x.pam||'').replace(',','.')||0)):0))}</b><small>encaissé (d’après l’appli)</small></div></div>
+    <div class="sitems">${T.map(o=>`<div class="sitem${A.has(o.id)?' svalert':''}"><div class="st"><b>${esc(o.x.chant||'Sélection')}</b> <small class="muted">créée le ${fr(new Date(o.x.d).toISOString())}${o.x.by?' par '+esc(o.x.by):''}</small>
+      <div class="sv">${eur(o.t.ht)} HT · ${o.x.items.length} article${o.x.items.length>1?'s':''} · ${o.x.dv?'devis envoyé le '+fr(o.x.dv):'devis pas encore envoyé'} · <b>${esc(RES[o.x.res||''])}</b><br>
+      Paiement : <b class="svp ${o.p.k}">${esc(o.p.t)}</b>${o.l?` · livraison le ${fr(o.l.d)}${o.l.src==='camion'?' (camion)':''}`:''}${A.has(o.id)?' · <b class="svp no">⚠ paiement à réclamer avant livraison</b>':''}
+      ${o.c.length?`<br>Commandes usine : ${o.c.map(z=>esc([z.u,z.n,z.st].filter(Boolean).join(' '))+' – '+esc(cmdRecep(z).t)).join(' ; ')}`:''}</div></div>
+      <div class="sq"><button class="btn2 light" data-clo="${esc(o.id)}">Ouvrir</button></div></div>`).join('')}</div>${back}</section>`;
+    M.querySelectorAll('[data-clo]').forEach(b=>b.onclick=()=>{const s=SEL();s.cur=b.dataset.clo;LS.set('cc_sel',s);selPage()});return}
+  M.innerHTML=`<section class="rem-page plin sel clip"><h1>Fiches clients (${C.length})</h1><p class="muted">Un client = toutes ses sélections, devis, commandes, livraisons et paiements. Les paiements viennent de ce que vous notez dans chaque sélection (bloc « Suivi du devis »).</p>
+  <input id="clis" type="search" placeholder="Nom, société, téléphone…" autocomplete="off">
+  <div class="mlist">${C.map(g=>{const al=g.L.some(e=>A.has(e[0])),rl=g.L.some(e=>relDue(e[1])),ac=g.L.filter(e=>e[1].res==='acc').length;
+    return `<button class="mrow" data-clk="${esc(g.k)}" data-hay="${esc(norm([g.name,g.soc,g.tel,String(g.tel).replace(/\D/g,''),g.mail].join(' ')))}"><span class="mtx"><b>${esc(g.name)}${al?' <span class="relance">paiement</span>':''}${rl?' <span class="relance">à relancer</span>':''}</b><small>${[g.soc,g.L.length+' sélection'+(g.L.length>1?'s':''),ac?ac+' acceptée'+(ac>1?'s':''):''].filter(Boolean).map(esc).join(' · ')}</small></span><span>${ic('chevron')}</span></button>`}).join('')||'<p class="muted">Aucun client nommé pour l’instant.</p>'}</div>${back}</section>`;
+  const f=document.getElementById('clis');f.oninput=()=>{const q=norm(f.value).split(/\s+/).filter(Boolean);M.querySelectorAll('[data-clk]').forEach(b=>b.hidden=!q.every(w=>b.dataset.hay.includes(w)))};
+  M.querySelectorAll('[data-clk]').forEach(b=>b.onclick=()=>cliPage(b.dataset.clk))};
+
+/* bandeau + notification : paiement manquant 3 jours avant livraison */
+function payNotify(){let b=document.getElementById('payban');const L=(typeof GATED!=='undefined'&&GATED)?[]:payAlerts();
+  if(!L.length){if(b)b.remove();return}
+  if(!b){b=document.createElement('button');b.id='payban';b.type='button';document.body.appendChild(b)}
+  b.onclick=()=>L.length===1?(()=>{const s=SEL();s.cur=L[0][0];LS.set('cc_sel',s);selPage()})():cliPage();
+  b.innerHTML=`💶 <b>Paiement à réclamer</b> avant livraison : ${esc(L.slice(0,3).map(x=>cname(x[1])||'sans nom').join(', '))}${L.length>3?'…':''} <u>Voir</u>`;
+  const seen=LS.get('cc_paynot',{}),t=td(),nw=L.filter(([id])=>seen[id]!==t);
+  if(nw.length){nw.forEach(([id])=>seen[id]=t);LS.set('cc_paynot',seen);toast('Paiement manquant avant livraison : '+nw.map(x=>cname(x[1])).join(', '));
+    try{if(window.Notification&&Notification.permission==='granted')new Notification('Côté Carrelage – paiement avant livraison',{body:nw.map(([id,x])=>{const l=livOf(x);return cname(x)+' : livraison le '+fr(l&&l.d)+', '+payState(x).t}).join('\n')})}catch(e){}}}
+window.payNotify=payNotify;
+const rn0=relNotify;window.relNotify=function(...a){const r=rn0.apply(this,a);try{payNotify()}catch(e){}return r};
+setTimeout(()=>{try{payNotify()}catch(e){}},4000);setInterval(()=>{try{payNotify()}catch(e){}},30*60e3);
+
+/* tuile « Clients » dans l'onglet Équipe (posée après les autres blocs, qui redessinent cette page) */
+setTimeout(()=>{if(typeof hubPage!=='function')return;const hp0=window.hubPage;window.hubPage=function(...a){const r=hp0.apply(this,a);try{hubTiles()}catch(e){console.warn('suivi hub',e)}return r}},0);
+function hubTiles(){const g=document.querySelector('#main .hgrid');if(!g||g.querySelector('.svtile'))return;
+  const tile=(cls,icn,title,sub,badge,on)=>`<button class="ht ${cls} svtile" onclick="${on}"><span class="htop"><i class="hti">${ic(icn)}</i>${badge?`<b class="unb htb">${badge}</b>`:''}</span><b class="htt">${title}</b><small class="hts">${sub}</small></button>`;
+  const pa=payAlerts().length,rl=myRel().length;
+  g.insertAdjacentHTML('afterbegin',tile('green','users','Clients',pa?pa+' paiement'+(pa>1?'s':'')+' à réclamer':rl?rl+' relance'+(rl>1?'s':''):'Devis, commandes, paiements',pa+rl,'cliPage()'))}
+})();
+/* SUIVI:END */
 </script>
 </body>
 </html>
