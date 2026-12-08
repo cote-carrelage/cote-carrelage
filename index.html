@@ -2453,6 +2453,8 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) : retour par balayage du bord, bouton Retour du navigateur, suppression par balayage + Annuler, transitions */
 (function(){
   const $m=()=>document.getElementById('main');
@@ -2687,23 +2689,38 @@ window.relPage=function(){try{navRec({n:'relPage',a:[]})}catch(e){}setTab('sel')
   M.querySelectorAll('[data-relok]').forEach(b=>b.onclick=()=>{const id=b.dataset.relok;setSel(id,c=>{if(b.dataset.au==='1'){c.rlN=(c.rlN||0)+1;c.rlD=td()}else c.relOk=c.rel});toast('Relance notée comme faite.');relNotify();relPage()});
   M.querySelectorAll('[data-rres]').forEach(b=>b.onclick=()=>{setSel(b.dataset.id,c=>{c.res=b.dataset.rres;c.resd=td()});toast(b.dataset.rres==='acc'?'Devis noté accepté.':'Devis noté refusé.');relNotify();relPage()})};
 
+/* livraison saisie dans la sélection -> planning transport (GS.trp, même fiche que la page Planning transport) */
+const trpId=id=>'trp:sel'+id;
+const s_cur=()=>SEL().cur;
+function trpMat(c){const p=SELPRO;try{SELPRO=!!c.pro;return (c.items||[]).filter(it=>!/^free:(fu:|tr)/.test(String(it.k))).map(it=>{const l=selLine(it);return (l.real||l.q?nb(+(+(l.real||l.q)).toFixed(2))+' '+(l.unit||'')+' ':'')+(l.code?'['+l.code+'] ':'')+(l.txt||it.t||'')+(it.c?' '+it.c:'')}).join(' + ').slice(0,600)}catch(e){return ''}finally{SELPRO=p}}
+function trpSync(id,quiet){const s=SEL(),c=s.list[id];if(!c||typeof gsPut!=='function')return;const k=trpId(id),old=(GS.trp||{})[k];
+  if(!c.livd){if(old){gsDel(k);try{syFlush()}catch(e){}if(!quiet)toast('Livraison retirée du planning.')}return}
+  const p=payState(c),o=Object.assign({},old||{},{dt:c.livd,per:c.livp||'',cli:[cname(c),c.soc].filter(Boolean).join(' – ')||'Client ?',adr:c.adr||'',tel:c.tel||'',mat:trpMat(c),
+    note:[c.chant?'Chantier '+c.chant:'',p.k==='ok'?'payé':p.k==='part'?p.t:'⚠ pas encore payé',c.by?'vendeur '+c.by:''].filter(Boolean).join(' · '),sel:id,done:!!(old&&old.done),by:(old&&old.by)||me()||'Admin',mby:me()});
+  if(old&&old.h)o.h=old.h;gsPut(k,o);try{syFlush()}catch(e){}if(!quiet)toast((old?'Planning livraison mis à jour':'Ajoutée au planning livraison')+' : '+fr(c.livd)+'.')}
+window.trpSync=trpSync;
+function trpOpen(d){const m=x=>{const t=new Date(x+'T12:00');t.setDate(t.getDate()-((t.getDay()+6)%7));return t};const wk=Math.round((m(d)-m(td()))/(7*864e5));trpPage(wk)}
+
 /* bloc « Suivi du devis » dans la sélection */
 function suiviHtml(c){const t=tot(c),l=livOf(c),p=payState(c),due=relDue(c),nx=c.dv&&!c.res&&(c.rlN||0)<2?addD(c.rlD||c.dv,7):null;
   return `<fieldset class="adrf svf" id="svf"><legend>Suivi du devis et du paiement</legend><div class="adrg">
   <label>Devis envoyé le<input type="date" data-sv="dv" value="${esc(c.dv||'')}"></label>
   <label>Réponse du client<select data-sv="res">${Object.entries(RES).map(([k,v])=>`<option value="${k}"${(c.res||'')===k?' selected':''}>${v}</option>`).join('')}</select></label>
   <label>Livraison prévue le<input type="date" data-sv="livd" value="${esc(c.livd||'')}"></label>
+  <label>Créneau de livraison<select data-sv="livp"><option value="">— non précisé —</option><option value="m"${c.livp==='m'?' selected':''}>Matin</option><option value="a"${c.livp==='a'?' selected':''}>Après-midi</option></select></label>
   <label>Paiement reçu le<input type="date" data-sv="pay" value="${esc(c.pay||'')}"></label>
   <label>Montant reçu (acompte)<input data-sv="pam" inputmode="decimal" placeholder="vide = tout payé" value="${esc(c.pam||'')}"></label></div>
   <p class="svinfo">Total ${eur(t.ht)} HT · <b class="svp ${p.k}">${esc(p.t)}</b>${l?` · livraison ${l.src==='camion'?'prévue (camion) ':''}le ${fr(l.d)}`:''}${due?' · <b class="svp no">relance à faire</b>':nx?' · relance automatique le '+fr(nx):''}${c.rlN?' · relancé '+c.rlN+' fois':''}</p>${(()=>{if(c.res==='ref')return '';const H=hausseOf(c);return H.length?`<div class="check warn">⚠ Hausse usine depuis le devis : ${H.map(h=>esc(h.t)+' +'+String(h.pct.toFixed(1)).replace('.',',')+' % (le '+fr(h.d)+')').join(' ; ')}. Les prix affichés sont déjà les nouveaux.</div>`:''})()}
+  ${c.livd?`<p class="svinfo">${(GS.trp||{})[trpId(s_cur())]?`🚚 Inscrite au planning livraison le <b>${fr(c.livd)}</b>${c.livp?' ('+(c.livp==='m'?'matin':'après-midi')+')':''}. <button type="button" class="fbtn" id="svtrpu">↻ Mettre à jour (articles, adresse)</button> <button type="button" class="fbtn" id="svtrpv">Voir le planning</button>`:`<button type="button" class="fbtn" id="svtrpu">🚚 Inscrire au planning livraison</button>`}</p>`:''}
   ${c.name?`<button type="button" class="btn2 light" data-cli-open="${esc(ckey(c))}">${ic('users')} Fiche client complète</button>`:''}</fieldset>`}
 const sp0=selPage;
 window.selPage=function(...a){const r=sp0.apply(this,a);try{selHook()}catch(e){console.warn('suivi',e)}return r};
 function selHook(){const M=document.getElementById('main');if(!M.querySelector('.selp'))return;const s=SEL(),c=s.list[s.cur];if(!c)return;
   const ro=!ISADM&&!selMine(c),af=M.querySelector('.adrf');if(af&&!M.querySelector('#svf')){af.insertAdjacentHTML('beforebegin',suiviHtml(c))}
   M.querySelectorAll('[data-sv]').forEach(x=>{if(ro){x.disabled=true;return}x.onchange=()=>{const s=SEL(),cc=s.list[s.cur];if(!cc)return;const k=x.dataset.sv;cc[k]=x.value.trim();if(k==='res')cc.resd=cc.res?td():'';
-    if(k==='dv'){cc.rlN=0;cc.rlD=''}SELset(s);relNotify();payNotify();const y=scrollY;selPage();scrollTo(0,y)}});
+    if(k==='dv'){cc.rlN=0;cc.rlD=''}SELset(s);if(k==='livd'||k==='livp'||(k==='pay'||k==='pam')&&(GS.trp||{})[trpId(s.cur)])trpSync(s.cur,k==='pay'||k==='pam');relNotify();payNotify();const y=scrollY;selPage();scrollTo(0,y)}});
   M.querySelectorAll('[data-cli-open]').forEach(b=>b.onclick=()=>cliPage(b.dataset.cliOpen));
+  {const u=document.getElementById('svtrpu');if(u){if(ro)u.disabled=true;else u.onclick=()=>{trpSync(s.cur);const y=scrollY;selPage();scrollTo(0,y)}}const v=document.getElementById('svtrpv');if(v)v.onclick=()=>trpOpen(c.livd)}
   const mark=()=>{const s=SEL(),cc=s.list[s.cur];if(cc&&!cc.dv&&!ro&&cc.items.length){cc.dv=td();SELset(s);toast('Devis noté envoyé aujourd’hui : relance proposée dans 7 jours sans réponse.')}};
   ['spdf','scmail'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',mark)});
   const h=M.querySelector('.clhead');if(h&&!h.querySelector('#clifb'))h.insertAdjacentHTML('beforeend',`<button class="btn2 light" id="clifb">${ic('users')} Fiches clients</button>`);const fb=document.getElementById('clifb');if(fb)fb.onclick=()=>cliPage();
