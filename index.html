@@ -2476,6 +2476,11 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) : retour par balayage du bord, bouton Retour du navigateur, suppression par balayage + Annuler, transitions */
 (function(){
   const $m=()=>document.getElementById('main');
@@ -2638,8 +2643,11 @@ window.selLine=function(x){const l=sl0(x);try{const r=l&&l.r;if(r&&(CATS.meo.has
 /* SUIVI:BEGIN poids estimé sur le devis (08/12/2026) : carrelage = m² × épaisseur (mm) × 2,25 kg ; sacs / seaux = poids écrit dans le libellé (25 kg…) */
 (function(){
 const KGMM=2.25;
+/* épaisseur en mm : « 9,5 » accepté ; 2 ou 3 = centimètres (dalles 20/30 mm) ; vide = 20 mm pour une dalle, sinon 9 mm (cas courant) */
+const epMm=r=>{let e=parseFloat(String(r[3]||'').replace(',','.'));const d20=typeof is20==='function'&&is20(r);if(e>0&&e<4)e=e*10;if(!(e>0)){const m=String([r[1],r[2],r[4]].join(' ')).match(/(\d+(?:[.,]\d+)?)\s*mm\b/i);e=m?parseFloat(m[1].replace(',','.')):0}if(!(e>=4&&e<=40))e=d20?20:9;return e};
+window.epMm=epMm;
 window.poidsL=function(l){try{const r=l&&l.r,q=+(l.real||l.q)||0;if(!r||!q)return null;
-  if(r[6]==='m²'&&+r[3]>0&&!CATS.meo.has(r[0])&&!CATS.outil.has(r[0]))return q*(+r[3])*KGMM;
+  if(r[6]==='m²'&&!CATS.meo.has(r[0])&&!CATS.outil.has(r[0]))return q*epMm(r)*KGMM;
   const m=[r[2],r[1],r[4]].map(x=>String(x||'').match(/(\d+(?:[.,]\d+)?)\s*kg\b/i)).find(Boolean);if(m&&r[6]!=='m²')return q*parseFloat(m[1].replace(',','.'));}catch(e){}return null};
 window.poidsT=function(L){return (L||[]).reduce((a,l)=>a+(poidsL(l)||0),0)};
 if(typeof selText==='function'){const st0=selText;window.selText=function(c,mode){let t=st0(c,mode);try{const p=SELPRO;SELPRO=!!c.pro;const k=poidsT((c.items||[]).map(selLine));SELPRO=p;if(k>=1)t+='\nPoids total estimé : '+Math.round(k).toLocaleString('fr-FR')+' kg'}catch(e){}return t}}
