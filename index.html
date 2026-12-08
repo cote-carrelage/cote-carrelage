@@ -556,6 +556,9 @@ body.rowsw{overflow-x:hidden}
 .svalert{outline:2px solid #C9302C;outline-offset:-2px;border-radius:12px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}.kpis>div{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.kpis b{display:block;font-size:20px}.kpis small{color:var(--muted,#666)}
 #payban{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(186px + env(safe-area-inset-bottom));z-index:39;background:#C9302C;color:#fff;border:0;border-radius:14px;padding:12px 16px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw}
+#dmov{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#dmov .fhead{display:flex;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:-14px;background:var(--bg);padding:6px 0 10px;z-index:2}#dmov .fclose{border:0;background:var(--line);border-radius:50%;width:32px;height:32px;cursor:pointer;flex:none}
+.dmr{border-bottom:1px solid var(--line);padding:8px 0}.dmg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.dmg select:first-child{flex:1 1 260px;min-width:0}.dmcard textarea{width:100%;font:inherit}
 /* SUIVI:END */
 </style>
 </head>
@@ -2447,6 +2450,7 @@ document.addEventListener('click',async e=>{
     await buildFile(await newCodes(u,a));toast('Version téléchargée avec les nouveaux codes.')}
 });
 
+
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) : retour par balayage du bord, bouton Retour du navigateur, suppression par balayage + Annuler, transitions */
 (function(){
   const $m=()=>document.getElementById('main');
@@ -2600,6 +2604,45 @@ document.addEventListener('click',async e=>{
     S.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;if(k==='chat')return chatPage();if(k[0]==='#'){const t=document.querySelector(k);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}const t=g(k);if(t)t.click()})}
 })();
 /* UX-IOS:END */
+/* SUIVI:BEGIN demande client en photo / scan / texte -> lignes de sélection (2026-12-08, lecture Tesseract dans le navigateur, gratuite) */
+(function(){
+const UNIT=/(\d+(?:[.,]\d+)?)\s*(m²|m2|m\s?2|mq|m\.?l\.?|ml|mètres? linéaires?|pcs?|pi[eè]ces?|unit[eé]s?|u\b|bo[iî]tes?|btes?|cartons?|sacs?|palettes?|pal\b)/i;
+const normU=u=>{u=norm(u).replace(/\s/g,'');if(/^(m²|m2|mq)$/.test(u))return 'm²';if(/^(ml|m\.?l\.?|metres?lineaires?)$/.test(u))return 'ml';if(/^(bo[iî]tes?|btes?|cartons?)$/.test(norm(u)))return 'boîte';if(/^sacs?$/.test(u))return 'sac';if(/^(palettes?|pal)$/.test(u))return 'palette';return 'pièce'};
+function parseLine(t){const raw=String(t||'').replace(/\s+/g,' ').trim();if(raw.length<3)return null;
+  const noFmt=raw.replace(/\d+(?:[.,]\d+)?\s*[x×*]\s*\d+(?:[.,]\d+)?(\s*cm)?/gi,' ');const m=noFmt.match(UNIT);
+  let q=m?parseFloat(m[1].replace(',','.')):null,u=m?normU(m[2]):'';const h=codeFind(raw);let i=h?h.i:null,alt=[];
+  const words=noFmt.replace(UNIT,' ').replace(/[^\p{L}\p{N}\s\-]/gu,' ').replace(/\s+/g,' ').trim();
+  if(i==null&&words.length>=3){try{const o=search(raw.replace(UNIT,' '));if(o&&o.out&&o.out.length&&o.out.length<=300)alt=o.out.slice(0,6)}catch(e){}}
+  if(q==null&&i==null&&!alt.length)return null;return {raw,q,u,i,alt,pick:i!=null?i:(alt[0]!=null?alt[0]:-1),on:i!=null||q!=null}}
+const lab=j=>{const r=R[j];return [r[0],r[1],r[2],r[3]?r[3]+' mm':'',r[4]].filter(Boolean).join(' · ')+(r[25]?' ['+String(r[25]).split(' ')[0]+']':'')};
+function qtyFor(r,q,u){if(!q)return 0;if(u==='boîte'){const per=r[6]==='m²'?r[10]:r[9];if(per)q=q*per}const per=r[6]==='m²'?r[10]:r[9];return per?+(Math.ceil(q/per-1e-9)*per).toFixed(3):q}
+let TW=null;
+async function ocr(file){await loadTess();if(!TW){TW=await Tesseract.createWorker('fra+eng');await TW.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'})}
+  const c=await new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,2200/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.4)';x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c)};im.onerror=()=>ko(new Error('image'));im.src=u});
+  const {data}=await TW.recognize(c);return data.text||''}
+function review(text){let o=document.getElementById('dmov');if(!o){o=document.createElement('div');o.id='dmov';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.fclose'))o.remove()})}
+  const L=String(text||'').split(/\r?\n/).map(parseLine).filter(Boolean);
+  o.innerHTML=`<div class="fcard dmcard"><div class="fhead"><b>Demande client : lignes trouvées</b><button class="fclose" aria-label="Fermer">✕</button></div>
+  <p class="muted">Vérifiez chaque ligne : article, quantité, unité. Les lignes sans article reconnu sont ajoutées « à choisir » (vous remplacerez l’article ensuite). Le texte lu est modifiable en bas.</p>
+  ${L.length?`<div class="dml">${L.map((l,n)=>`<div class="dmr"><label class="chute"><input type="checkbox" data-dmon="${n}"${l.on?' checked':''}> <small>${esc(l.raw)}</small></label>
+    <div class="dmg"><select data-dmpk="${n}"><option value="-1">— article hors tarif « à choisir » —</option>${[...new Set([l.i,...l.alt].filter(x=>x!=null))].map(j=>`<option value="${j}"${j===l.pick?' selected':''}>${esc(lab(j))}</option>`).join('')}</select>
+    <input data-dmq="${n}" inputmode="decimal" value="${l.q!=null?String(l.q).replace('.',','):''}" placeholder="qté" style="width:70px"><select data-dmu="${n}">${['m²','boîte','ml','pièce','sac','palette'].map(u=>`<option${u===(l.u||'m²')?' selected':''}>${u}</option>`).join('')}</select></div></div>`).join('')}</div>`:'<p class="check warn">Aucune ligne avec une quantité ou un code reconnu. Corrigez le texte ci-dessous puis « Relire ».</p>'}
+  <label>Texte lu (modifiable, ou collez ici une liste reçue par mail)<textarea id="dmtxt" rows="6">${esc(text||'')}</textarea></label>
+  <div class="acts"><button class="btn2 light" id="dmre">Relire le texte</button>${L.length?` <button class="btn2" id="dmadd" style="background:#248A3D;color:#fff">Ajouter les lignes cochées à la sélection</button>`:''}</div></div>`;
+  o.querySelector('#dmre').onclick=()=>review(o.querySelector('#dmtxt').value);
+  const b=o.querySelector('#dmadd');if(b)b.onclick=()=>{const s=SEL(),c=curSel(s);let n=0;L.forEach((l,k)=>{if(!o.querySelector(`[data-dmon="${k}"]`).checked)return;const j=+o.querySelector(`[data-dmpk="${k}"]`).value,q=parseFloat(String(o.querySelector(`[data-dmq="${k}"]`).value).replace(',','.'))||0,u=o.querySelector(`[data-dmu="${k}"]`).value;
+      if(j>=0){const r=R[j],kk=rkey(r),qq=qtyFor(r,q,u),ex=c.items.find(x=>x.k===kk);if(ex)ex.q=(+ex.q||0)+qq;else c.items.push({k:kk,q:qq,room:c.lastRoom||'',t:[r[0],r[1],r[2],r[4]].filter(Boolean).join(' · '),u:r[6]||''})}
+      else c.items.push({k:'free:dm'+Date.now()+k,q,t:'À choisir : '+l.raw.slice(0,90),u,pm:'Ligne lue sur la demande du client : choisissez l’article et le prix'});n++});
+    SELset(s);o.remove();toast(n+' ligne'+(n>1?'s':'')+' ajoutée'+(n>1?'s':'')+' à la sélection.');selPage()}}
+window.dmReview=review;
+function hook(){const M=document.getElementById('main'),a=M&&M.querySelector('.selp #sart');if(!a||M.querySelector('#dmbtn'))return;
+  a.insertAdjacentHTML('afterend',` <button class="btn2 light sartb" id="dmbtn">${ic('cam')} Demande client (photo, scan ou texte)</button><input type="file" id="dmf" accept="image/*" hidden>`);
+  const f=document.getElementById('dmf');document.getElementById('dmbtn').onclick=()=>{const s=SEL(),c=s.list[s.cur];if(c&&!ISADM&&!selMine(c))return toast('Sélection en consultation seule.');
+    if(confirm('Photo ou scan de la demande ? (Annuler = coller un texte)'))f.click();else review('')};
+  f.onchange=async()=>{const x=f.files[0];f.value='';if(!x)return;toast('Lecture de la demande… (10 à 30 secondes)');try{review(await ocr(x))}catch(e){toast('Lecture impossible : '+(e.message||e)+'. Vous pouvez coller le texte à la place.');review('')}}}
+const sp0=selPage;window.selPage=function(...a){const r=sp0.apply(this,a);try{hook()}catch(e){console.warn('dm',e)}return r};
+})();
+/* SUIVI:END */
 /* SUIVI:BEGIN (suivi des devis, fiches clients, paiements – 2026-12-08). Bloc séparé, inséré par modules\apply_suivi.py */
 (function(){
 const td=()=>new Date().toISOString().slice(0,10);
