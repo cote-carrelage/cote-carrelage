@@ -554,6 +554,21 @@ label.mrow{display:flex!important;align-items:center!important;margin:0!importan
 #dmov .dmg input,#dmov .dmg select{width:100%;min-width:0}
 #dmov .dmr small{overflow-wrap:anywhere}
 #dmov .dminf{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:4px 0 10px}#dmov .dminf label{font-size:12px;color:var(--muted,#6e6e73)}#dmov .dminf input{width:100%;display:block}
+/* 08/12 : fenêtre « Demande client » lisible sur iPhone (fond, marges, défilement, au-dessus de la barre d'onglets) */
+#dmov{z-index:300;align-items:flex-end;-webkit-overflow-scrolling:touch}
+#dmov .dmcard{background:var(--bg,#F5F5F7);color:var(--ink,#1d1d1f);width:100%;max-width:640px;max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px rgba(0,0,0,.25);box-sizing:border-box}
+#dmov .dmcard .fhead{top:-14px}
+#dmov .dmcard p{margin:6px 0 10px}
+#dmov .dmcard .acts{display:flex;flex-wrap:wrap;gap:8px}
+#dmov .dmcard .acts .btn2{flex:1 1 150px;min-height:44px}
+#dmov .dmcard select,#dmov .dmcard input,#dmov .dmcard textarea{font-size:16px;max-width:100%;box-sizing:border-box}
+@media(min-width:700px){#dmov{align-items:center}#dmov .dmcard{border-radius:18px}}
+#dmov .dmcard{overflow-x:hidden}
+#dmov .dmg{display:grid;grid-template-columns:1fr 80px 96px;gap:6px}
+#dmov .dmg select:first-child{grid-column:1/-1;width:100%;min-width:0;text-overflow:ellipsis}
+#dmov .dmg input,#dmov .dmg select{width:100%;min-width:0}
+#dmov .dmr small{overflow-wrap:anywhere}
+#dmov .dminf{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:4px 0 10px}#dmov .dminf label{font-size:12px;color:var(--muted,#6e6e73)}#dmov .dminf input{width:100%;display:block}
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) */
 html{-webkit-text-size-adjust:100%}
 button,a,.row,.mrow,.sitem,label{-webkit-tap-highlight-color:transparent}
@@ -1536,7 +1551,7 @@ function ceramPage(edit,recv){if(!ceramOK())return;setTab('hub');scrollTo(0,0);c
   let dupO=null;if(edit&&String(edit).startsWith('dup:')){const s=GS.inf[edit.slice(4)];if(s){dupO={...s};delete dupO.n;dupO.dt=t}edit='new'}/*CR-DUP*/
   const fs=ceramPage.fs||'cours',fc=ceramPage.fc||'',ALL=crL().sort((a,b)=>(b[1].d||0)-(a[1].d||0));
   const clis=[...new Set(ALL.map(([k,o])=>(o.cli||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
-  const L=ALL.filter(([k,o])=>{const s=crSt(o);return (fs==='tous'||(fs==='cours'?s!=='clos'&&s!=='ok':s===fs))&&(!fc||(o.cli||'').trim()===fc)});
+  const L=ALL.filter(([k,o])=>{const s=crSt(o);return (fs==='tous'||(fs==='aenv'?s!=='clos'&&!o.env:fs==='env'?!!o.env:fs==='cours'?s!=='clos'&&s!=='ok':s===fs))&&(!fc||(o.cli||'').trim()===fc)});
   const cnt={};ALL.forEach(([k,o])=>{const s=crSt(o);cnt[s]=(cnt[s]||0)+1});
   const e=edit?(edit==='new'?(dupO||{dt:t}):{...(GS.inf[edit]||{})}):null,canEd=(k,o)=>ISADM||(o.by===me&&crSt(o)==='att');
   const nv=new Set(ALL.filter(([k,o])=>o.nv).map(([k])=>k));
@@ -1561,7 +1576,7 @@ function ceramPage(edit,recv){if(!ceramOK())return;setTab('hub');scrollTo(0,0);c
   <div class="kpi"><div><b>${cnt.att||0}</b>en attente</div><div class="${cnt.man?'camk-org':''}"><b>${cnt.man||0}</b>manque</div><div><b>${cnt.sur||0}</b>surplus</div><div class="camk-grn"><b>${cnt.ok||0}</b>reçu OK</div></div>
   <div class="crbar"><button class="btn2" id="cradd">+ Ajouter une ligne</button><button class="btn2 light" id="crph">📷 Photo note d’envoi</button><button class="btn2 light" id="crpr">Imprimer fiche de travail</button><input type="file" id="crphf" accept="image/*" hidden></div>
   ${form}${rform}
-  <div class="crflt"><label>Statut<select id="crfs">${[['cours','En cours (attente, manque, surplus)'],['att','En attente'],['man','Manque'],['sur','Surplus'],['ok','Reçu OK'],['clos','Clôturées'],['tous','Toutes']].map(([v,l])=>`<option value="${v}"${fs===v?' selected':''}>${l}</option>`).join('')}</select></label>
+  <div class="crflt"><label>Statut<select id="crfs">${[['cours','En cours (attente, manque, surplus)'],['aenv','À envoyer'],['env','Envoyées'],['att','En attente'],['man','Manque'],['sur','Surplus'],['ok','Reçu OK'],['clos','Clôturées'],['tous','Toutes']].map(([v,l])=>`<option value="${v}"${fs===v?' selected':''}>${l}</option>`).join('')}</select></label>
   <label>Client<select id="crfc"><option value="">Tous</option>${clis.map(c=>`<option${fc===c?' selected':''}>${esc(c)}</option>`).join('')}</select></label></div>
   <div class="crtw"><table class="camt crt"><thead><tr><th>Date</th><th>Client</th><th>Article</th><th class="n">ML cdés</th><th class="n">ML reçus</th><th class="n">Écart</th><th>Notes d’envoi</th><th>Statut</th></tr></thead><tbody>${L.map(row).join('')||'<tr><td colspan="8" class="muted">Aucune ligne pour ce filtre.</td></tr>'}</tbody></table></div>
   ${nr.length?`<h2 class="cur">Lignes de notes non rapprochées (${nr.length})</h2><p class="muted">GINO n’a pas trouvé la ligne de fiche correspondante : rattachez-la ou ignorez-la.</p>${nr.map(([k,x])=>`<div class="agti def" style="opacity:1"><b>Note ${esc(x.note||'?')}${x.dt?' du '+crD(x.dt):''}</b> : ${esc([x.fmt,x.ref,x.cli].filter(Boolean).join(' · '))} · <b>${crN(x.ml)} ML</b>
@@ -1571,7 +1586,7 @@ function ceramPage(edit,recv){if(!ceramOK())return;setTab('hub');scrollTo(0,0);c
   const g=id=>document.getElementById(id),go=()=>{const y=scrollY;ceramPage();scrollTo(0,y)};
   if(ISADM&&nv.size)setTimeout(()=>{nv.forEach(k=>{const o=GS.inf[k];if(o){delete o.nv;gsPut(k,o,1)}});syFlush();hubBadge()},400);
   g('cradd').onclick=()=>ceramPage('new');g('crfs').onchange=x=>{ceramPage.fs=x.target.value;ceramPage()};g('crfc').onchange=x=>{ceramPage.fc=x.target.value;ceramPage()};
-  g('crpr').onclick=()=>{const P=ALL.filter(([k,o])=>crSt(o)==='att'&&(!fc||(o.cli||'').trim()===fc)).reverse();if(!P.length){toast('Aucune ligne en attente à imprimer.');return}crPrint(P)};
+  g('crpr').onclick=()=>{const P=ALL.filter(([k,o])=>crSt(o)==='att'&&!o.env&&(!fc||(o.cli||'').trim()===fc)).reverse();if(!P.length){toast('Aucune ligne à envoyer : toutes sont déjà marquées envoyées.');return}/*CR-WL*/crPrint(P)};
   if(g('crmp'))g('crmp').onclick=()=>{ceramPage.mp=(ceramPage.mp||4)+10;go()};
   if(g('crcan'))g('crcan').onclick=()=>ceramPage();
   if(g('cr_nc')){const ml=g('cr_ml'),nc=g('cr_nc'),hint=g('cr_calc');let last=edit==='new'?'':'keep';
@@ -2570,6 +2585,11 @@ document.addEventListener('click',async e=>{
     if(u===a){toast('Les deux codes doivent être différents.');return}
     await buildFile(await newCodes(u,a));toast('Version téléchargée avec les nouveaux codes.')}
 });
+
+
+
+
+
 
 
 
