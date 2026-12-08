@@ -619,13 +619,15 @@ a{color:var(--acc)}
 .news .ic,.mod{background:#FBEFE9}
 .search input:focus,.calc input:focus,.lock-card input#code:focus,.plprod.ask{box-shadow:0 0 0 3px rgba(181,83,44,.18)}
 /* barre d'onglets */
+.tabbar .v2brand{display:none}
 .tabbar{background:rgba(255,255,255,.96)!important;border-top-color:var(--line)}
 .tabbar button[aria-current=page]{color:var(--acc)!important}
 .tabbar b#selnb:not(:empty),.tabbar b.nb:not(:empty){background:var(--acc)}
 /* PC : la barre d'onglets devient un menu latéral */
 @media (min-width:1000px){
  body.on .tabbar{top:0;bottom:0;right:auto;width:220px;flex-direction:column;justify-content:flex-start;gap:4px;padding:84px 12px 20px;background:var(--navy)!important;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;z-index:30}
- body.on .tabbar::before{content:"Côté Carrelage";position:absolute;top:26px;left:26px;color:#fff;font-weight:700;font-size:18px;letter-spacing:.01em}
+ body.on .tabbar .v2brand{display:block;position:absolute;top:20px;left:14px;right:14px;padding:6px 12px;border-radius:10px;color:#fff;font-weight:700;font-size:18px;letter-spacing:.01em;text-decoration:none}
+ body.on .tabbar .v2brand:hover{background:rgba(255,255,255,.06)}
  body.on .tabbar button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;height:44px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:500;color:#B9C3D6}
  body.on .tabbar button:hover{background:rgba(255,255,255,.06);color:#fff}
  body.on .tabbar button[aria-current=page]{background:rgba(255,255,255,.1);color:#fff!important;font-weight:600;box-shadow:inset 3px 0 0 #E8875A}
@@ -3242,6 +3244,14 @@ setTimeout(()=>{if(typeof hubPage!=='function')return;const hp0=window.hubPage;w
     fab.hidden=!(document.getElementById('spdf')&&S.querySelector('.sitem'));
   }catch(e){}}
   new MutationObserver(run).observe(M,{childList:true});run();
+})();
+/* Côté Carrelage (menu PC + logo de l'en-tête) = retour à l'écran d'accueil */
+(function(){
+  function goHome(e){if(e)e.preventDefault();try{const q=document.getElementById('q');if(q&&q.value){const c=document.getElementById('clear');if(c)c.click();else{q.value='';q.dispatchEvent(new Event('input',{bubbles:true}))}}
+    const t=document.getElementById('tabq');if(t)t.click();scrollTo(0,0);if(q)setTimeout(()=>q.blur(),60)}catch(x){}}
+  const bar=document.getElementById('tabbar');
+  if(bar&&!document.getElementById('v2brand')){const a=document.createElement('a');a.id='v2brand';a.className='v2brand';a.href='#';a.textContent='Côté Carrelage';a.setAttribute('aria-label','Côté Carrelage : écran d’accueil');a.onclick=goHome;bar.insertBefore(a,bar.firstChild)}
+  const img=document.querySelector('#bar .bar-in>img');if(img){img.style.cursor='pointer';img.setAttribute('role','link');img.setAttribute('tabindex','0');img.setAttribute('title','Écran d’accueil');img.addEventListener('click',goHome);img.addEventListener('keydown',e=>{if(e.key==='Enter')goHome(e)})}
 })();
 /* DESIGN-V2-JS:END */
 </script>
