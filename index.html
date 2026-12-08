@@ -889,7 +889,7 @@ function stkApply(){const st=document.getElementById('stkcss');if(st)st.remove()
    sont en stock ; s = 'in' sans sc => tout l'article est en stock (ancien format, article sans coloris). Les agents (ex. stock CAPRI)
    écrivent le même format : {s:'in', sc:[...], by:'<agent>', m:<ms>}. */
 const colsOf=r=>[...new Set(String(r&&r[17]||'').split(/\s*[,;]\s*/).map(x=>x.trim()).filter(Boolean))];
-const stkTxt=o=>o.s==='in'?'En stock'+(o.sc&&o.sc.length?' : '+o.sc.join(', '):''):'';
+const stkTxt=o=>{if(o.s!=='in')return '';const sc=(o.sc||[]).map(x=>x.toLowerCase()),E=Object.entries(o.q||{}).filter(([c])=>!sc.length||sc.includes(c.toLowerCase()));if(E.length)return 'Stock usine'+(o.qd?' au '+o.qd:'')+' : '+E.map(([c,v])=>c+' '+(+v).toLocaleString('fr-FR',{maximumFractionDigits:1})+' m²').join(' · ');return 'En stock'+(o.sc&&o.sc.length?' : '+o.sc.join(', '):'')};
 function infTags(r){const o=infOf(r),u=isTile(r)?upecOf(r):null;return (u?`<small class="utag${u.c?' cert':''}" title="${u.c?'UPEC certifié':'UPEC non certifié'}">${esc(u.v)}</small>`:'')+(o.s==='in'?`<small class="stag in">${esc(stkTxt(o))}</small>`:o.s==='out'?'<small class="stag out">Plus dispo</small>':'')}
 function infHtml(i){const r=R[i],o=infOf(r),t=isTile(r),u=t?upecOf(r):null,p=(u?u.v:'').split(' '),g=pre=>p.find(x=>x[0]===pre)||'';
   const sel=(k,pre,L)=>`<select data-iu="${k}" aria-label="${pre}"><option value="">${pre} –</option>${L.map(v=>`<option${g(pre)===v?' selected':''}>${v}</option>`).join('')}</select>`;
