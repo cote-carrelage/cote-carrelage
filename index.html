@@ -2620,7 +2620,11 @@ function livOf(x){if(x.livd)return {d:x.livd,src:'saisie'};try{const L=cmdFor(x)
 function payState(x){const t=tot(x).ht,pm=+String(x.pam||'').replace(',','.')||0;if(x.pay&&(!pm||pm>=t-0.5))return {k:'ok',t:'Payé le '+fr(x.pay)};if(pm>0)return {k:'part',t:'Acompte '+eur(pm)+(x.pay?' le '+fr(x.pay):'')+' · reste '+eur(Math.max(0,t-pm))};return {k:'no',t:'Pas encore payé'}}
 /* alerte : livraison dans 3 jours ou moins et paiement incomplet (devis accepté ou date de livraison saisie) */
 function payAlerts(){const s=SEL(),t=td(),lim=addD(t,3);return Object.entries(s.list).filter(([id,x])=>{if(!visible(x)||x.res==='ref'||!(x.res==='acc'||x.livd))return false;const l=livOf(x);if(!l||l.d>lim||l.d<addD(t,-1))return false;return payState(x).k!=='ok'})}
-window.SUIVI={tot,relDue,livOf,payState,payAlerts,fr,td,addD,RES};
+/* 5. hausses : articles dont le prix d'achat a augmenté depuis la date du devis (r[18] = ancien prix, r[19] = date du changement) */
+const dIso=s=>{const m=String(s||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?m[3]+'-'+m[2]+'-'+m[1]:''};
+function hausseOf(c){const d0=c.dv||new Date(c.d||0).toISOString().slice(0,10),H=[];(c.items||[]).forEach(it=>{if(String(it.k).startsWith('free:'))return;const i=keyIdx(it.k);if(i==null)return;const r=R[i];
+  if(r[18]==null||r[5]==null||!(r[5]>r[18]+0.005))return;const dc=dIso(r[19]);if(!dc||dc<d0)return;H.push({t:[r[0],r[1],r[2],r[4]].filter(Boolean).join(' · '),o:r[18],p:r[5],pct:(r[5]-r[18])/r[18]*100,d:dc})});return H}
+window.SUIVI={tot,relDue,livOf,payState,payAlerts,hausseOf,fr,td,addD,RES,visible,cname,ckey,me};
 
 const mr0=myRel;
 window.myRel=function(){const a=mr0(),ids=new Set(a.map(e=>e[0])),s=SEL(),m=me();
@@ -2646,7 +2650,7 @@ function suiviHtml(c){const t=tot(c),l=livOf(c),p=payState(c),due=relDue(c),nx=c
   <label>Livraison prévue le<input type="date" data-sv="livd" value="${esc(c.livd||'')}"></label>
   <label>Paiement reçu le<input type="date" data-sv="pay" value="${esc(c.pay||'')}"></label>
   <label>Montant reçu (acompte)<input data-sv="pam" inputmode="decimal" placeholder="vide = tout payé" value="${esc(c.pam||'')}"></label></div>
-  <p class="svinfo">Total ${eur(t.ht)} HT · <b class="svp ${p.k}">${esc(p.t)}</b>${l?` · livraison ${l.src==='camion'?'prévue (camion) ':''}le ${fr(l.d)}`:''}${due?' · <b class="svp no">relance à faire</b>':nx?' · relance automatique le '+fr(nx):''}${c.rlN?' · relancé '+c.rlN+' fois':''}</p>
+  <p class="svinfo">Total ${eur(t.ht)} HT · <b class="svp ${p.k}">${esc(p.t)}</b>${l?` · livraison ${l.src==='camion'?'prévue (camion) ':''}le ${fr(l.d)}`:''}${due?' · <b class="svp no">relance à faire</b>':nx?' · relance automatique le '+fr(nx):''}${c.rlN?' · relancé '+c.rlN+' fois':''}</p>${(()=>{if(c.res==='ref')return '';const H=hausseOf(c);return H.length?`<div class="check warn">⚠ Hausse usine depuis le devis : ${H.map(h=>esc(h.t)+' +'+String(h.pct.toFixed(1)).replace('.',',')+' % (le '+fr(h.d)+')').join(' ; ')}. Les prix affichés sont déjà les nouveaux.</div>`:''})()}
   ${c.name?`<button type="button" class="btn2 light" data-cli-open="${esc(ckey(c))}">${ic('users')} Fiche client complète</button>`:''}</fieldset>`}
 const sp0=selPage;
 window.selPage=function(...a){const r=sp0.apply(this,a);try{selHook()}catch(e){console.warn('suivi',e)}return r};
@@ -2704,6 +2708,51 @@ function hubTiles(){const g=document.querySelector('#main .hgrid');if(!g||g.quer
   const tile=(cls,icn,title,sub,badge,on)=>`<button class="ht ${cls} svtile" onclick="${on}"><span class="htop"><i class="hti">${ic(icn)}</i>${badge?`<b class="unb htb">${badge}</b>`:''}</span><b class="htt">${title}</b><small class="hts">${sub}</small></button>`;
   const pa=payAlerts().length,rl=myRel().length;
   g.insertAdjacentHTML('afterbegin',tile('green','users','Clients',pa?pa+' paiement'+(pa>1?'s':'')+' à réclamer':rl?rl+' relance'+(rl>1?'s':''):'Devis, commandes, paiements',pa+rl,'cliPage()'))}
+})();
+/* SUIVI:END */
+/* SUIVI:BEGIN tableau de bord du matin + stock qui dort (2026-12-08) */
+(function(){
+const S=window.SUIVI;if(!S)return;const {tot,payAlerts,hausseOf,fr,td,addD,visible,cname}=S;
+const month=()=>td().slice(0,7);
+/* stock : on garde la date de mise en stock (sin) quand un article passe « en stock » */
+const gp0=gsPut;window.gsPut=function(id,obj,quiet){try{if(/^inf:/.test(id)&&obj&&typeof obj==='object'){const ty=recType(id),prev=ty&&GS[ty]&&GS[ty][id];
+  if(obj.s==='in')obj.sin=obj.sin||(prev&&prev.s==='in'&&(prev.sin||prev.m))||Date.now();else delete obj.sin}}catch(e){}return gp0.call(this,id,obj,quiet)};
+function dormant(){const lim=Date.now()-182*864e5,L=[];if(typeof R==='undefined')return L;
+  R.forEach((r,i)=>{const o=infOf(r);if(o.s!=='in'||/\(auto\)/i.test(o.by||''))return;const since=o.sin||o.m||0;if(!since||since>lim)return;L.push({i,r,o,since})});return L.sort((a,b)=>a.since-b.since)}
+function lateOrders(){const t=td();let L=[];try{L=cmdAll().filter(x=>String(x.st||'').toLowerCase()!=='reçu').map(x=>({x,r:cmdRecep(x)})).filter(o=>o.r.d&&o.r.d<t)}catch(e){}return L}
+function selsAll(){const s=SEL();return Object.entries(s.list).filter(([id,x])=>visible(x)&&(x.items||[]).length)}
+window.stkPage=function(){try{navRec({n:'stkPage',a:[]})}catch(e){}setTab('hub');scrollTo(0,0);const M=document.getElementById('main'),L=dormant();
+  const txt=()=>'Promo Côté Carrelage – articles en stock :\n'+L.map(o=>'• '+[o.r[0],o.r[1],o.r[2],o.o.sc&&o.o.sc.length?o.o.sc.join('/'):o.r[4]].filter(Boolean).join(' ')).join('\n');
+  M.innerHTML=`<section class="rem-page plin sel"><h1>Stock qui dort (${L.length})</h1><p class="muted">Articles marqués « en stock » dans l’appli depuis plus de 6 mois (date de mise en stock notée depuis le 08/12/2026 ; avant, date de la dernière modification de la fiche). Les stocks usine automatiques (Capri) ne comptent pas.</p>
+  ${L.length?`<div class="sitems">${L.map(o=>`<div class="sitem"><div class="st"><button class="sfiche" data-sfi="${o.i}">${esc([o.r[0],o.r[1],o.r[2],o.r[4]].filter(Boolean).join(' · '))} ›</button><div class="sv">En stock depuis le ${fr(new Date(o.since).toISOString())}${o.o.sc&&o.o.sc.length?' · '+esc(o.o.sc.join(', ')):''}${o.r[5]!=null&&!document.body.classList.contains('hidepa')?' · achat '+eur(o.r[5])+' / '+esc(o.r[6]||''):''}</div></div></div>`).join('')}</div>
+  <div class="acts"><button class="btn2" id="stkcp">Copier la liste pour une promo</button></div>`:'<p class="muted">Rien pour l’instant.</p>'}
+  <div class="acts"><button class="btn2 light" onclick="dbPage()">Tableau de bord</button></div></section>`;
+  M.querySelectorAll('[data-sfi]').forEach(b=>b.onclick=()=>ficheOv(+b.dataset.sfi));
+  const c=document.getElementById('stkcp');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(txt());toast('Liste copiée : à coller dans un mail, un post ou un SMS.')}catch(e){prompt('Liste à copier :',txt())}}};
+function hausses(){const lim=addD(td(),-120);return selsAll().filter(([id,x])=>x.res!=='ref'&&(x.dv||new Date(x.d||0).toISOString().slice(0,10))>=lim).map(([id,x])=>({id,x,H:hausseOf(x)})).filter(o=>o.H.length)}
+window.dbPage=function(){try{navRec({n:'dbPage',a:[]})}catch(e){}setTab('hub');scrollTo(0,0);const M=document.getElementById('main'),m=month(),A=selsAll();
+  const env=A.filter(([id,x])=>(x.dv||'').slice(0,7)===m),acc=A.filter(([id,x])=>x.res==='acc'&&(x.resd||'').slice(0,7)===m),open=A.filter(([id,x])=>x.dv&&!x.res);
+  const T=a=>a.reduce((s,[id,x])=>{const t=tot(x);s.ht+=t.ht;if(t.ach){s.h2+=t.ht;s.ach+=t.ach}return s},{ht:0,ach:0,h2:0});
+  const te=T(env),ta=T(acc),to=T(open),mg=x=>x.h2?Math.round((x.h2-x.ach)/x.h2*100)+' %':'–',pa=payAlerts(),rl=myRel(),late=lateOrders(),H=hausses(),D=dormant();
+  const open1=(id)=>`data-dbo="${esc(id)}"`;
+  const card=(t,b)=>`<h4 class="hl2">${t}</h4>${b}`;
+  const row=(id,x,sub)=>`<button class="mrow" ${open1(id)}><span class="mtx"><b>${esc(cname(x)||'Sans nom')}${x.chant?' · '+esc(x.chant):''}</b><small>${sub}</small></span><span>${ic('chevron')}</span></button>`;
+  M.innerHTML=`<section class="rem-page plin sel dbp"><h1>Tableau de bord</h1><p class="muted">${new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} · chiffres tirés des sélections de l’appli${ISADM?' (toute l’équipe)':' (les vôtres)'}.</p>
+  <div class="kpis"><div><b>${eur(te.ht)}</b><small>devis envoyés ce mois (${env.length})</small></div><div><b>${eur(ta.ht)}</b><small>acceptés ce mois (${acc.length})</small></div><div><b>${mg(te)}</b><small>marge moyenne des devis du mois</small></div><div><b>${eur(to.ht)}</b><small>devis en attente (${open.length})</small></div></div>
+  ${card(`Paiements à réclamer avant livraison (${pa.length})`,pa.length?`<div class="mlist">${pa.map(([id,x])=>{const l=S.livOf(x);return row(id,x,'livraison le '+fr(l&&l.d)+' · '+esc(S.payState(x).t))}).join('')}</div>`:'<p class="muted">Aucun.</p>')}
+  ${card(`Clients à relancer (${rl.length})`,rl.length?`<div class="mlist">${rl.map(([id,x])=>row(id,x,x.dv?'devis du '+fr(x.dv)+' · '+eur(tot(x).ht)+' HT':'relance prévue le '+fr(x.rel))).join('')}</div><div class="acts"><button class="btn2 light" onclick="relPage()">Préparer les relances</button></div>`:'<p class="muted">Aucun.</p>')}
+  ${card(`Commandes usine en retard (${late.length})`,late.length?`<div class="mlist">${late.map(o=>`<button class="mrow" onclick="camOK()&&camPage()"><span class="mtx"><b>${esc([o.x.u,o.x.c].filter(Boolean).join(' · '))}</b><small>${esc([o.x.n?'cde '+o.x.n:'',o.r.t,o.x.st].filter(Boolean).join(' · '))}</small></span><span>${ic('chevron')}</span></button>`).join('')}</div>`:'<p class="muted">Aucune : toutes les réceptions prévues sont à venir.</p>')}
+  ${card(`Hausses usine sur des devis en cours (${H.length})`,H.length?`<div class="mlist">${H.map(o=>row(o.id,o.x,o.H.map(h=>esc(h.t)+' +'+String(h.pct.toFixed(1)).replace('.',',')+' %').join(' ; '))).join('')}</div>`:'<p class="muted">Aucune hausse depuis les devis des 4 derniers mois.</p>')}
+  ${card(`Stock qui dort (${D.length})`,`<div class="acts"><button class="btn2 light" onclick="stkPage()">${D.length?'Voir les '+D.length+' articles en stock depuis plus de 6 mois':'Voir le stock qui dort'}</button> <button class="btn2 light" onclick="cliPage()">${ic('users')} Fiches clients</button></div>`)}
+  </section>`;
+  M.querySelectorAll('[data-dbo]').forEach(b=>b.onclick=()=>{const s=SEL();s.cur=b.dataset.dbo;LS.set('cc_sel',s);selPage()})};
+/* notification une fois par jour : hausses qui touchent des devis en cours */
+function hNotify(){if(typeof GATED!=='undefined'&&GATED)return;const H=hausses();if(!H.length)return;const t=td();if(LS.get('cc_hnot','')===t)return;LS.set('cc_hnot',t);
+  toast('Hausse usine sur '+H.length+' devis en cours : voir le tableau de bord.');try{if(window.Notification&&Notification.permission==='granted')new Notification('Côté Carrelage – hausse de tarif',{body:H.map(o=>cname(o.x)+' : '+o.H.map(h=>h.t).join(', ')).join('\n')})}catch(e){}}
+setTimeout(()=>{try{hNotify()}catch(e){}},6000);
+/* tuile dans Équipe (après celle des clients) */
+setTimeout(()=>{if(typeof hubPage!=='function')return;const hp0=window.hubPage;window.hubPage=function(...a){const r=hp0.apply(this,a);try{const g=document.querySelector('#main .hgrid');if(g&&!g.querySelector('.dbtile')){const n=payAlerts().length+lateOrders().length+hausses().length;
+  g.insertAdjacentHTML('afterbegin',`<button class="ht indigo svtile dbtile" onclick="dbPage()"><span class="htop"><i class="hti">${ic('star')}</i>${n?`<b class="unb htb">${n}</b>`:''}</span><b class="htt">Tableau de bord</b><small class="hts">Devis, marge, retards, stock</small></button>`)}}catch(e){console.warn('db hub',e)}return r}},0);
 })();
 /* SUIVI:END */
 </script>
