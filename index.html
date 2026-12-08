@@ -1870,8 +1870,8 @@ async function syPull(){if(!SY)return false;try{const since=LS.get('cc_sync_t',0
   if(ch){gsFix();injectCustom();applyOv();if(s.cur&&!s.list[s.cur])s.cur=Object.keys(s.list).sort((a,b)=>(s.list[b].m||s.list[b].d)-(s.list[a].m||s.list[a].d))[0]||'';LS.set('cc_sel',s);selBadge()}
   LS.set('cc_sync_t',mx);await syFlush();admNotify();relNotify();msgNotify();hubBadge();syStat('☁ Synchronisé '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}));return ch}catch(e){syStat('☁ Hors ligne : sélections de cet appareil');return false}}
 setInterval(()=>{if(SY&&!ISADM&&!GATED)profileGate()},60000);
-setInterval(()=>{if(SY&&!document.hidden)syPull().then(ch=>{if(ch&&document.querySelector('.sel'))selPage()})},60000);
-document.addEventListener('visibilitychange',()=>{if(SY&&!document.hidden)syPull().then(ch=>{if(ch&&document.querySelector('.sel'))selPage()})});
+setInterval(()=>{if(SY&&!document.hidden)syPull().then(ch=>{if(ch&&selOnPage())selKeep()})},60000);
+document.addEventListener('visibilitychange',()=>{if(SY&&!document.hidden)syPull().then(ch=>{if(ch&&selOnPage())selKeep()})});
 const selMine=x=>!x||!ME_U||!x.by||x.by===ME_U.n;
 function curSel(s){if(!s.cur||!s.list[s.cur]||(!ISADM&&!selMine(s.list[s.cur]))){const id='s'+Date.now();s.list[id]={name:'',d:Date.now(),items:[],by:ME_U?ME_U.n:''};s.cur=id}return s.list[s.cur]}
 function selBadge(){const s=SEL(),c=s.list[s.cur],n=c?c.items.length:0,b=document.getElementById('selnb');if(b)b.textContent=n?n:''}
@@ -2000,15 +2000,18 @@ function cmdBlock(cc){const L=cmdFor(cc);if(!L.length)return cc.name?`<p class="
   return `<div class="cmdb"><h3>${ic('truck')} Commandes usine liées</h3>${L.map(x=>{const r=cmdRecep(x);return `<div class="cmdl ${r.c}"><b>${esc(x.u)}</b> <small>${esc(x.c)}${x.n?' · n° '+esc(x.n):''}${x.m2?' · '+(+x.m2).toLocaleString('fr-FR')+' m²':''}</small><span class="cmds">${esc(x.st||'—')}</span><div class="cmdr">${esc(r.t)}</div></div>`}).join('')}</div>`}
 function cmdTag(cc){const L=cmdFor(cc).filter(x=>String(x.st||'').toLowerCase()!=='reçu');if(!L.length)return '';const r=L.map(cmdRecep).filter(x=>x.d).sort((a,b)=>a.d<b.d?-1:1)[0];
   return ` <span class="cmdtag">${ic('truck')} ${r?'réception '+new Date(r.d+'T12:00').toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'}):'commande en cours'}</span>`}
+/* 08/12 : la synchro ne rouvre la Sélection que si on est DESSUS (avant : toute page « sel » : Admin, Messages, Équipe…), sans perdre la position ni la saisie en cours */
+function selOnPage(){const a=document.activeElement;return !!document.querySelector('.selp')&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))}
+function selKeep(){const y=scrollY;selPage();scrollTo(0,y)};
 function selPage(){
-  setTab('sel'); if(!selPage.busy&&SY){selPage.busy=1;syPull().then(ch=>{selPage.busy=0;if(ch&&document.querySelector('.sel'))selPage()})}
+  setTab('sel'); if(!selPage.busy&&SY){selPage.busy=1;syPull().then(ch=>{selPage.busy=0;if(ch&&selOnPage())selKeep()})}
   scrollTo(0,0); const M=document.getElementById('main'); const s=SEL(); const ro=!ISADM&&!!s.cur&&!!s.list[s.cur]&&!selMine(s.list[s.cur]); const c=ro?s.list[s.cur]:curSel(s); LS.set('cc_sel',s);
   const ids=Object.keys(s.list).filter(id=>{const x=s.list[id];return id===s.cur||x.name||x.items.length}).sort((a,b)=>s.list[b].d-s.list[a].d);
   SELPRO=!!c.pro; const L=c.items.map(selLine); let ta=0,tp=0; L.forEach(l=>{if(l.ta)ta+=l.ta;if(l.tp)tp+=l.tp});
   const fd=d=>{const x=new Date(d);return String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')+'/'+x.getFullYear()};
   const MOIS=['janvier','fevrier','mars','avril','mai','juin','juillet','aout','septembre','octobre','novembre','decembre'];
   const fdx=d=>{const x=new Date(d);return fd(d)+' '+x.getDate()+'/'+(x.getMonth()+1)+' '+MOIS[x.getMonth()]+' '+x.getFullYear()};
-  M.innerHTML=`<section class="rem-page plin sel"><h1>Sélection client</h1>
+  M.innerHTML=`<section class="rem-page plin sel selp"><h1>Sélection client</h1>
   <div class="clist"><div class="clhead"><b>Liste des clients (${ids.length})</b>${SY?`<small id="systat" class="systat">${esc(SYST||'☁ Synchronisation…')}</small>`:''}<button class="btn2 light" id="snew">+ Nouveau client</button></div>${ro?`<div class="check warn" style="margin:10px 0">Sélection créée par <b>${esc(c.by)}</b> : consultation seule. <button class="btn2 light" id="sdup">Copier dans mes sélections pour la modifier</button></div>`:''}
   <label class="chute" style="margin:8px 0"><input type="checkbox" id="spro"${c.pro?' checked':''}> Appliquer les tarifs pro sur cette sélection <a href="#" id="sprol">(voir les tarifs pro)</a></label>
   <input id="cfind" type="search" placeholder="Client, vendeur (ex. Antoine), téléphone, chantier, date…" autocomplete="off">
