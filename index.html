@@ -2497,6 +2497,11 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) : retour par balayage du bord, bouton Retour du navigateur, suppression par balayage + Annuler, transitions */
 (function(){
   const $m=()=>document.getElementById('main');
@@ -2712,7 +2717,7 @@ function review(text){let o=document.getElementById('dmov');if(!o){o=document.cr
   const b=o.querySelector('#dmadd');if(b)b.onclick=()=>{const s=SEL(),c=curSel(s);let n=0;L.forEach((l,k)=>{if(!o.querySelector(`[data-dmon="${k}"]`).checked)return;const j=+o.querySelector(`[data-dmpk="${k}"]`).value,q=parseFloat(String(o.querySelector(`[data-dmq="${k}"]`).value).replace(',','.'))||0,u=o.querySelector(`[data-dmu="${k}"]`).value;
       if(j>=0){const r=R[j],kk=rkey(r),qq=qtyFor(r,q,u),ex=c.items.find(x=>x.k===kk);if(ex)ex.q=(+ex.q||0)+qq;else c.items.push({k:kk,q:qq,room:c.lastRoom||'',t:[r[0],r[1],r[2],r[4]].filter(Boolean).join(' · '),u:r[6]||''})}
       else c.items.push({k:'free:dm'+Date.now()+k,q,t:'À choisir : '+l.raw.slice(0,90),u,pm:'Ligne lue sur la demande du client : choisissez l’article et le prix'});n++});
-    SELset(s);o.remove();toast(n+' ligne'+(n>1?'s':'')+' ajoutée'+(n>1?'s':'')+' à la sélection.');selPage()}}
+    if(c.dm)c.dmOk=1;SELset(s);o.remove();toast(n+' ligne'+(n>1?'s':'')+' ajoutée'+(n>1?'s':'')+' à la sélection.');selPage()}}
 window.dmReview=review;
 function hook(){const M=document.getElementById('main'),a=M&&M.querySelector('.selp #sart');if(!a||M.querySelector('#dmbtn'))return;
   a.insertAdjacentHTML('afterend',` <button class="btn2 light sartb" id="dmbtn">${ic('cam')} Demande client (photo, scan ou texte)</button><input type="file" id="dmf" accept="image/*" hidden>`);
@@ -2723,7 +2728,16 @@ function hook(){const M=document.getElementById('main'),a=M&&M.querySelector('.s
     o.querySelector('#dmph').onclick=()=>f.click();o.querySelector('#dmtx').onclick=()=>review('')};
   f.onchange=async()=>{const x=f.files[0];f.value='';if(!x)return;const o=document.getElementById('dmov'),card=o&&o.querySelector('.dmcard');if(card)card.innerHTML='<p><b>Lecture de la demande…</b> <span id="dmpc">0</span> %</p><p class="muted">10 à 40 secondes selon la photo. Gardez l’appli ouverte.</p>';
     try{review(await ocr(x,p=>{const e=document.getElementById('dmpc');if(e)e.textContent=p}))}catch(e){toast('Lecture impossible : '+(e&&e.message||e)+'. Collez le texte à la place.');review('')}}}
-const sp0=selPage;window.selPage=function(...a){const r=sp0.apply(this,a);try{hook()}catch(e){console.warn('dm',e)}return r};
+/* 08/12 (test) : sélection créée par l'agent DEMANDES DE PRIX à partir d'un mail client -> bandeau + lecture du mail */
+function dmBan(){const M=document.getElementById('main'),a=M&&M.querySelector('.selp #sart'),s=SEL(),c=s.list[s.cur];if(!a||!c||!c.dm||c.dmOk||M.querySelector('#dmban'))return;
+  const d=c.dmd?new Date(c.dmd).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+  a.closest('.selp').querySelector('#sart').insertAdjacentHTML('beforebegin',`<div id="dmban" class="check" style="background:#EAF3FF;border:1px solid #9CC3F5;border-radius:12px;padding:10px 12px;margin:8px 0">
+    <b>📩 Demande de prix reçue par mail${d?' le '+esc(d):''}</b> <small class="muted">(essai)</small><br><small>${esc(String(c.dm).slice(0,220))}${String(c.dm).length>220?'…':''}</small>
+    <div class="acts" style="margin-top:8px"><button class="btn2" id="dmgo">Proposer les articles</button> <button class="btn2 light" id="dmno">Masquer</button></div></div>`);
+  document.getElementById('dmgo').onclick=()=>review(c.dm);
+  document.getElementById('dmno').onclick=()=>{const s2=SEL(),c2=s2.list[s2.cur];if(c2){c2.dmOk=1;SELset(s2)}document.getElementById('dmban').remove()}}
+try{const og=openGoto;openGoto=function(h){if(String(h).split(':')[0]==='sel'){const id=String(h).slice(4),s=SEL();if(id&&s.list[id]){s.cur=id;LS.set('cc_sel',s)}return selPage()}return og.apply(this,arguments)}}catch(e){console.warn('dm goto',e)}
+const sp0=selPage;window.selPage=function(...a){const r=sp0.apply(this,a);try{hook();dmBan()}catch(e){console.warn('dm',e)}return r};
 })();
 /* SUIVI:END */
 /* SUIVI:BEGIN (suivi des devis, fiches clients, paiements – 2026-12-08). Bloc séparé, inséré par modules\apply_suivi.py */
