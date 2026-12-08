@@ -479,6 +479,21 @@ label.mrow{display:flex!important;align-items:center!important;margin:0!importan
 #dmov .dmg select:first-child{grid-column:1/-1;width:100%;min-width:0;text-overflow:ellipsis}
 #dmov .dmg input,#dmov .dmg select{width:100%;min-width:0}
 #dmov .dmr small{overflow-wrap:anywhere}
+/* 08/12 : fenêtre « Demande client » lisible sur iPhone (fond, marges, défilement, au-dessus de la barre d'onglets) */
+#dmov{z-index:300;align-items:flex-end;-webkit-overflow-scrolling:touch}
+#dmov .dmcard{background:var(--bg,#F5F5F7);color:var(--ink,#1d1d1f);width:100%;max-width:640px;max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px rgba(0,0,0,.25);box-sizing:border-box}
+#dmov .dmcard .fhead{top:-14px}
+#dmov .dmcard p{margin:6px 0 10px}
+#dmov .dmcard .acts{display:flex;flex-wrap:wrap;gap:8px}
+#dmov .dmcard .acts .btn2{flex:1 1 150px;min-height:44px}
+#dmov .dmcard select,#dmov .dmcard input,#dmov .dmcard textarea{font-size:16px;max-width:100%;box-sizing:border-box}
+@media(min-width:700px){#dmov{align-items:center}#dmov .dmcard{border-radius:18px}}
+#dmov .dmcard{overflow-x:hidden}
+#dmov .dmg{display:grid;grid-template-columns:1fr 80px 96px;gap:6px}
+#dmov .dmg select:first-child{grid-column:1/-1;width:100%;min-width:0;text-overflow:ellipsis}
+#dmov .dmg input,#dmov .dmg select{width:100%;min-width:0}
+#dmov .dmr small{overflow-wrap:anywhere}
+#dmov .dminf{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:4px 0 10px}#dmov .dminf label{font-size:12px;color:var(--muted,#6e6e73)}#dmov .dminf input{width:100%;display:block}
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) */
 html{-webkit-text-size-adjust:100%}
 button,a,.row,.mrow,.sitem,label{-webkit-tap-highlight-color:transparent}
@@ -2555,6 +2570,11 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) : retour par balayage du bord, bouton Retour du navigateur, suppression par balayage + Annuler, transitions */
 (function(){
   const $m=()=>document.getElementById('main');
@@ -2755,19 +2775,29 @@ function softFind(raw){if(!R||!R.length)return [];if(!RIX||RIX.n!==R.length){RIX
   for(let i=0;i<RIX.length;i++){const x=RIX[i];if(f1&&!x.includes(' '+f1+' ')&&!x.includes(' '+f2+' '))continue;if(us.length&&!us.some(u=>norm(R[i][0])===u))continue;
     let s=f1?3:0;for(const g of G)if(g.some(v=>x.includes(' '+v)))s+=RUS.has(g[0])?3:norm(R[i][1]).includes(g[0])?2:1;if(s>=(f1?4:2))sc.push([s,i])}
   sc.sort((a,b)=>b[0]-a[0]||a[1]-b[1]);return sc.slice(0,8).map(x=>x[1])}
-/* nom du client, référence chantier, téléphone, mail lus dans la demande */
-function infos(text){const T=String(text||''),g=(re)=>{const m=T.match(re);return m?m[1].replace(/\s+/g,' ').trim().replace(/[.,;:]+$/,''):''};
-  let name=g(/(?:^|\n)\s*(?:client|nom|de|from|soci[ée]t[ée])\s*:\s*([^\n<\[]{3,50})/i);
-  if(!name){const m=T.match(/(?:cordialement|bien\s+[àa]\s+vous|salutations|bonne\s+journ[ée]e|merci)[^\n]*\n+\s*([A-Za-zÀ-ÿ][^\n]{2,40})/i);if(m&&!/@|\d{4}/.test(m[1]))name=m[1].trim()}
-  return {name,chant:g(/(?:r[ée]f(?:[ée]rence)?\.?\s*(?:chantier|client|affaire)?|chantier|projet|affaire)\s*[:\-–n°]*\s*([^\n,;()]{3,50})/i),
-    tel:g(/((?:\+33\s?|0)[1-9](?:[\s.\-]?\d{2}){4})/),mail:g(/([\w.+\-]+@[\w\-]+\.[\w.\-]+)/)}}
+/* nom du client, société, référence chantier, téléphone, mail lus dans la demande (08/12 : formules de politesse écartées,
+   société tirée de l'adresse mail quand la signature est un logo, téléphone choisi parmi les numéros lus) */
+const WEBM=/^(gmail|hotmail|outlook|live|yahoo|orange|wanadoo|free|sfr|laposte|icloud|me|aol|bbox|neuf|numericable|msn)\./i;
+const POLI=/^(cordialement|cdlt|cdt|bien\s+[àa]\s+vous|bien\s+cordialement|salutations|sinc[èe]res|merci|bonne\s+(journ[ée]e|soir[ée]e|fin)|envoy[ée]\s+de|sent\s+from|bonjour|madame|monsieur|tel|t[ée]l|port|mob|mail|www|http)/i;
+function infos(text){const T=String(text||''),Ls=T.split(/\r?\n/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean),cl=x=>String(x||'').replace(/[<\[(].*$/,'').replace(/[.,;:]+$/,'').trim();
+  const okName=x=>x&&x.length>=3&&x.length<=45&&!POLI.test(x)&&!/@|\d{3}/.test(x)&&/[A-Za-zÀ-ÿ]{2}/.test(x);
+  let name='';for(let i=0;i<Ls.length&&!name;i++){const m=Ls[i].match(/^(?:de|from|exp[ée]diteur|client|nom)\s*:\s*(.+)$/i);if(m&&okName(cl(m[1])))name=cl(m[1]);else if(i+1<Ls.length&&/^(?:[àa]|to)\s*:/i.test(Ls[i+1])&&okName(cl(Ls[i])))name=cl(Ls[i])}
+  if(!name){const k=Ls.findIndex(x=>/^(cordialement|cdlt|cdt|bien\s+[àa]\s+vous|bien\s+cordialement|salutations|sinc[èe]res)/i.test(x));if(k>=0)for(let j=k+1;j<Math.min(Ls.length,k+4)&&!name;j++){const c=cl(Ls[j].replace(/^(cordialement|cdlt|cdt)[\s,.]*/i,''));if(okName(c))name=c}}
+  const mails=T.match(/[\w.+\-]+@[\w\-]+(?:\.[\w\-]+)+/g)||[],mail=mails.find(x=>!/cote-carrelage/i.test(x))||'';
+  let soc='';const dm=mail.split('@')[1]||'';if(dm&&!WEBM.test(dm))soc=dm.split('.')[0].replace(/[-_]/g,' ').toUpperCase();
+  /* téléphone : O/l lus à la place de 0/1 corrigés ; préférence au numéro annoncé (Tél, Port., Mob.) et aux portables */
+  const fx=T.replace(/(?<=[\d\s.\-])[Oo](?=[\d\s.\-])/g,'0').replace(/(?<=[\d\s.\-])[lI|](?=[\d\s.\-])/g,'1');let tel='',best=-1;
+  for(const m of fx.matchAll(/(?:\+33\s?\(?0?\)?\s?|(?<!\d)0)\s?[1-9](?:[\s.\-]{0,2}\d{2}){4}(?!\d)/g)){let d=m[0].replace(/\D/g,'');if(d.startsWith('33'))d='0'+d.slice(2).replace(/^0/,'');if(d.length!==10)continue;
+    const pre=fx.slice(Math.max(0,m.index-14),m.index);let s=(/(t[ée]l|port|mob|gsm|portable|phone|☎|📞)/i.test(pre)?3:0)+(/^0[67]/.test(d)?2:0);if(s>best){best=s;tel=d.replace(/(\d{2})(?=\d)/g,'$1 ')}}
+  const ch=T.match(/(?:r[ée]f(?:[ée]rence)?\.?\s*(?:chantier|client|affaire)?|chantier|projet|affaire)\s*[:\-–n°]*\s*([^\n,;()]{3,50})/i);
+  return {name,soc,chant:ch?cl(ch[1]):'',tel,mail}}
 function parseLine(t){const raw=String(t||'').replace(/\s+/g,' ').trim();if(raw.length<3)return null;const okc=(raw.match(/[\p{L}\p{N}]/gu)||[]).length;if(okc<3||okc/raw.length<.6||!/[\p{L}]{3,}/u.test(raw))return null;
   const noFmt=raw.replace(/\d+(?:[.,]\d+)?\s*[x×*]\s*\d+(?:[.,]\d+)?(\s*cm)?/gi,' ');const m=noFmt.match(UNIT);
-  let q=m?parseFloat(m[1].replace(',','.')):null,u=m?normU(m[2]):'';if(!m){const m2=noFmt.match(/(\d+(?:[.,]\d+)?)\s*m\b/i)||(/\d+(?:[.,]\d+)?\s*[x×*]\s*\d/.test(raw)&&raw.match(/(?:^|\s|-)(\d{2,5}(?:[.,]\d+)?)\s+(?=\d+(?:[.,]\d+)?\s*[x×*])/));if(m2){q=parseFloat(m2[1].replace(',','.'));u='m²'}}const h=codeFind(raw);let i=h?h.i:null,alt=[];
+  let q=m?parseFloat(m[1].replace(',','.')):null,u=m?normU(m[2]):'';if(!m){const m2=noFmt.match(/(\d+(?:[.,]\d+)?)\s*m\b/i)||(/\d+(?:[.,]\d+)?\s*[x×*]\s*\d/.test(raw)&&raw.match(/(?:^|\s|-)(\d{2,5}(?:[.,]\d+)?)\s+(?=\d+(?:[.,]\d+)?\s*[x×*])/));if(m2){q=parseFloat(m2[1].replace(',','.'));u='m²'}}const h=codeFind(raw);let i=h?h.i:null,alt=[];if(i==null){const tk=(raw.toUpperCase().match(/\b[A-Z0-9]{5,12}\b/g)||[]).filter(x=>/\d/.test(x)&&/[A-Z]/.test(x));if(tk.length){const j=R.findIndex(r=>r[23]&&tk.includes(String(r[23]).split(' ')[0].toUpperCase()));if(j>=0)i=j}}
   const words=noFmt.replace(UNIT,' ').replace(/[^\p{L}\p{N}\s\-]/gu,' ').replace(/\s+/g,' ').trim();
   if(i==null){try{alt=softFind(raw)}catch(e){}}if(i==null&&!alt.length&&words.length>=3){try{const o=search(raw.replace(UNIT,' '));if(o&&o.out&&o.out.length&&o.out.length<=300)alt=o.out.slice(0,6)}catch(e){}}
   if(q==null&&i==null&&!alt.length)return null;return {raw,q,u,i,alt,pick:i!=null?i:(alt[0]!=null&&q!=null?alt[0]:-1),on:i!=null||q!=null}}
-const lab=j=>{const r=R[j];return [r[0],r[1],r[2],r[3]?r[3]+' mm':'',r[4]].filter(Boolean).join(' · ')+(r[25]?' ['+String(r[25]).split(' ')[0]+']':'')};
+const lab=j=>{const r=R[j];return [r[0],r[1],r[2],r[3]?r[3]+' mm':'',r[4]].filter(Boolean).join(' · ')+(()=>{const rf=String(r[23]||'').split(' ')[0],cd=String(r[25]||'').split(' ')[0],k=/rako/i.test(r[0])?(rf||cd):(cd||rf);return k?' ['+k+']':''})()};
 function qtyFor(r,q,u){if(!q)return 0;if(u==='boîte'){const per=r[6]==='m²'?r[10]:r[9];if(per)q=q*per}const per=r[6]==='m²'?r[10]:r[9];return per?+(Math.ceil(q/per-1e-9)*per).toFixed(3):q}
 /* iPhone (08/12) : photo réduite à 1600 px, gris calculé à la main (canvas.filter n'existe pas sur Safari),
    lecteur libéré après chaque photo (sinon l'iPhone manque de mémoire et la page plante) */
@@ -2778,10 +2808,10 @@ async function ocr(file,prog){await loadTess();
   try{await w.setParameters({tessedit_pageseg_mode:'4',preserve_interword_spaces:'1'});const {data}=await w.recognize(c);return data.text||''}finally{try{await w.terminate()}catch(e){}c.width=c.height=0}}
 function review(text){let o=document.getElementById('dmov');if(!o){o=document.createElement('div');o.id='dmov';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.fclose'))o.remove()})}
   const L=String(text||'').split(/\r?\n/).map(parseLine).filter(Boolean);
-  const s0=SEL(),c0=s0.list[s0.cur]||{},I0=infos(text),I={name:c0.name||I0.name,chant:c0.chant||I0.chant,tel:c0.tel||I0.tel,mail:c0.mail||I0.mail};
+  const s0=SEL(),c0=s0.list[s0.cur]||{},I0=infos(text),I={name:c0.name||I0.name,soc:c0.soc||I0.soc,chant:c0.chant||I0.chant,tel:c0.tel||I0.tel,mail:c0.mail||I0.mail};
   o.innerHTML=`<div class="fcard dmcard"><div class="fhead"><b>Demande client : lignes trouvées</b><button class="fclose" aria-label="Fermer">✕</button></div>
   <p class="muted">Vérifiez chaque ligne : article, quantité, unité. Les lignes sans article reconnu sont ajoutées « à choisir » (vous remplacerez l’article ensuite). Le texte lu est modifiable en bas.</p>
-  <div class="dminf"><label>Client<input id="dmi_name" value="${esc(I.name)}"></label><label>Réf. chantier<input id="dmi_chant" value="${esc(I.chant)}"></label><label>Téléphone<input id="dmi_tel" inputmode="tel" value="${esc(I.tel)}"></label><label>Mail<input id="dmi_mail" inputmode="email" value="${esc(I.mail)}"></label></div>${L.length?`<div class="dml">${L.map((l,n)=>`<div class="dmr"><label class="chute"><input type="checkbox" data-dmon="${n}"${l.on?' checked':''}> <small>${esc(l.raw)}</small></label>
+  <div class="dminf"><label>Client<input id="dmi_name" value="${esc(I.name)}"></label><label>Société<input id="dmi_soc" value="${esc(I.soc)}"></label><label>Réf. chantier<input id="dmi_chant" value="${esc(I.chant)}"></label><label>Téléphone<input id="dmi_tel" inputmode="tel" value="${esc(I.tel)}"></label><label>Mail<input id="dmi_mail" inputmode="email" value="${esc(I.mail)}"></label></div>${L.length?`<div class="dml">${L.map((l,n)=>`<div class="dmr"><label class="chute"><input type="checkbox" data-dmon="${n}"${l.on?' checked':''}> <small>${esc(l.raw)}</small></label>
     <div class="dmg"><select data-dmpk="${n}"><option value="-1">— article hors tarif « à choisir » —</option>${[...new Set([l.i,...l.alt].filter(x=>x!=null))].map(j=>`<option value="${j}"${j===l.pick?' selected':''}>${esc(lab(j))}</option>`).join('')}</select>
     <input data-dmq="${n}" inputmode="decimal" value="${l.q!=null?String(l.q).replace('.',','):''}" placeholder="qté" style="width:70px"><select data-dmu="${n}">${['m²','boîte','ml','pièce','sac','palette'].map(u=>`<option${u===(l.u||'m²')?' selected':''}>${u}</option>`).join('')}</select></div></div>`).join('')}</div>`:'<p class="check warn">Aucune ligne avec une quantité ou un code reconnu. Corrigez le texte ci-dessous puis « Relire ».</p>'}
   <label>Texte lu (modifiable, ou collez ici une liste reçue par mail)<textarea id="dmtxt" rows="6">${esc(text||'')}</textarea></label>
@@ -2790,7 +2820,7 @@ function review(text){let o=document.getElementById('dmov');if(!o){o=document.cr
   const b=o.querySelector('#dmadd');if(b)b.onclick=()=>{const s=SEL(),c=curSel(s);let n=0;L.forEach((l,k)=>{if(!o.querySelector(`[data-dmon="${k}"]`).checked)return;const j=+o.querySelector(`[data-dmpk="${k}"]`).value,q=parseFloat(String(o.querySelector(`[data-dmq="${k}"]`).value).replace(',','.'))||0,u=o.querySelector(`[data-dmu="${k}"]`).value;
       if(j>=0){const r=R[j],kk=rkey(r),qq=qtyFor(r,q,u),ex=c.items.find(x=>x.k===kk);if(ex)ex.q=(+ex.q||0)+qq;else c.items.push({k:kk,q:qq,room:c.lastRoom||'',t:[r[0],r[1],r[2],r[4]].filter(Boolean).join(' · '),u:r[6]||''})}
       else c.items.push({k:'free:dm'+Date.now()+k,q,t:'À choisir : '+l.raw.slice(0,90),u,pm:'Ligne lue sur la demande du client : choisissez l’article et le prix'});n++});
-    ['name','chant','tel','mail'].forEach(k=>{const v=(o.querySelector('#dmi_'+k)||{}).value;if(v&&v.trim())c[k]=v.trim()});if(c.dm)c.dmOk=1;SELset(s);o.remove();toast(n+' ligne'+(n>1?'s':'')+' ajoutée'+(n>1?'s':'')+' à la sélection.');selPage()}}
+    ['name','soc','chant','tel','mail'].forEach(k=>{const v=(o.querySelector('#dmi_'+k)||{}).value;if(v&&v.trim())c[k]=v.trim()});if(c.dm)c.dmOk=1;SELset(s);o.remove();toast(n+' ligne'+(n>1?'s':'')+' ajoutée'+(n>1?'s':'')+' à la sélection.');selPage()}}
 window.dmReview=review;
 function hook(){const M=document.getElementById('main'),a=M&&M.querySelector('.selp #sart');if(!a||M.querySelector('#dmbtn'))return;
   a.insertAdjacentHTML('afterend',` <button class="btn2 light sartb" id="dmbtn">${ic('cam')} Demande client (photo, scan ou texte)</button><input type="file" id="dmf" accept="image/*" hidden>`);
