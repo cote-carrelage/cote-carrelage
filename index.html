@@ -2141,7 +2141,7 @@ function selPage(){
     SELPRO=!!cc.pro;const L2=cc.items.map(selLine),F=feesFor(cc,L2);let ht=L2.reduce((a,l)=>a+(l.sht||0),0)+F.reduce((a,f)=>a+(f.amt||0),0);const rm=+(cc.rem||0),net=ht*(1-rm/100),tva=net*TVA;
     const rn=it=>it.room==='Autre'?(it.roomx||'Autre'):(it.room||'');const rooms=[...new Set(cc.items.map(rn))];const n2=v=>v==null?'':Number(v).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
     const cm=DMODE()==='code';const cond=l=>l.r?(l.r[6]==='m²'&&l.r[10]?nb(l.r[10])+' m² / boîte':l.r[9]?nb(l.r[9])+' '+esc(l.r[6]||'u')+' / colis':esc(l.r[2]&&/\d\s*(kg|l)\b/i.test(l.r[2])?l.r[2]:'')):'';
-    const rows=r=>L2.map((l,n)=>[l,cc.items[n]]).filter(([l,it])=>rn(it)===r).map(([l,it])=>`<tr><td>${l.code?`<b>${esc(l.code)}</b> `:''}${esc(cm&&l.r?l.txtc:l.txt)}${it.c?'<br><small>Couleur : '+esc(it.c)+'</small>':''}${l.boxes?'<br><small>'+l.boxes+' boîte'+(l.boxes>1?'s':'')+'</small>':''}</td><td>${cond(l)}</td><td class=n>${l.q?n2(l.real)+' '+esc(l.unit||''):'–'}</td><td class=n>${l.sh!=null?n2(l.sh):'–'}</td><td class=n>${rm?n2(rm):''}</td><td class=n>${l.sh!=null?n2(l.sh*(1-rm/100)):'–'}</td><td class=n>${l.sht!=null?n2(l.sht*(1-rm/100)):'–'}</td></tr>`).join('');
+    const rows=r=>L2.map((l,n)=>[l,cc.items[n]]).filter(([l,it])=>rn(it)===r).map(([l,it])=>`<tr><td>${l.code?`<b>${esc(l.code)}</b> `:''}${esc(cm&&l.r?l.txtc:l.txt)}${it.c?'<br><small>Couleur : '+esc(it.c)+'</small>':''}${l.boxes?'<br><small>'+l.boxes+' boîte'+(l.boxes>1?'s':'')+'</small>':''}${typeof poidsL==='function'&&poidsL(l)?'<br><small>≈ '+Math.round(poidsL(l)).toLocaleString('fr-FR')+' kg</small>':''}</td><td>${cond(l)}</td><td class=n>${l.q?n2(l.real)+' '+esc(l.unit||''):'–'}</td><td class=n>${l.sh!=null?n2(l.sh):'–'}</td><td class=n>${rm?n2(rm):''}</td><td class=n>${l.sh!=null?n2(l.sh*(1-rm/100)):'–'}</td><td class=n>${l.sht!=null?n2(l.sht*(1-rm/100)):'–'}</td></tr>`).join('');
     const fees=F.filter(f=>f.amt).map(f=>`<tr><td>${cm?'':esc(f.u)+' : '}${esc(f.msg)}</td><td></td><td class=n>1</td><td class=n>${n2(f.amt)}</td><td class=n>${rm?n2(rm):''}</td><td class=n>${n2(f.amt*(1-rm/100))}</td><td class=n>${n2(f.amt*(1-rm/100))}</td></tr>`).join('');
     const html=`<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Devis ${esc(cc.dn)} ${esc(cc.name||'')}</title><style>body{font:12px/1.4 Arial,Helvetica,sans-serif;color:#111;max-width:860px;margin:24px auto;padding:0 18px}header{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}header img{height:60px}.soc{font-size:11.5px}.soc b{font-size:15px}.dv{display:flex;justify-content:space-between;gap:20px;margin:18px 0 14px}.dvb{border:1.5px solid #111;min-width:250px}.dvb h1{margin:0;padding:6px 10px;font-size:20px;letter-spacing:2px;background:#111;color:#fff}.dvb table td{border:0;padding:3px 10px}.cli:empty{visibility:hidden}.cli{border:1px solid #999;border-radius:4px;padding:10px 14px;min-width:260px;font-size:12.5px}table{width:100%;border-collapse:collapse}td,th{padding:5px 6px;border-bottom:1px solid #ddd;vertical-align:top;text-align:left}th{font-size:11px;background:#eee;border-bottom:1.5px solid #111;font-weight:700}.n{text-align:right;white-space:nowrap}.room td{font-weight:700;background:#fafafa;color:#7a5c00}.cap{font-size:11px;color:#444;margin:4px 0 0}.res{margin:12px 0;font-size:11.5px;font-style:italic}.bot{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-top:10px}.tva{width:280px}.tva td,.tva th{border:1px solid #bbb}.tot{width:300px}.tot td{border:1px solid #bbb;padding:5px 8px}.tot .np td{font-size:15px;font-weight:700;background:#111;color:#fff}small{color:#555}.info{margin-top:12px;font-size:11.5px}.reg{margin-top:12px;border:1px solid #999;border-radius:4px;padding:10px 12px;font-size:11.5px}.reg h3{margin:0 0 6px;font-size:12.5px}.rib td{border:0;padding:1px 8px 1px 0}.note{margin-top:12px;padding:8px;background:#f5f5f5;border-radius:4px}footer{margin-top:18px;border-top:1px solid #999;padding-top:6px;font-size:10px;color:#444;text-align:center}button{margin-top:16px;padding:10px 18px;border-radius:10px;border:0;background:#0071e3;color:#fff;font-size:15px}@media print{button{display:none}body{margin:0 auto}}</style>
     <header><img src="${document.querySelector('.bar img').src}" alt="Côté Carrelage"><div class="soc" style="text-align:right"><b>COTE CARRELAGE</b><br>249 RUE DU FAUBOURG DE PARIS - 59500 DOUAI<br>Tél. 03.27.97.65.23<br>contact@cote-carrelage.fr<br>www.cote-carrelage-douai.com</div></header>
@@ -2149,6 +2149,7 @@ function selPage(){
     <div class="cli">${[cc.soc,cc.name&&cc.soc!==cc.name?cc.name:'',...String(cc.adr||'').split(/\s*,\s*|\n+/)].filter(Boolean).map(esc).join('<br>')}${cc.tel?'<br>Tél. : '+esc(cc.tel):''}${cc.mail?'<br>'+esc(cc.mail):''}</div></div>
     <p class="cap">Prix exprimés en EUR HT</p>
     <table><tr><th>Article</th><th>Conditionnement</th><th class=n>Quantité (Uv)</th><th class=n>Prix base</th><th class=n>%</th><th class=n>Prix net</th><th class=n>Montant</th></tr>${rooms.map(r=>`${r||rooms.length>1?`<tr class="room"><td colspan=7>${esc(r||'Divers')}</td></tr>`:''}${rows(r)}`).join('')}${fees}</table>
+    ${(()=>{/*POIDS-DEVIS*/const k=typeof poidsT==='function'?poidsT(L2):0;return k>=1?`<p class="cap"><b>Poids total estimé : ${Math.round(k).toLocaleString('fr-FR')} kg</b> (carrelage : 2,25 kg par m² et par mm d’épaisseur ; sacs : poids indiqué)</p>`:''})()}
     <p class="res">Nous nous réservons la propriété des matériels et fournitures jusqu’au paiement complet du prix par l’acheteur.</p>
     <div class="bot"><table class="tva"><tr><th>Taux TVA</th><th class=n>Base</th><th class=n>Montant</th></tr><tr><td>20 %</td><td class=n>${n2(net)}</td><td class=n>${n2(tva)}</td></tr></table>
     <table class="tot"><tr><td>TOTAL H.T.</td><td class=n>${n2(net)} €</td></tr><tr><td>T.V.A.</td><td class=n>${n2(tva)} €</td></tr><tr><td>TOTAL TTC</td><td class=n>${n2(net+tva)} €</td></tr><tr class="np"><td>NET A PAYER</td><td class=n>${n2(net+tva)} €</td></tr></table></div>
@@ -2465,6 +2466,10 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) : retour par balayage du bord, bouton Retour du navigateur, suppression par balayage + Annuler, transitions */
 (function(){
   const $m=()=>document.getElementById('main');
@@ -2622,6 +2627,16 @@ document.addEventListener('click',async e=>{
 (function(){
 if(typeof selLine!=='function')return;const sl0=selLine;
 window.selLine=function(x){const l=sl0(x);try{const r=l&&l.r;if(r&&(CATS.meo.has(r[0])||CATS.outil.has(r[0]))&&r[1]&&!String(l.txtc||'').includes(r[1]))l.txtc=[r[1],l.txtc].filter(Boolean).join(' · ')}catch(e){}return l};
+})();
+/* SUIVI:END */
+/* SUIVI:BEGIN poids estimé sur le devis (08/12/2026) : carrelage = m² × épaisseur (mm) × 2,25 kg ; sacs / seaux = poids écrit dans le libellé (25 kg…) */
+(function(){
+const KGMM=2.25;
+window.poidsL=function(l){try{const r=l&&l.r,q=+(l.real||l.q)||0;if(!r||!q)return null;
+  if(r[6]==='m²'&&+r[3]>0&&!CATS.meo.has(r[0])&&!CATS.outil.has(r[0]))return q*(+r[3])*KGMM;
+  const m=[r[2],r[1],r[4]].map(x=>String(x||'').match(/(\d+(?:[.,]\d+)?)\s*kg\b/i)).find(Boolean);if(m&&r[6]!=='m²')return q*parseFloat(m[1].replace(',','.'));}catch(e){}return null};
+window.poidsT=function(L){return (L||[]).reduce((a,l)=>a+(poidsL(l)||0),0)};
+if(typeof selText==='function'){const st0=selText;window.selText=function(c,mode){let t=st0(c,mode);try{const p=SELPRO;SELPRO=!!c.pro;const k=poidsT((c.items||[]).map(selLine));SELPRO=p;if(k>=1)t+='\nPoids total estimé : '+Math.round(k).toLocaleString('fr-FR')+' kg'}catch(e){}return t}}
 })();
 /* SUIVI:END */
 /* SUIVI:BEGIN boutons Page précédente / Page suivante, comme un navigateur (08/12/2026) */
