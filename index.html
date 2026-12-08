@@ -661,6 +661,45 @@ body.hidepa .bar .pahide{color:#13233F!important}
  body .kcalc #kdisp{background:var(--surface)!important;border-color:var(--line)!important}
  .ht .hti,.qt.blue i,.qt.gray i,.qt.green i{background:#2B3F63!important}
 }
+/* LOT 2 (08/12) : écrans Sélection, CERAM, accueil */
+body .btn2.v2primary,body #cradd{background:var(--acc)!important;color:#fff!important;box-shadow:0 4px 14px rgba(181,83,44,.25)}
+.selp .sitem{background:var(--surface);border:0!important;border-radius:18px;padding:14px;margin:0 0 10px;box-shadow:0 1px 2px rgba(19,35,63,.06)}
+.selp .sitems{margin-top:12px}
+.selp .stot,.selside .stot{background:var(--surface);border-radius:18px;padding:14px;box-shadow:0 1px 2px rgba(19,35,63,.06)}
+.selside .v2h{margin:18px 0 8px;font-size:13px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+.selside .acts{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.selside .acts .btn2{margin:0!important;width:100%;text-align:center;justify-content:center}
+#v2fab{position:fixed;left:16px;right:16px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:39;height:52px;border:0;border-radius:16px;background:var(--acc);color:#fff;font:inherit;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 18px rgba(181,83,44,.35);cursor:pointer}
+#v2fab[hidden],body.present #v2fab,body:not(.on) #v2fab{display:none!important}
+body.v2sel main{padding-bottom:150px}
+.kpi div,.kpis>div{border:0!important;border-radius:18px!important;padding:14px 16px!important;box-shadow:0 1px 2px rgba(19,35,63,.06);background:var(--surface)!important}
+.kpi b{font-size:28px;letter-spacing:-.02em}
+.kpi .camk-org{box-shadow:inset 0 0 0 2px #E8A65A}.kpi .camk-grn{box-shadow:inset 0 0 0 2px #7FC49A}
+.camb{border-radius:999px;padding:2px 9px}
+.camb.grn{background:#E3F3E9!important;color:#1F7A45!important}
+.camb.org{background:#FDF0DC!important;color:#A85A00!important}
+.camb.red{background:#FDE7E5!important;color:#B42318!important}
+.crtw{background:var(--surface);border-radius:18px;padding:6px 10px;box-shadow:0 1px 2px rgba(19,35,63,.06)}
+.crt tr.urg td{background:rgba(180,35,24,.05)}
+@media (max-width:820px){
+ .crtw{background:none;box-shadow:none;padding:0}
+ .crt tr{background:var(--surface);border:0!important;border-radius:18px!important;padding:12px 14px!important;box-shadow:0 1px 2px rgba(19,35,63,.06)}
+}
+@media (min-width:1000px){
+ #v2fab{display:none!important}
+ body.v2sel main{padding-bottom:80px}
+ body.on .rem-page.selp{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) 330px;column-gap:28px;align-items:start}
+ body.on .selp>*{grid-column:1}
+ body.on .rem-page.crp{max-width:1240px}
+ body.on .selp>.selside{grid-column:2;grid-row:1/span 60;position:sticky;top:96px}
+ body.on .selside .v2h{margin-top:6px}
+}
+@media (prefers-color-scheme:dark){
+ .camb.grn{background:#173A22!important;color:#7FD39B!important}
+ .camb.org{background:#3D2410!important;color:#F2B36B!important}
+ .camb.red{background:#3E1A17!important;color:#F59A90!important}
+ body .btn2:not(.light):not(.v2primary):not(#ssave){background:#2B3F63!important;color:#fff!important}
+}
 /* DESIGN-V2:END */
 </style>
 </head>
@@ -3182,6 +3221,29 @@ setTimeout(()=>{if(typeof hubPage!=='function')return;const hp0=window.hubPage;w
   const r=sp0.apply(this,a);last=SEL().cur;if(same&&y>0){scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y));setTimeout(()=>{if(Math.abs(scrollY-y)>40)scrollTo(0,y)},60)}return r};
   const sb=document.getElementById('selbtn');if(sb)sb.onclick=()=>{last='';selPage()};})();
 /* SUIVI:END */
+</script>
+<script id="design-v2-js">
+/* DESIGN-V2-JS:BEGIN (lot 2, 2026-12-08) : récap Sélection à droite sur PC + bouton devis fixe sur iPhone */
+(function(){
+  const M=document.getElementById('main');if(!M)return;
+  const ICO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>';
+  function run(){try{
+    const S=M.querySelector('.selp');document.body.classList.toggle('v2sel',!!S);
+    let fab=document.getElementById('v2fab');
+    if(!S){if(fab)fab.hidden=true;return}
+    if(!S.dataset.v2){S.dataset.v2='1';
+      const st=S.querySelector(':scope>.stot'),acts=S.querySelector(':scope>.acts');
+      if(st||acts){const side=document.createElement('aside');side.className='selside';
+        if(st){const h=document.createElement('h2');h.className='v2h';h.textContent='Récapitulatif';side.appendChild(h);side.appendChild(st)}
+        if(acts)side.appendChild(acts);S.appendChild(side)}
+      const pdf=document.getElementById('spdf');if(pdf)pdf.classList.add('v2primary');}
+    if(!fab){fab=document.createElement('button');fab.id='v2fab';fab.type='button';fab.innerHTML=ICO+'<span>Créer le devis PDF</span>';
+      fab.onclick=()=>{const b=document.getElementById('spdf');if(b)b.click()};document.body.appendChild(fab)}
+    fab.hidden=!(document.getElementById('spdf')&&S.querySelector('.sitem'));
+  }catch(e){}}
+  new MutationObserver(run).observe(M,{childList:true});run();
+})();
+/* DESIGN-V2-JS:END */
 </script>
 </body>
 </html>
