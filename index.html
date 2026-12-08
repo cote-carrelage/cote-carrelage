@@ -456,6 +456,15 @@ label.mrow{display:flex!important;align-items:center!important;margin:0!importan
  .hello{padding-top:6px!important;margin-top:0!important}body.home #main>.colrow{display:none!important}.pahide{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
 }
 #sbox{position:relative}#sugg{position:absolute;left:0;right:0;top:100%;margin-top:6px;max-height:min(60vh,460px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:30;padding:4px}#sugg .sgh{font-size:12px;color:var(--ink2);padding:6px 10px}#sugg button{display:flex;width:100%;align-items:baseline;gap:8px;border:0;background:none;text-align:left;padding:9px 10px;border-radius:10px;font-size:15px;cursor:pointer;color:inherit}#sugg button:hover,#sugg button:focus{background:var(--bg)}#sugg small{color:var(--ink2);font-size:12px}#sugg span{margin-left:auto;color:var(--ink3);font-size:12px}
+/* 08/12 : fenêtre « Demande client » lisible sur iPhone (fond, marges, défilement, au-dessus de la barre d'onglets) */
+#dmov{z-index:300;align-items:flex-end;-webkit-overflow-scrolling:touch}
+#dmov .dmcard{background:var(--bg,#F5F5F7);color:var(--ink,#1d1d1f);width:100%;max-width:640px;max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px rgba(0,0,0,.25);box-sizing:border-box}
+#dmov .dmcard .fhead{top:-14px}
+#dmov .dmcard p{margin:6px 0 10px}
+#dmov .dmcard .acts{display:flex;flex-wrap:wrap;gap:8px}
+#dmov .dmcard .acts .btn2{flex:1 1 150px;min-height:44px}
+#dmov .dmcard select,#dmov .dmcard input,#dmov .dmcard textarea{font-size:16px;max-width:100%;box-sizing:border-box}
+@media(min-width:700px){#dmov{align-items:center}#dmov .dmcard{border-radius:18px}}
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) */
 html{-webkit-text-size-adjust:100%}
 button,a,.row,.mrow,.sitem,label{-webkit-tap-highlight-color:transparent}
@@ -573,6 +582,11 @@ body.gate .navpn,body.present .navpn{display:none}
 #dmov .dmcard .acts .btn2{flex:1 1 150px;min-height:44px}
 #dmov .dmcard select,#dmov .dmcard input,#dmov .dmcard textarea{font-size:16px;max-width:100%;box-sizing:border-box}
 @media(min-width:700px){#dmov{align-items:center}#dmov .dmcard{border-radius:18px}}
+#dmov .dmcard{overflow-x:hidden}
+#dmov .dmg{display:grid;grid-template-columns:1fr 80px 96px;gap:6px}
+#dmov .dmg select:first-child{grid-column:1/-1;width:100%;min-width:0;text-overflow:ellipsis}
+#dmov .dmg input,#dmov .dmg select{width:100%;min-width:0}
+#dmov .dmr small{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -2516,6 +2530,11 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) : retour par balayage du bord, bouton Retour du navigateur, suppression par balayage + Annuler, transitions */
 (function(){
   const $m=()=>document.getElementById('main');
@@ -2703,21 +2722,21 @@ setTimeout(add,0);setInterval(()=>{add();upd()},600);
 (function(){
 const UNIT=/(\d+(?:[.,]\d+)?)\s*(m²|m2|m\s?2|mq|m\.?l\.?|ml|mètres? linéaires?|pcs?|pi[eè]ces?|unit[eé]s?|u\b|bo[iî]tes?|btes?|cartons?|sacs?|palettes?|pal\b)/i;
 const normU=u=>{u=norm(u).replace(/\s/g,'');if(/^(m²|m2|mq)$/.test(u))return 'm²';if(/^(ml|m\.?l\.?|metres?lineaires?)$/.test(u))return 'ml';if(/^(bo[iî]tes?|btes?|cartons?)$/.test(norm(u)))return 'boîte';if(/^sacs?$/.test(u))return 'sac';if(/^(palettes?|pal)$/.test(u))return 'palette';return 'pièce'};
-function parseLine(t){const raw=String(t||'').replace(/\s+/g,' ').trim();if(raw.length<3)return null;
+function parseLine(t){const raw=String(t||'').replace(/\s+/g,' ').trim();if(raw.length<3)return null;const okc=(raw.match(/[\p{L}\p{N}]/gu)||[]).length;if(okc<3||okc/raw.length<.6||!/[\p{L}]{3,}/u.test(raw))return null;
   const noFmt=raw.replace(/\d+(?:[.,]\d+)?\s*[x×*]\s*\d+(?:[.,]\d+)?(\s*cm)?/gi,' ');const m=noFmt.match(UNIT);
   let q=m?parseFloat(m[1].replace(',','.')):null,u=m?normU(m[2]):'';const h=codeFind(raw);let i=h?h.i:null,alt=[];
   const words=noFmt.replace(UNIT,' ').replace(/[^\p{L}\p{N}\s\-]/gu,' ').replace(/\s+/g,' ').trim();
   if(i==null&&words.length>=3){try{const o=search(raw.replace(UNIT,' '));if(o&&o.out&&o.out.length&&o.out.length<=300)alt=o.out.slice(0,6)}catch(e){}}
-  if(q==null&&i==null&&!alt.length)return null;return {raw,q,u,i,alt,pick:i!=null?i:(alt[0]!=null?alt[0]:-1),on:i!=null||q!=null}}
+  if(q==null&&i==null&&!alt.length)return null;return {raw,q,u,i,alt,pick:i!=null?i:(alt[0]!=null&&m?alt[0]:-1),on:i!=null||!!m}}
 const lab=j=>{const r=R[j];return [r[0],r[1],r[2],r[3]?r[3]+' mm':'',r[4]].filter(Boolean).join(' · ')+(r[25]?' ['+String(r[25]).split(' ')[0]+']':'')};
 function qtyFor(r,q,u){if(!q)return 0;if(u==='boîte'){const per=r[6]==='m²'?r[10]:r[9];if(per)q=q*per}const per=r[6]==='m²'?r[10]:r[9];return per?+(Math.ceil(q/per-1e-9)*per).toFixed(3):q}
 /* iPhone (08/12) : photo réduite à 1600 px, gris calculé à la main (canvas.filter n'existe pas sur Safari),
    lecteur libéré après chaque photo (sinon l'iPhone manque de mémoire et la page plante) */
 async function ocr(file,prog){await loadTess();
-  const c=await new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{try{const s=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
-    const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){let g=.299*p[i]+.587*p[i+1]+.114*p[i+2];g=g>200?255:g<60?0:(g-60)*255/140;p[i]=p[i+1]=p[i+2]=g}x.putImageData(d,0,0);ok(c)}catch(e){ko(e)}};im.onerror=()=>ko(new Error('image illisible'));im.src=u});
+  const c=await new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{try{const mx=Math.max(im.naturalWidth,im.naturalHeight),s=mx>2000?2000/mx:mx<1400?1400/mx:1,c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){let g=.299*p[i]+.587*p[i+1]+.114*p[i+2];g=g>235?255:g<25?0:(g-25)*255/210;p[i]=p[i+1]=p[i+2]=g}x.putImageData(d,0,0);ok(c)}catch(e){ko(e)}};im.onerror=()=>ko(new Error('image illisible'));im.src=u});
   const w=await Tesseract.createWorker('fra',1,{logger:m=>{if(prog&&m.status==='recognizing text')prog(Math.round(m.progress*100))}});
-  try{await w.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});const {data}=await w.recognize(c);return data.text||''}finally{try{await w.terminate()}catch(e){}c.width=c.height=0}}
+  try{await w.setParameters({tessedit_pageseg_mode:'4',preserve_interword_spaces:'1'});const {data}=await w.recognize(c);return data.text||''}finally{try{await w.terminate()}catch(e){}c.width=c.height=0}}
 function review(text){let o=document.getElementById('dmov');if(!o){o=document.createElement('div');o.id='dmov';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.fclose'))o.remove()})}
   const L=String(text||'').split(/\r?\n/).map(parseLine).filter(Boolean);
   o.innerHTML=`<div class="fcard dmcard"><div class="fhead"><b>Demande client : lignes trouvées</b><button class="fclose" aria-label="Fermer">✕</button></div>
