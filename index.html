@@ -561,6 +561,7 @@ body.rowsw{overflow-x:hidden}
 .dmr{border-bottom:1px solid var(--line);padding:8px 0}.dmg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.dmg select:first-child{flex:1 1 260px;min-width:0}.dmcard textarea{width:100%;font:inherit}
 .navpn{display:inline-flex;gap:4px;flex:none;margin:0 6px}.navb{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink,#1d1d1f);font-size:24px;line-height:1;padding:0 0 3px;cursor:pointer}.navb:disabled{opacity:.3;cursor:default}
 body.gate .navpn,body.present .navpn{display:none}
+.svfold{border:1px solid var(--line);border-radius:14px;padding:4px 12px;margin:12px 0}.svfold>summary{cursor:pointer;padding:8px 0;list-style:revert}.svfold>summary small{display:block;color:var(--muted,#666);font-size:12.5px;margin-top:2px}.svfold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
 /* SUIVI:END */
 </style>
 </head>
@@ -2470,6 +2471,11 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) : retour par balayage du bord, bouton Retour du navigateur, suppression par balayage + Annuler, transitions */
 (function(){
   const $m=()=>document.getElementById('main');
@@ -2761,6 +2767,7 @@ function selHook(){const M=document.getElementById('main');if(!M.querySelector('
   const ro=!ISADM&&!selMine(c),af=M.querySelector('.adrf');if(af&&!M.querySelector('#svf')){af.insertAdjacentHTML('beforebegin',suiviHtml(c))}
   M.querySelectorAll('[data-sv]').forEach(x=>{if(ro){x.disabled=true;return}x.onchange=()=>{const s=SEL(),cc=s.list[s.cur];if(!cc)return;const k=x.dataset.sv;cc[k]=x.value.trim();if(k==='res')cc.resd=cc.res?td():'';
     if(k==='dv'){cc.rlN=0;cc.rlD=''}SELset(s);if(k==='livd'||k==='livp'||(k==='pay'||k==='pam')&&(GS.trp||{})[trpId(s.cur)])trpSync(s.cur,k==='pay'||k==='pam');relNotify();payNotify();const y=scrollY;selPage();scrollTo(0,y)}});
+  foldSuivi(M,c);
   M.querySelectorAll('[data-cli-open]').forEach(b=>b.onclick=()=>cliPage(b.dataset.cliOpen));
   {const ci=M.querySelector('[data-cli=cmd]');if(ci){if(c.cmdA&&c.cmd)ci.insertAdjacentHTML('afterend',`<small class="muted">Rempli automatiquement le ${fr(c.cmdA)} à la réception de la confirmation. Si ce n’est pas la bonne commande, effacez-le : il ne sera pas remis.</small>`);
     ci.addEventListener('change',()=>{const s=SEL(),cc=s.list[s.cur];if(!cc)return;if(!ci.value.trim()&&cc.cmdA){cc.cmdNo=1}delete cc.cmdA;SELset(s)})}}
@@ -2771,6 +2778,15 @@ function selHook(){const M=document.getElementById('main');if(!M.querySelector('
   M.querySelectorAll('.clrow[data-open]').forEach(b=>{const x=s.list[b.dataset.open];if(!x)return;const n=b.querySelector('.cln');if(!n)return;
     if(relDue(x)&&!n.querySelector('.relance'))n.insertAdjacentHTML('beforeend','<span class="relance">à relancer</span>');
     if(x.res==='acc')n.insertAdjacentHTML('beforeend','<span class="svtag ok">accepté</span>');else if(x.res==='ref')n.insertAdjacentHTML('beforeend','<span class="svtag ref">refusé</span>');else if(x.dv)n.insertAdjacentHTML('beforeend','<span class="svtag">devis envoyé</span>')})}
+
+/* bloc repliable « Commande, livraison et paiement » : fermé pour faire le devis, ouvert dès que le devis a une réponse ou une livraison */
+function foldSuivi(M,c){if(M.querySelector('#svfold'))return;const rel=M.querySelector('[data-cli=rel]'),af=M.querySelector('.adrf:not(.svf)');if(!rel||!af)return;
+  const start=rel.closest('label');if(!start||start.parentNode!==af.parentNode)return;const nodes=[];for(let n=start;n&&n!==af;n=n.nextSibling)nodes.push(n);
+  const p=payState(c),l=livOf(c),due=relDue(c)||(c.rel&&c.rel<=td()&&c.relOk!==c.rel);
+  const sum=[c.dv?'devis envoyé le '+fr(c.dv):'devis pas encore envoyé',c.res?RES[c.res].toLowerCase():'',c.cmd?'cde '+c.cmd:'',l?'livraison '+fr(l.d):'',c.res==='acc'||c.pay||c.pam?p.t.toLowerCase():'',due?'⚠ relance à faire':''].filter(Boolean).join(' · ');
+  const auto=!!(c.res||c.livd||c.cmd||c.pay||c.pam),open=selPage.svOpen!=null&&selPage.svOpenId===SEL().cur?selPage.svOpen:auto;
+  const d=document.createElement('details');d.id='svfold';d.className='svfold';if(open)d.open=true;d.innerHTML=`<summary><b>Commande, livraison et paiement</b><small>${esc(sum)}</small></summary>`;
+  nodes.forEach(n=>d.appendChild(n));af.after(d);d.ontoggle=()=>{selPage.svOpen=d.open;selPage.svOpenId=SEL().cur}}
 
 /* fiche client : toutes les sélections d'un client (même nom) */
 function clients(){const s=SEL(),G={};Object.entries(s.list).forEach(([id,x])=>{if(!cname(x)||!visible(x))return;const k=ckey(x);(G[k]=G[k]||{k,name:cname(x),soc:'',tel:'',mail:'',L:[]}).L.push([id,x]);const g=G[k];g.soc=g.soc||x.soc||'';g.tel=g.tel||x.tel||'';g.mail=g.mail||x.mail||''});
