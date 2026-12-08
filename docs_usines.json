@@ -1146,5 +1146,181 @@
 "Cinca|MOSAÏQUE GRÈS CÉRAME": {
 "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-mosaico-porcelanico.pdf",
 "page": "https://www.cinca.pt/downloads/"
+},
+"Edimax|BLOOM": {
+"cat": "https://edimaxastor.it/wp-content/uploads/2026/09/ED_BLOOM_Catalogo_Settembre_2026.pdf",
+"page": "https://edimaxastor.it/downloads/"
+},
+"Edimax|CHARME": {
+"cat": "https://edimaxastor.it/wp-content/uploads/2026/10/ED_CHARME_Catalogo_Ottobre_2026.pdf",
+"page": "https://edimaxastor.it/downloads/"
+},
+"Edimax|CONCERT": {
+"cat": "https://edimaxastor.it/wp-content/uploads/2026/09/ED_CONCERT_Catalogo_Settembre_2026.pdf",
+"page": "https://edimaxastor.it/downloads/"
+},
+"Edimax|FEEL": {
+"cat": "https://edimaxastor.it/wp-content/uploads/2026/09/ED_FEEL_Catalogo_Settembre_2026.pdf",
+"page": "https://edimaxastor.it/downloads/"
+},
+"Edimax|GOLDEN AGE": {
+"cat": "https://edimaxastor.it/wp-content/uploads/2026/10/ED_GOLDEN_AGE_Catalogo_Ottobre_2026.pdf",
+"page": "https://edimaxastor.it/downloads/"
+},
+"Edimax|HOME": {
+"cat": "https://edimaxastor.it/wp-content/uploads/2026/09/ED_HOME_Catalogo_Settembre_2026.pdf",
+"page": "https://edimaxastor.it/downloads/"
+},
+"Edimax|MORE": {
+"cat": "https://edimaxastor.it/wp-content/uploads/2026/10/ED_MORE_Catalogo_Ottobre_2026.pdf",
+"page": "https://edimaxastor.it/downloads/"
+},
+"Edimax|MYTIME": {
+"cat": "https://edimaxastor.it/wp-content/uploads/2026/09/ED_MYTIME_Catalogo_Settembre_2026.pdf",
+"page": "https://edimaxastor.it/downloads/"
+},
+"Edimax|NUANCES": {
+"cat": "https://edimaxastor.it/wp-content/uploads/2026/10/ED_NUANCES_Catalogo_Ottobre_2026-LD.pdf",
+"page": "https://edimaxastor.it/downloads/"
+},
+"Edimax|SANDS": {
+"cat": "https://edimaxastor.it/wp-content/uploads/2026/10/ED_SANDS_Catalogo_Ottobre_2026.pdf",
+"page": "https://edimaxastor.it/downloads/"
+},
+"Edimax|SHIZEN": {
+"cat": "https://edimaxastor.it/wp-content/uploads/2026/10/ED_SHIZEN_Catalogo_Ottobre_2026.pdf",
+"page": "https://edimaxastor.it/downloads/"
+},
+"Edimax|SLATY": {
+"cat": "https://edimaxastor.it/wp-content/uploads/2026/12/ED_SLATY_Catalogo_Settembre_2026.pdf",
+"page": "https://edimaxastor.it/downloads/"
+},
+"Edimax|STREAM": {
+"cat": "https://edimaxastor.it/wp-content/uploads/2026/10/ED_STREAM_Catalogo_Settembre_2026.pdf",
+"page": "https://edimaxastor.it/downloads/"
+},
+"Edimax|SYMPHONY": {
+"cat": "https://edimaxastor.it/wp-content/uploads/2026/10/ED_SYMPHONY_Catalogo_Ottobre_2026.pdf",
+"page": "https://edimaxastor.it/downloads/"
+},
+"Edimax|SÉNANQUE": {
+"cat": "https://edimaxastor.it/wp-content/uploads/2026/10/ED_SENANQUE_Catalogo_Ottobre_2026.pdf",
+"page": "https://edimaxastor.it/downloads/"
+},
+"Edimax|VELVET": {
+"cat": "https://edimaxastor.it/wp-content/uploads/2026/10/ED_VELVET_Catalogo_Ottobre_2026.pdf",
+"page": "https://edimaxastor.it/downloads/"
+},
+"Edimax|W3": {
+"cat": "https://edimaxastor.it/wp-content/uploads/2026/10/ED_W3_Catalogo_Ottobre_2026.pdf",
+"page": "https://edimaxastor.it/downloads/"
+},
+"Equipe|ART NOUVEAU": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/ArtNouveau.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|ARTISAN": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Artisan.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|BAMBOO": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Bamboo.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|COSTA NOVA": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Costanova.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|COUNTRY": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Country.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|CURVE": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Curve.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|EARTH": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Earth.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|EVOLUTION": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Evolution.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|HEXATILE": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Hexatile.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|HIKARI": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/HIKARI.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|HOPP": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Hopp.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|KOTA": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/KOTA.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|LANSE": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Lanse.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|MAREA": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/MAREA.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|MASÍA": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Masia.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|METRO": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Metro.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|NARA": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/NARA.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|OCTAGON": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Octagon.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|PICCOLA": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/PICCOLA.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|PORTO": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Porto.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|RAKU": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Raku.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|SABINE": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/SABINE.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|SCALE": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Scale.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|STROMBOLI": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Stromboli.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|VILLAGE": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Village.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Equipe|WAVE": {
+"cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Wave.pdf",
+"page": "https://www.equipeceramicas.com/descargas/"
+},
+"Durstone|XTRA TILE – DURSLAB": {
+"cat": "https://www.durstone.es/wp-content/uploads/DURSLAB-DURSTONE-2026-mail.pdf",
+"page": "https://www.durstone.es/catalogos/"
 }
 }
