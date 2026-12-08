@@ -2640,6 +2640,11 @@ document.addEventListener('click',async e=>{
     S.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;if(k==='chat')return chatPage();if(k[0]==='#'){const t=document.querySelector(k);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}const t=g(k);if(t)t.click()})}
 })();
 /* UX-IOS:END */
+
+
+
+
+
 /* SUIVI:BEGIN devis en mode « code magasin seul » : les produits de mise en œuvre / outillage gardent leur nom (V410, V310…) (08/12/2026) */
 (function(){
 if(typeof selLine!=='function')return;const sl0=selLine;
@@ -2682,10 +2687,13 @@ function parseLine(t){const raw=String(t||'').replace(/\s+/g,' ').trim();if(raw.
   if(q==null&&i==null&&!alt.length)return null;return {raw,q,u,i,alt,pick:i!=null?i:(alt[0]!=null?alt[0]:-1),on:i!=null||q!=null}}
 const lab=j=>{const r=R[j];return [r[0],r[1],r[2],r[3]?r[3]+' mm':'',r[4]].filter(Boolean).join(' · ')+(r[25]?' ['+String(r[25]).split(' ')[0]+']':'')};
 function qtyFor(r,q,u){if(!q)return 0;if(u==='boîte'){const per=r[6]==='m²'?r[10]:r[9];if(per)q=q*per}const per=r[6]==='m²'?r[10]:r[9];return per?+(Math.ceil(q/per-1e-9)*per).toFixed(3):q}
-let TW=null;
-async function ocr(file){await loadTess();if(!TW){TW=await Tesseract.createWorker('fra+eng');await TW.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'})}
-  const c=await new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,2200/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.4)';x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c)};im.onerror=()=>ko(new Error('image'));im.src=u});
-  const {data}=await TW.recognize(c);return data.text||''}
+/* iPhone (08/12) : photo réduite à 1600 px, gris calculé à la main (canvas.filter n'existe pas sur Safari),
+   lecteur libéré après chaque photo (sinon l'iPhone manque de mémoire et la page plante) */
+async function ocr(file,prog){await loadTess();
+  const c=await new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{try{const s=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){let g=.299*p[i]+.587*p[i+1]+.114*p[i+2];g=g>200?255:g<60?0:(g-60)*255/140;p[i]=p[i+1]=p[i+2]=g}x.putImageData(d,0,0);ok(c)}catch(e){ko(e)}};im.onerror=()=>ko(new Error('image illisible'));im.src=u});
+  const w=await Tesseract.createWorker('fra',1,{logger:m=>{if(prog&&m.status==='recognizing text')prog(Math.round(m.progress*100))}});
+  try{await w.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});const {data}=await w.recognize(c);return data.text||''}finally{try{await w.terminate()}catch(e){}c.width=c.height=0}}
 function review(text){let o=document.getElementById('dmov');if(!o){o=document.createElement('div');o.id='dmov';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.fclose'))o.remove()})}
   const L=String(text||'').split(/\r?\n/).map(parseLine).filter(Boolean);
   o.innerHTML=`<div class="fcard dmcard"><div class="fhead"><b>Demande client : lignes trouvées</b><button class="fclose" aria-label="Fermer">✕</button></div>
@@ -2704,8 +2712,12 @@ window.dmReview=review;
 function hook(){const M=document.getElementById('main'),a=M&&M.querySelector('.selp #sart');if(!a||M.querySelector('#dmbtn'))return;
   a.insertAdjacentHTML('afterend',` <button class="btn2 light sartb" id="dmbtn">${ic('cam')} Demande client (photo, scan ou texte)</button><input type="file" id="dmf" accept="image/*" hidden>`);
   const f=document.getElementById('dmf');document.getElementById('dmbtn').onclick=()=>{const s=SEL(),c=s.list[s.cur];if(c&&!ISADM&&!selMine(c))return toast('Sélection en consultation seule.');
-    if(confirm('Photo ou scan de la demande ? (Annuler = coller un texte)'))f.click();else review('')};
-  f.onchange=async()=>{const x=f.files[0];f.value='';if(!x)return;toast('Lecture de la demande… (10 à 30 secondes)');try{review(await ocr(x))}catch(e){toast('Lecture impossible : '+(e.message||e)+'. Vous pouvez coller le texte à la place.');review('')}}}
+    let o=document.getElementById('dmov');if(!o){o=document.createElement('div');o.id='dmov';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.fclose'))o.remove()})}
+    o.innerHTML=`<div class="fcard dmcard"><div class="fhead"><b>Demande client</b><button class="fclose" aria-label="Fermer">✕</button></div><p class="muted">Photo d’une liste, d’un mail ou d’un plan : l’appli lit le texte et propose les lignes. Vous pouvez aussi coller le texte d’un mail.</p>
+      <div class="acts"><button class="btn2" id="dmph">${ic('cam')} Prendre / choisir une photo</button> <button class="btn2 light" id="dmtx">Coller un texte</button></div></div>`;
+    o.querySelector('#dmph').onclick=()=>f.click();o.querySelector('#dmtx').onclick=()=>review('')};
+  f.onchange=async()=>{const x=f.files[0];f.value='';if(!x)return;const o=document.getElementById('dmov'),card=o&&o.querySelector('.dmcard');if(card)card.innerHTML='<p><b>Lecture de la demande…</b> <span id="dmpc">0</span> %</p><p class="muted">10 à 40 secondes selon la photo. Gardez l’appli ouverte.</p>';
+    try{review(await ocr(x,p=>{const e=document.getElementById('dmpc');if(e)e.textContent=p}))}catch(e){toast('Lecture impossible : '+(e&&e.message||e)+'. Collez le texte à la place.');review('')}}}
 const sp0=selPage;window.selPage=function(...a){const r=sp0.apply(this,a);try{hook()}catch(e){console.warn('dm',e)}return r};
 })();
 /* SUIVI:END */
