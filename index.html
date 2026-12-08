@@ -564,6 +564,15 @@ body.gate .navpn,body.present .navpn{display:none}
 .svfold{border:1px solid var(--line);border-radius:14px;padding:4px 12px;margin:12px 0}.svfold>summary{cursor:pointer;padding:8px 0;list-style:revert}.svfold>summary small{display:block;color:var(--muted,#666);font-size:12.5px;margin-top:2px}.svfold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
 .selp fieldset{min-width:0;max-width:100%;box-sizing:border-box}.selp .adrg>label{min-width:0}.selp input[type=date],.selp input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;box-sizing:border-box;min-height:38px}.selp .adrg input[type=date],.selp .adrg select{width:100%}.selp .snote span>input[type=date]{flex:1 1 auto}.selp,.selp .svfold{max-width:100%;overflow-x:clip}
 /* SUIVI:END */
+/* 08/12 : fenêtre « Demande client » lisible sur iPhone (fond, marges, défilement, au-dessus de la barre d'onglets) */
+#dmov{z-index:300;align-items:flex-end;-webkit-overflow-scrolling:touch}
+#dmov .dmcard{background:var(--bg,#F5F5F7);color:var(--ink,#1d1d1f);width:100%;max-width:640px;max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px rgba(0,0,0,.25);box-sizing:border-box}
+#dmov .dmcard .fhead{top:-14px}
+#dmov .dmcard p{margin:6px 0 10px}
+#dmov .dmcard .acts{display:flex;flex-wrap:wrap;gap:8px}
+#dmov .dmcard .acts .btn2{flex:1 1 150px;min-height:44px}
+#dmov .dmcard select,#dmov .dmcard input,#dmov .dmcard textarea{font-size:16px;max-width:100%;box-sizing:border-box}
+@media(min-width:700px){#dmov{align-items:center}#dmov .dmcard{border-radius:18px}}
 </style>
 </head>
 <body>
@@ -2454,6 +2463,11 @@ document.addEventListener('click',async e=>{
     if(u===a){toast('Les deux codes doivent être différents.');return}
     await buildFile(await newCodes(u,a));toast('Version téléchargée avec les nouveaux codes.')}
 });
+
+
+
+
+
 
 
 
