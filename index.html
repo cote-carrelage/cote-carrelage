@@ -559,6 +559,8 @@ body.rowsw{overflow-x:hidden}
 #dmov{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
 #dmov .fhead{display:flex;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:-14px;background:var(--bg);padding:6px 0 10px;z-index:2}#dmov .fclose{border:0;background:var(--line);border-radius:50%;width:32px;height:32px;cursor:pointer;flex:none}
 .dmr{border-bottom:1px solid var(--line);padding:8px 0}.dmg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.dmg select:first-child{flex:1 1 260px;min-width:0}.dmcard textarea{width:100%;font:inherit}
+.navpn{display:inline-flex;gap:4px;flex:none;margin:0 6px}.navb{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink,#1d1d1f);font-size:24px;line-height:1;padding:0 0 3px;cursor:pointer}.navb:disabled{opacity:.3;cursor:default}
+body.gate .navpn,body.present .navpn{display:none}
 /* SUIVI:END */
 </style>
 </head>
@@ -2455,6 +2457,8 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) : retour par balayage du bord, bouton Retour du navigateur, suppression par balayage + Annuler, transitions */
 (function(){
   const $m=()=>document.getElementById('main');
@@ -2608,6 +2612,17 @@ document.addEventListener('click',async e=>{
     S.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;if(k==='chat')return chatPage();if(k[0]==='#'){const t=document.querySelector(k);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}const t=g(k);if(t)t.click()})}
 })();
 /* UX-IOS:END */
+/* SUIVI:BEGIN boutons Page précédente / Page suivante, comme un navigateur (08/12/2026) */
+(function(){
+function add(){const b=document.querySelector('#bar .bar-in');if(!b||document.getElementById('navpv'))return;
+  const img=b.querySelector('img');const h=`<span class="navpn"><button type="button" id="navpv" class="navb" aria-label="Page précédente" title="Page précédente">‹</button><button type="button" id="navnx" class="navb" aria-label="Page suivante" title="Page suivante">›</button></span>`;
+  if(img)img.insertAdjacentHTML('afterend',h);else b.insertAdjacentHTML('afterbegin',h);
+  document.getElementById('navpv').onclick=()=>{if(typeof ccBack==='function')ccBack();else navBack();setTimeout(upd,350)};
+  document.getElementById('navnx').onclick=()=>{if(!NAV.f.length)return;if(history.state&&history.state.cc)history.forward();else navFwd();setTimeout(upd,350)};upd()}
+function upd(){const p=document.getElementById('navpv'),n=document.getElementById('navnx');if(!p||typeof NAV==='undefined')return;p.disabled=NAV.s.length<2;n.disabled=!NAV.f.length}
+setTimeout(add,0);setInterval(()=>{add();upd()},600);
+})();
+/* SUIVI:END */
 /* SUIVI:BEGIN demande client en photo / scan / texte -> lignes de sélection (2026-12-08, lecture Tesseract dans le navigateur, gratuite) */
 (function(){
 const UNIT=/(\d+(?:[.,]\d+)?)\s*(m²|m2|m\s?2|mq|m\.?l\.?|ml|mètres? linéaires?|pcs?|pi[eè]ces?|unit[eé]s?|u\b|bo[iî]tes?|btes?|cartons?|sacs?|palettes?|pal\b)/i;
