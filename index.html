@@ -494,6 +494,21 @@ label.mrow{display:flex!important;align-items:center!important;margin:0!importan
 #dmov .dmg input,#dmov .dmg select{width:100%;min-width:0}
 #dmov .dmr small{overflow-wrap:anywhere}
 #dmov .dminf{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:4px 0 10px}#dmov .dminf label{font-size:12px;color:var(--muted,#6e6e73)}#dmov .dminf input{width:100%;display:block}
+/* 08/12 : fenêtre « Demande client » lisible sur iPhone (fond, marges, défilement, au-dessus de la barre d'onglets) */
+#dmov{z-index:300;align-items:flex-end;-webkit-overflow-scrolling:touch}
+#dmov .dmcard{background:var(--bg,#F5F5F7);color:var(--ink,#1d1d1f);width:100%;max-width:640px;max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px rgba(0,0,0,.25);box-sizing:border-box}
+#dmov .dmcard .fhead{top:-14px}
+#dmov .dmcard p{margin:6px 0 10px}
+#dmov .dmcard .acts{display:flex;flex-wrap:wrap;gap:8px}
+#dmov .dmcard .acts .btn2{flex:1 1 150px;min-height:44px}
+#dmov .dmcard select,#dmov .dmcard input,#dmov .dmcard textarea{font-size:16px;max-width:100%;box-sizing:border-box}
+@media(min-width:700px){#dmov{align-items:center}#dmov .dmcard{border-radius:18px}}
+#dmov .dmcard{overflow-x:hidden}
+#dmov .dmg{display:grid;grid-template-columns:1fr 80px 96px;gap:6px}
+#dmov .dmg select:first-child{grid-column:1/-1;width:100%;min-width:0;text-overflow:ellipsis}
+#dmov .dmg input,#dmov .dmg select{width:100%;min-width:0}
+#dmov .dmr small{overflow-wrap:anywhere}
+#dmov .dminf{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:4px 0 10px}#dmov .dminf label{font-size:12px;color:var(--muted,#6e6e73)}#dmov .dminf input{width:100%;display:block}
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) */
 html{-webkit-text-size-adjust:100%}
 button,a,.row,.mrow,.sitem,label{-webkit-tap-highlight-color:transparent}
@@ -2575,6 +2590,11 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) : retour par balayage du bord, bouton Retour du navigateur, suppression par balayage + Annuler, transitions */
 (function(){
   const $m=()=>document.getElementById('main');
@@ -2765,15 +2785,15 @@ const normU=u=>{u=norm(u).replace(/\s/g,'');if(/^m[²2³'’"°º*?z]$|^mcarres?
 /* 08/12 : rapprochement souple « 230 m² 20x20 rako blanc brillant » -> article du tarif (format exigé s'il est donné, usine exigée si elle est nommée,
    synonymes de couleur / finition, mots génériques ignorés) */
 const SYN=[['brillant','brillante','lucido','glossy','gloss','brill','poli','polished'],['mat','matt','mate','opaco','natural','naturale','nat','matte'],['blanc','blanche','white','bianco','blanco','weiss'],['noir','noire','black','nero','negro'],['gris','grise','grey','gray','grigio'],['beige','sabbia','sand','creme','crema'],['bois','wood','legno','madera','parquet'],['marbre','marble','marmo','marmol'],['beton','concrete','cemento','cement'],['pierre','stone','pietra','piedra']];
-const STW=new Set('carrelage carrelages faience faiences sol sols mur murs de du des le la les pour prix un une en et environ svp stp merci bonjour ref reference avec x m2 cm mm epaisseur ep sur au aux a d l me nous vous il serait possible demande devis tarif carreaux carreau'.split(' '));
+const STW=new Set('carrelage carrelages faience faiences sol sols mur murs de du des le la les pour prix un une en et environ svp stp merci bonjour ref reference avec x m2 cm mm epaisseur ep sur au aux a d l me nous vous il serait possible demande devis tarif carreaux carreau chez type gamme gammes coloris ou equivalent surfaces surface quantite quantites gres cerame porcelaine porcelanato classement assorti assortie assorties droite droites mural murale obtenir offre transmettre contacter permets pleine masse format cm2 lisse emaille'.split(' '));
 let RIX=null,RUS=null;
 const fmtN=t=>String(t).replace(/(\d+(?:[.,]\d+)?)\s*[x×*]\s*(\d+(?:[.,]\d+)?)/g,(m,a,b)=>a.replace(',','.')+'x'+b.replace(',','.'));
 function softFind(raw){if(!R||!R.length)return [];if(!RIX||RIX.n!==R.length){RIX=R.map(r=>' '+fmtN(norm(r.filter(v=>v!=null&&typeof v!=='object').join(' '))).replace(/[^a-z0-9.x]+/g,' ')+' ');RIX.n=R.length;RUS=new Set(R.map(r=>norm(r[0])).filter(Boolean))}
-  let t=fmtN(norm(raw)).replace(UNIT,' ');const fm=t.match(/(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)/),f1=fm?fm[1]+'x'+fm[2]:'',f2=fm?fm[2]+'x'+fm[1]:'';if(fm)t=t.replace(fm[0],' ');
+  let t=fmtN(norm(raw)).replace(/\b(u\d)\s*(p\d)\s*(e\d)?\s*(c\d)?/g,(m,a,b,c,d)=>a+b+(c||'')+(d||'')).replace(UNIT,' ');const fm=t.match(/(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)/),f1=fm?fm[1]+'x'+fm[2]:'',f2=fm?fm[2]+'x'+fm[1]:'';if(fm)t=t.replace(fm[0],' ');
   const W=t.replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w.length>=2&&!STW.has(w)&&!/^\d+$/.test(w));if(!f1&&!W.length)return [];
-  const us=W.filter(w=>RUS.has(w)),G=W.map(w=>SYN.find(g=>g.includes(w))||[w]);const sc=[];
-  for(let i=0;i<RIX.length;i++){const x=RIX[i];if(f1&&!x.includes(' '+f1+' ')&&!x.includes(' '+f2+' '))continue;if(us.length&&!us.some(u=>norm(R[i][0])===u))continue;
-    let s=f1?3:0;for(const g of G)if(g.some(v=>x.includes(' '+v)))s+=RUS.has(g[0])?3:norm(R[i][1]).includes(g[0])?2:1;if(s>=(f1?4:2))sc.push([s,i])}
+  const PLI=W.some(w=>/^plint/.test(w));const us=W.filter(w=>RUS.has(w)),G=W.map(w=>SYN.find(g=>g.includes(w))||[w]);const sc=[];
+  for(let i=0;i<RIX.length;i++){const x=RIX[i];if(f1&&!PLI&&!x.includes(' '+f1+' ')&&!x.includes(' '+f2+' '))continue;if(us.length&&!us.some(u=>norm(R[i][0])===u))continue;
+    let s=f1?3:0;if(PLI){const ip=/plinth|plint/.test(x)||R[i][6]==='ml';s+=ip?3:-3}for(const g of G)if(g.some(v=>x.includes(' '+v)))s+=RUS.has(g[0])?3:norm(R[i][1]).includes(g[0])?2:1;if(s>=(f1?4:2))sc.push([s,i])}
   sc.sort((a,b)=>b[0]-a[0]||a[1]-b[1]);return sc.slice(0,8).map(x=>x[1])}
 /* nom du client, société, référence chantier, téléphone, mail lus dans la demande (08/12 : formules de politesse écartées,
    société tirée de l'adresse mail quand la signature est un logo, téléphone choisi parmi les numéros lus) */
@@ -2789,14 +2809,30 @@ function infos(text){const T=String(text||''),Ls=T.split(/\r?\n/).map(x=>x.repla
   const fx=T.replace(/(?<=[\d\s.\-])[Oo](?=[\d\s.\-])/g,'0').replace(/(?<=[\d\s.\-])[lI|](?=[\d\s.\-])/g,'1');let tel='',best=-1;
   for(const m of fx.matchAll(/(?:\+33\s?\(?0?\)?\s?|(?<!\d)0)\s?[1-9](?:[\s.\-]{0,2}\d{2}){4}(?!\d)/g)){let d=m[0].replace(/\D/g,'');if(d.startsWith('33'))d='0'+d.slice(2).replace(/^0/,'');if(d.length!==10)continue;
     const pre=fx.slice(Math.max(0,m.index-14),m.index);let s=(/(t[ée]l|port|mob|gsm|portable|phone|☎|📞)/i.test(pre)?3:0)+(/^0[67]/.test(d)?2:0);if(s>best){best=s;tel=d.replace(/(\d{2})(?=\d)/g,'$1 ')}}
+  const ob=T.match(/^\s*(?:objet|subject)\s*:\s*(?!(?:re|tr|fw)\s*:)([^\n]{3,90})/im),ln=Ls.find(x=>x.length<90&&!UNIT.test(x)&&/(\d+\s*(logements?|lgts?)\b|ehpad|r[ée]sidence|r[ée]habilitation|groupe\s+scolaire|coll[èe]ge|lyc[ée]e|gymnase|dojo|cr[èe]che|mairie|salle\s+de\s+sport)/i.test(x));
   const ch=T.match(/(?:r[ée]f(?:[ée]rence)?\.?\s*(?:chantier|client|affaire)?|chantier|projet|affaire)\s*[:\-–n°]*\s*([^\n,;()]{3,50})/i);
-  return {name,soc,chant:ch?cl(ch[1]):'',tel,mail}}
+  return {name,soc,chant:ob?cl(ob[1]):ch?cl(ch[1]):ln?cl(ln):'',tel,mail}}
+/* 08/12 : regroupement des lignes d'une demande (format HDF « * Carrelage 45x45 EXTRA de chez RAKO » puis « Surfaces : 260 m² »
+   et « Plinthes : 260 ml » ; CCTP dont la description tient sur plusieurs lignes) */
+function blocks(text){const L=String(text||'').split(/\r?\n/).map(x=>x.replace(/^[\s*•·▪◦‣>\-–—]+/,'').replace(/\s+/g,' ').trim());const out=[];let cur=null;
+  const QL=/^(?:surfaces?|quantit[ée]s?|qt[ée]s?|qte|total|m[ée]tr[ée]|superficie)\s*:?\s*(?:d.environ\s*)?(\d+(?:[.,]\d+)?\s*[^\s]*)/i,
+    PL=/^plinthes?\s*(?:assortie?s?|droites?|[àa]\s+gorge)?\s*:?\s*(\d+(?:[.,]\d+)?)\s*(ml|m\.?l\.?|m|u|pcs?|pi[eè]ces?)?/i,
+    ART=/(carrelage|fa[iï]ence|gr[èe]s|dalle|mosa[iï]que|rev[êe]tement|plinthe|podotactile|\d+(?:[.,]\d+)?\s*[x×*]\s*\d+)/i,STOPL=/^(bonjour|cordialement|merci|bonne|d.avance|je\s|nous\s|pouvez|pourriez|veuillez|cdlt|bien\s)/i;
+  const desc=t=>t.replace(/\d+(?:[.,]\d+)?\s*[x×*]\s*\d+(?:[.,]\d+)?(\s*cm)?/gi,' ').replace(/carrelage|fa[iï]ence/gi,' ').replace(/\s+/g,' ').trim();
+  for(const l of L){if(!l){cur=null;continue}let m;
+    if(cur&&(m=l.match(QL))){cur.q=m[1];continue}
+    if(cur&&(m=l.match(PL))){out.push({t:'plinthe '+desc(cur.t),q:m[1]+' '+(m[2]&&!/^m$/i.test(m[2])?m[2]:'ml')});continue}
+    const hasQ=UNIT.test(l);
+    if(ART.test(l)&&!STOPL.test(l)){cur={t:l,q:null,n:0,qd:hasQ};out.push(cur);continue}
+    if(cur&&!cur.qd&&!cur.q&&!hasQ&&cur.n<3&&!STOPL.test(l)&&l.length<160){cur.t+=' '+l;cur.n++;continue}
+    out.push({t:l});cur=null}
+  return out.map(o=>o.q?o.t+' '+o.q:o.t)}
 function parseLine(t){const raw=String(t||'').replace(/\s+/g,' ').trim();if(raw.length<3)return null;const okc=(raw.match(/[\p{L}\p{N}]/gu)||[]).length;if(okc<3||okc/raw.length<.6||!/[\p{L}]{3,}/u.test(raw))return null;
   const noFmt=raw.replace(/\d+(?:[.,]\d+)?\s*[x×*]\s*\d+(?:[.,]\d+)?(\s*cm)?/gi,' ');const m=noFmt.match(UNIT);
   let q=m?parseFloat(m[1].replace(',','.')):null,u=m?normU(m[2]):'';if(!m){const m2=noFmt.match(/(\d+(?:[.,]\d+)?)\s*m\b/i)||(/\d+(?:[.,]\d+)?\s*[x×*]\s*\d/.test(raw)&&raw.match(/(?:^|\s|-)(\d{2,5}(?:[.,]\d+)?)\s+(?=\d+(?:[.,]\d+)?\s*[x×*])/));if(m2){q=parseFloat(m2[1].replace(',','.'));u='m²'}}const h=codeFind(raw);let i=h?h.i:null,alt=[];if(i==null){const tk=(raw.toUpperCase().match(/\b[A-Z0-9]{5,12}\b/g)||[]).filter(x=>/\d/.test(x)&&/[A-Z]/.test(x));if(tk.length){const j=R.findIndex(r=>r[23]&&tk.includes(String(r[23]).split(' ')[0].toUpperCase()));if(j>=0)i=j}}
   const words=noFmt.replace(UNIT,' ').replace(/[^\p{L}\p{N}\s\-]/gu,' ').replace(/\s+/g,' ').trim();
-  if(i==null){try{alt=softFind(raw)}catch(e){}}if(i==null&&!alt.length&&words.length>=3){try{const o=search(raw.replace(UNIT,' '));if(o&&o.out&&o.out.length&&o.out.length<=300)alt=o.out.slice(0,6)}catch(e){}}
-  if(q==null&&i==null&&!alt.length)return null;return {raw,q,u,i,alt,pick:i!=null?i:(alt[0]!=null&&q!=null?alt[0]:-1),on:i!=null||q!=null}}
+  let soft=false;if(i==null){try{alt=softFind(raw);soft=alt.length>0}catch(e){}}if(i==null&&!alt.length&&words.length>=3){try{const o=search(raw.replace(UNIT,' '));if(o&&o.out&&o.out.length&&o.out.length<=300)alt=o.out.slice(0,6)}catch(e){}}
+  if(q==null&&i==null&&!alt.length)return null;return {raw,q,u,i,alt,pick:i!=null?i:(alt[0]!=null&&(q!=null||soft)?alt[0]:-1),on:i!=null||q!=null}}
 const lab=j=>{const r=R[j];return [r[0],r[1],r[2],r[3]?r[3]+' mm':'',r[4]].filter(Boolean).join(' · ')+(()=>{const rf=String(r[23]||'').split(' ')[0],cd=String(r[25]||'').split(' ')[0],k=/rako/i.test(r[0])?(rf||cd):(cd||rf);return k?' ['+k+']':''})()};
 function qtyFor(r,q,u){if(!q)return 0;if(u==='boîte'){const per=r[6]==='m²'?r[10]:r[9];if(per)q=q*per}const per=r[6]==='m²'?r[10]:r[9];return per?+(Math.ceil(q/per-1e-9)*per).toFixed(3):q}
 /* iPhone (08/12) : photo réduite à 1600 px, gris calculé à la main (canvas.filter n'existe pas sur Safari),
@@ -2807,7 +2843,7 @@ async function ocr(file,prog){await loadTess();
   const w=await Tesseract.createWorker('fra',1,{logger:m=>{if(prog&&m.status==='recognizing text')prog(Math.round(m.progress*100))}});
   try{await w.setParameters({tessedit_pageseg_mode:'4',preserve_interword_spaces:'1'});const {data}=await w.recognize(c);return data.text||''}finally{try{await w.terminate()}catch(e){}c.width=c.height=0}}
 function review(text){let o=document.getElementById('dmov');if(!o){o=document.createElement('div');o.id='dmov';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.fclose'))o.remove()})}
-  const L=String(text||'').split(/\r?\n/).map(parseLine).filter(Boolean);
+  const L=blocks(text).map(parseLine).filter(Boolean);
   const s0=SEL(),c0=s0.list[s0.cur]||{},I0=infos(text),I={name:c0.name||I0.name,soc:c0.soc||I0.soc,chant:c0.chant||I0.chant,tel:c0.tel||I0.tel,mail:c0.mail||I0.mail};
   o.innerHTML=`<div class="fcard dmcard"><div class="fhead"><b>Demande client : lignes trouvées</b><button class="fclose" aria-label="Fermer">✕</button></div>
   <p class="muted">Vérifiez chaque ligne : article, quantité, unité. Les lignes sans article reconnu sont ajoutées « à choisir » (vous remplacerez l’article ensuite). Le texte lu est modifiable en bas.</p>
