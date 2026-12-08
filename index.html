@@ -1921,13 +1921,15 @@ const PMO_COEF=2, PLINTHE_ML=6.5, PLINTHE_ACH=1.65;
 const FRAIS_U={cristacer:[['pick',11,'palette picking (palette entamée)']],nanda:[['pick',5,'palette picking (palette entamée)']],pamesa:[['pick',5,'palette picking (palette entamée)']],
   prissmacer:[['pick',4.6,'palette picking (palette entamée)']],tau:[['pick',5,'palette picking (palette entamée)'],['pal',9,'palette facturée']],vilar:[['pal',5,'palette facturée']],
   wow:[['pick',14,'manutention sans palette complète']],ape:[['pick',15,'majoration préparation picking']],natucer:[['cmd',5,'coût d’emballage']],
-  rako:[['pal',12,'palette perdue 120x80']],keraben:[['pal',9,'emballage (palette)']]};
+  rako:[['pal',12,'palette perdue 120x80']],keraben:[['pal',9,'emballage (palette)']],
+  /* min = forfait si la commande à l'usine (prix d'achat) est sous le seuil : conditions tarif Padana 2026 (< 120 € -> 20 €), courrier Herberia (< 100 € -> 25 €) */
+  padana:[['min',20,'supplément forfaitaire commande < 120 € HT',120]],herberia:[['min',25,'frais logistiques commande < 100 € HT',100]]};
 const fuKey=u=>String(u||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)[0]||'';
 function fuSync(){try{const s=SEL(),c=curSel(s);if(!c||!c.items)return;const off=c.fuOff||{},per={};
   c.items.forEach(x=>{if(String(x.k).startsWith('free:'))return;const i=keyIdx(x.k),r=i!=null?R[i]:null;if(!r)return;const fk=fuKey(r[0]);if(!FRAIS_U[fk])return;
-    const g=per[fk]=per[fk]||{u:r[0],pal:0,pick:false},q=+x.q||0,mp=+r[12]||0;
+    const g=per[fk]=per[fk]||{u:r[0],pal:0,pick:false,val:0},q=+x.q||0,mp=+r[12]||0;try{const sl=selLine(x);if(r[5]!=null)g.val+=(+r[5]+(+r[7]||0))*(sl.real||q)}catch(e){}
     if(r[6]==='m²'&&mp>0&&q>0){const n=q/mp;g.pal+=Math.ceil(n-1e-6);if(Math.abs(n-Math.round(n))>0.02)g.pick=true}else{g.pal+=1;g.pick=true}});
-  const want={};Object.entries(per).forEach(([fk,g])=>FRAIS_U[fk].forEach(([ty,eu,lab])=>{const q=ty==='pal'?g.pal:ty==='pick'?(g.pick?1:0):1;if(!q)return;
+  const want={};Object.entries(per).forEach(([fk,g])=>FRAIS_U[fk].forEach(([ty,eu,lab,th])=>{const q=ty==='pal'?g.pal:ty==='pick'?(g.pick?1:0):ty==='min'?(g.val>0&&g.val<th?1:0):1;if(!q)return;
     want['free:fu:'+fk+':'+ty]={q,u:ty==='pal'?'palette':'forfait',eu,t:'Frais usine '+g.u+' – '+lab+(ty==='pal'?' ('+eur(eu)+' HT / palette)':'')}}));
   let ch=false;c.items=c.items.filter(x=>{if(!/^free:fu:/.test(x.k))return true;if(want[x.k])return true;ch=true;return false});
   Object.entries(want).forEach(([k,w])=>{const ex=c.items.find(x=>x.k===k);if(ex){if(+ex.q!==w.q){ex.q=w.q;ch=true}return}if(off[k])return;
