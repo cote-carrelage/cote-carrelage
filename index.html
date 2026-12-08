@@ -2459,6 +2459,9 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) : retour par balayage du bord, bouton Retour du navigateur, suppression par balayage + Annuler, transitions */
 (function(){
   const $m=()=>document.getElementById('main');
@@ -2735,6 +2738,8 @@ function selHook(){const M=document.getElementById('main');if(!M.querySelector('
   M.querySelectorAll('[data-sv]').forEach(x=>{if(ro){x.disabled=true;return}x.onchange=()=>{const s=SEL(),cc=s.list[s.cur];if(!cc)return;const k=x.dataset.sv;cc[k]=x.value.trim();if(k==='res')cc.resd=cc.res?td():'';
     if(k==='dv'){cc.rlN=0;cc.rlD=''}SELset(s);if(k==='livd'||k==='livp'||(k==='pay'||k==='pam')&&(GS.trp||{})[trpId(s.cur)])trpSync(s.cur,k==='pay'||k==='pam');relNotify();payNotify();const y=scrollY;selPage();scrollTo(0,y)}});
   M.querySelectorAll('[data-cli-open]').forEach(b=>b.onclick=()=>cliPage(b.dataset.cliOpen));
+  {const ci=M.querySelector('[data-cli=cmd]');if(ci){if(c.cmdA&&c.cmd)ci.insertAdjacentHTML('afterend',`<small class="muted">Rempli automatiquement le ${fr(c.cmdA)} à la réception de la confirmation. Si ce n’est pas la bonne commande, effacez-le : il ne sera pas remis.</small>`);
+    ci.addEventListener('change',()=>{const s=SEL(),cc=s.list[s.cur];if(!cc)return;if(!ci.value.trim()&&cc.cmdA){cc.cmdNo=1}delete cc.cmdA;SELset(s)})}}
   {const u=document.getElementById('svtrpu');if(u){if(ro)u.disabled=true;else u.onclick=()=>{trpSync(s.cur);const y=scrollY;selPage();scrollTo(0,y)}}const v=document.getElementById('svtrpv');if(v)v.onclick=()=>trpOpen(c.livd)}
   const mark=()=>{const s=SEL(),cc=s.list[s.cur];if(cc&&!cc.dv&&!ro&&cc.items.length){cc.dv=td();SELset(s);toast('Devis noté envoyé aujourd’hui : relance proposée dans 7 jours sans réponse.')}};
   ['spdf','scmail'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',mark)});
@@ -2765,6 +2770,22 @@ window.cliPage=function(k){try{navRec({n:'cliPage',a:k?[k]:[]})}catch(e){}setTab
     return `<button class="mrow" data-clk="${esc(g.k)}" data-hay="${esc(norm([g.name,g.soc,g.tel,String(g.tel).replace(/\D/g,''),g.mail].join(' ')))}"><span class="mtx"><b>${esc(g.name)}${al?' <span class="relance">paiement</span>':''}${rl?' <span class="relance">à relancer</span>':''}</b><small>${[g.soc,g.L.length+' sélection'+(g.L.length>1?'s':''),ac?ac+' acceptée'+(ac>1?'s':''):''].filter(Boolean).map(esc).join(' · ')}</small></span><span>${ic('chevron')}</span></button>`}).join('')||'<p class="muted">Aucun client nommé pour l’instant.</p>'}</div>${back}</section>`;
   const f=document.getElementById('clis');f.oninput=()=>{const q=norm(f.value).split(/\s+/).filter(Boolean);M.querySelectorAll('[data-clk]').forEach(b=>b.hidden=!q.every(w=>b.dataset.hay.includes(w)))};
   M.querySelectorAll('[data-clk]').forEach(b=>b.onclick=()=>cliPage(b.dataset.clk))};
+
+/* n° de commande usine rempli tout seul quand MICHEL enregistre la confirmation (inf:_camions publié par le PC) :
+   commande en cours dont le client (colonne Client du SUIVI) a un mot en commun avec le nom ou la société de la sélection */
+function cmdAuto(){if((typeof GATED!=='undefined'&&GATED)||typeof cmdAll!=='function')return;const o=(GS.inf||{})['inf:_camions'];if(!o)return;
+  const P=[...(o.it||[]).map(x=>Object.assign({p:'it'},x)),...(o.es||[]).map(x=>Object.assign({p:'es'},x))].filter(x=>x.n&&String(x.st||'').toLowerCase()!=='annulé');if(!P.length)return;
+  const s=SEL(),m=me(),done=[];
+  Object.entries(s.list).forEach(([id,x])=>{if(x.cmd||x.cmdNo||x.res==='ref'||!cname(x)||!(x.items||[]).length)return;if(!((x.by||'')===m||(!x.by&&ISADM)))return;
+    const W=new Set([x.name,x.soc].flatMap(cmdWords));if(!W.size)return;const L=P.filter(z=>cmdWords(z.c).some(w=>W.has(w)));if(!L.length)return;
+    /* le même client ne doit pas avoir plusieurs sélections candidates : sinon on ne devine pas */
+    const rivals=Object.values(s.list).filter(y=>y!==x&&!y.cmd&&y.res!=='ref'&&(y.items||[]).length&&[y.name,y.soc].flatMap(cmdWords).some(w=>W.has(w)));if(rivals.length)return;
+    x.cmd=[...new Set(L.map(z=>String(z.n).trim()))].join(' / ');x.cmdA=td();x.m=Date.now();done.push([id,x,L])});
+  if(!done.length)return;LS.set('cc_sel',s);if(SY)done.forEach(([id])=>syDirty(id));
+  toast('N° de commande usine ajouté (confirmation reçue) : '+done.map(([id,x])=>cname(x)+' → '+x.cmd).join(' ; '));
+  try{if(window.Notification&&Notification.permission==='granted')new Notification('Côté Carrelage – confirmation de commande',{body:done.map(([id,x,L])=>cname(x)+' : '+L.map(z=>z.u+' n° '+z.n).join(', ')).join('\n')})}catch(e){}
+  if(document.querySelector('.selp')&&typeof selOnPage==='function'&&selOnPage())try{selKeep()}catch(e){}}
+window.cmdAuto=cmdAuto;setTimeout(()=>{try{cmdAuto()}catch(e){}},5000);setInterval(()=>{try{cmdAuto()}catch(e){}},5*60e3);
 
 /* bandeau + notification : paiement manquant 3 jours avant livraison */
 function payNotify(){let b=document.getElementById('payban');const L=(typeof GATED!=='undefined'&&GATED)?[]:payAlerts();
