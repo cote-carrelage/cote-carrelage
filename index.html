@@ -2791,6 +2791,108 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) : retour par balayage du bord, bouton Retour du navigateur, suppression par balayage + Annuler, transitions */
 (function(){
   const $m=()=>document.getElementById('main');
@@ -2944,100 +3046,6 @@ document.addEventListener('click',async e=>{
     S.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;if(k==='chat')return chatPage();if(k[0]==='#'){const t=document.querySelector(k);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}const t=g(k);if(t)t.click()})}
 })();
 /* UX-IOS:END */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* SUIVI:BEGIN devis en mode « code magasin seul » : les produits de mise en œuvre / outillage gardent leur nom (V410, V310…) (08/12/2026) */
 (function(){
 if(typeof selLine!=='function')return;const sl0=selLine;
@@ -3167,6 +3175,36 @@ function dmBan(){const M=document.getElementById('main'),a=M&&M.querySelector('.
   document.getElementById('dmno').onclick=()=>{const s2=SEL(),c2=s2.list[s2.cur];if(c2){c2.dmOk=1;SELset(s2)}document.getElementById('dmban').remove()}}
 try{const og=openGoto;openGoto=function(h){if(String(h).split(':')[0]==='sel'){const id=String(h).slice(4),s=SEL();if(id&&s.list[id]){s.cur=id;LS.set('cc_sel',s)}return selPage()}return og.apply(this,arguments)}}catch(e){console.warn('dm goto',e)}
 const sp0=selPage;window.selPage=function(...a){const r=sp0.apply(this,a);try{hook();dmBan()}catch(e){console.warn('dm',e)}return r};
+})();
+/* SUIVI:END */
+/* SUIVI:BEGIN Recherche par code article -> coloris (09/12/2026)
+   Quand la recherche contient un code article qui désigne UN coloris (Rako : r[26] = "WAAMB107=beige clair;WAAMB108=beige…",
+   rempli par refs_extra.json ; autres usines : r[23] au format "REF (coloris) · REF2 (coloris2)"), on affiche ce coloris
+   sur la ligne de résultat et on le présélectionne dans « Couleur choisie » à l'ajout dans la sélection.
+   La ligne trouvée est déjà celle du bon format (le code est propre à un format). Rien n'est deviné : sans correspondance, rien ne change. */
+(function(){
+  const N=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+  const toks=()=>{const e=document.getElementById('q'),q=e&&e.value||'';return (q.toUpperCase().match(/[A-Z0-9][A-Z0-9-]{3,}/g)||[]).filter(x=>/\d/.test(x)&&/[A-Z]/.test(x))};
+  function pairs(r){const P=[];
+    String(r[26]||'').split(';').forEach(x=>{const [rf,...c]=x.split('=');if(rf&&c.length)P.push([rf.trim().toUpperCase(),c.join('=').trim()])});
+    const s=String(r[23]||'');if(s.includes(' · ')||/\(.+\)/.test(s))s.split(' · ').forEach(x=>{const m=x.match(/^\s*(\S+)\s*\((.+)\)/);if(m&&!/^\+?\d+$/.test(m[2].trim()))P.push([m[1].toUpperCase(),m[2].trim()])});
+    return P}
+  function hit(r){const T=toks();if(!T.length||!r)return null;const p=pairs(r).find(([rf])=>T.includes(rf));return p?{ref:p[0],col:p[1]}:null}
+  window.refColOf=hit;
+  function deco(){
+    document.querySelectorAll('#main .row[data-i]:not([data-rc])').forEach(b=>{b.dataset.rc=1;const h=hit(R[+b.dataset.i]);if(!h)return;
+      const f=b.querySelector('.fin');if(f)f.insertAdjacentHTML('afterbegin',`<small class="refcol">Réf. ${esc(h.ref)} = <b>${esc(h.col)}</b></small>`)});
+    document.querySelectorAll('select[id^="vc"]:not([data-rc])').forEach(s=>{s.dataset.rc=1;if(s.value)return;
+      const i0=+s.id.slice(2),v=document.getElementById('v'+i0),h=hit(R[v?+v.value:i0])||hit(R[i0]);if(!h)return;
+      const c=N(h.col),O=[...s.options].filter(o=>o.value!=='');
+      const op=O.find(o=>N(o.dataset.c||o.value)===c)||O.find(o=>{const x=N(o.dataset.c||o.value);return x&&(x.includes(c)||c.includes(x))});
+      const lab=s.closest('label');
+      if(op){s.value=op.value;s.dispatchEvent(new Event('change',{bubbles:true}))}
+      if(lab&&!lab.querySelector('.refcolsel'))lab.insertAdjacentHTML('beforeend',`<small class="refcolsel">${op?'Présélectionné':'Coloris'} d’après la réf. ${esc(h.ref)} : ${esc(h.col)}</small>`)});
+  }
+  let t=0;new MutationObserver(()=>{if(!t)t=requestAnimationFrame(()=>{t=0;deco()})}).observe(document.body,{childList:true,subtree:true});
+  const st=document.createElement('style');st.textContent='.refcol{display:block;color:#B5532C;font-weight:600}.refcol b{font-weight:700}.refcolsel{display:block;color:#B5532C;margin-top:2px}';document.head.appendChild(st);
+  setTimeout(deco,0);
 })();
 /* SUIVI:END */
 /* SUIVI:BEGIN Stock usine par couleur (08/12/2026)
