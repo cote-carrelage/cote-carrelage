@@ -787,6 +787,45 @@ body.v2sel main{padding-bottom:150px}
 @media (prefers-color-scheme:dark){.v2lq b.red{color:#F59A90}.v2lq b.org{color:#F2B36B}}
 .sitem.v2fiche{cursor:pointer}
 .sitem.v2fiche .st b{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+/* GLASS:BEGIN (verre discret sur les barres + animations courtes, 09/12/2026) */
+body.on{min-height:100vh;min-height:100dvh;background:radial-gradient(1100px 520px at 105% -8%,rgba(181,83,44,.07),transparent 62%),radial-gradient(900px 560px at -12% 4%,rgba(19,35,63,.07),transparent 60%),var(--bg)}
+.bar,.bar.scrolled{background:rgba(19,35,63,.93)!important;-webkit-backdrop-filter:blur(18px) saturate(160%)!important;backdrop-filter:blur(18px) saturate(160%)!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.08),0 6px 22px rgba(19,35,63,.16)}
+.bar .search input{background:rgba(255,255,255,.94)}
+.bar #sugg{background:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 12px 32px rgba(19,35,63,.18)!important}
+@media (max-width:999px){
+ .tabbar{background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:blur(22px) saturate(180%)!important;backdrop-filter:blur(22px) saturate(180%)!important;border-top:1px solid rgba(255,255,255,.7)!important;box-shadow:0 -6px 24px rgba(19,35,63,.07),inset 0 1px 0 rgba(255,255,255,.9)}
+ .tabbar button{transition:color .2s ease,transform .15s ease}
+ .tabbar button svg{transition:transform .2s ease}
+ .tabbar button[aria-current=page] svg{transform:translateY(-1px)}
+}
+@media (min-width:1000px){
+ body.on .tabbar{background:rgba(19,35,63,.95)!important;box-shadow:inset -1px 0 0 rgba(255,255,255,.07)}
+ body.on .tabbar button{transition:background .2s ease,color .2s ease}
+ body.on .tabbar button[aria-current=page]{background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 3px 0 0 #E8875A}
+}
+#v2fab,.btn2.v2primary{background:linear-gradient(180deg,#C0603A,#A8481F)!important;box-shadow:0 8px 20px rgba(181,83,44,.32),inset 0 1px 0 rgba(255,255,255,.28)!important}
+.btn2,#v2fab,.qt,.ht,.tc2,.tabbar button,.v2recent>*{transition:transform .15s ease,background-color .2s ease,box-shadow .2s ease}
+.btn2:active,#v2fab:active,.qt:active,.ht:active,.tc2:active,.tabbar button:active{transform:scale(.97)}
+.v2recent>*:active{transform:scale(.99)}
+@keyframes v2rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hello .qgrid>*,.v2recent{animation:v2rise .28s ease-out both}
+.hello .qgrid>*:nth-child(2){animation-delay:.03s}.hello .qgrid>*:nth-child(3){animation-delay:.06s}.hello .qgrid>*:nth-child(4){animation-delay:.09s}.hello .qgrid>*:nth-child(n+5){animation-delay:.12s}
+.v2recent{animation-delay:.12s}
+@media (prefers-color-scheme:dark){
+ :root{--bg:#0F1A2E;--surface:#18253D;--line:#2A3854}
+ body.on{background:var(--bg)}
+ .bar,.bar.scrolled{background:rgba(24,37,61,.84)!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.06)}
+ .bar #sugg{background:rgba(24,37,61,.92)!important;border-color:rgba(255,255,255,.1)!important}
+ .bar #sugg,.bar #sugg button{color:#EEF1F6!important}
+}
+@media (prefers-color-scheme:dark) and (max-width:999px){
+ .tabbar{background:rgba(24,37,61,.74)!important;border-top-color:rgba(255,255,255,.08)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+}
+@media (prefers-color-scheme:dark) and (min-width:1000px){
+ body.on .tabbar{background:rgba(12,21,38,.96)!important}
+}
+@media (prefers-reduced-motion:reduce){.hello .qgrid>*,.v2recent{animation:none}.btn2,#v2fab,.qt,.ht,.tc2,.tabbar button{transition:none}}
+/* GLASS:END */
 /* DESIGN-V2:END */
 </style>
 </head>
