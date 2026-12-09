@@ -2770,6 +2770,19 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) : retour par balayage du bord, bouton Retour du navigateur, suppression par balayage + Annuler, transitions */
 (function(){
   const $m=()=>document.getElementById('main');
@@ -2929,6 +2942,72 @@ document.addEventListener('click',async e=>{
 
 
 
+/* TRPDOC (09/12/2026) : BL ou facture client joints à une livraison du planning transport.
+   Fichier découpé en morceaux « inf:img:<id>:<n> » (30 000 caractères, limite du serveur de synchro), comme les photos de la messagerie et de CERAM.
+   Photos : réduites, effet « scan » (recadrage auto sur la feuille, noir et blanc contrasté), JPEG ~300 Ko max. PDF : 1,5 Mo max. */
+(function(){
+if(typeof trpPage!=='function')return;
+const TY={bl:'BL',fac:'Facture client'},PDFMAX=1.5e6,CH=30000;
+const st=document.createElement('style');st.textContent=`.tdocs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tdoc{display:inline-flex;align-items:center;gap:4px;border:1px solid #B5532C;color:#B5532C;background:transparent;border-radius:14px;padding:3px 10px;font-size:13px;font-weight:600;cursor:pointer}
+#tdov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px}#tdov .tdbx{background:var(--bg,#fff);color:inherit;border-radius:14px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:16px}
+#tdov .tdseg{display:flex;gap:8px;margin:8px 0}#tdov .tdseg button{flex:1}#tdov .tdseg button.on{background:#13233F;color:#fff}#tdov img{max-width:100%;border:1px solid #ccc;border-radius:6px}#tdov iframe{width:100%;height:65vh;border:1px solid #ccc;border-radius:6px}#tdov .muted{font-size:13px}`;document.head.appendChild(st);
+const close=()=>{const o=document.getElementById('tdov');if(o)o.remove()};
+const box=h=>{close();const o=document.createElement('div');o.id='tdov';o.innerHTML=`<div class="tdbx">${h}</div>`;o.onclick=e=>{if(e.target===o)close()};document.body.appendChild(o);return o};
+const rd=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=()=>ko(new Error('lecture'));r.readAsDataURL(f)});
+const ld=f=>new Promise((ok,ko)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=()=>ko(new Error('image illisible'));im.src=u});
+/* effet scan : on cherche la feuille (zone claire) pour recadrer, puis gris + contraste étiré, fond blanchi */
+function scanCanvas(im,scan){const W0=im.naturalWidth,H0=im.naturalHeight;let sx=0,sy=0,sw=W0,sh=H0;
+  if(scan){const k=Math.min(1,300/Math.max(W0,H0)),w=Math.round(W0*k),h=Math.round(H0*k),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);
+    const p=x.getImageData(0,0,w,h).data,g=new Uint8Array(w*h),hist=new Array(256).fill(0);for(let i=0;i<w*h;i++){g[i]=(.299*p[i*4]+.587*p[i*4+1]+.114*p[i*4+2])|0;hist[g[i]]++}
+    let sum=0,sB=0,wB=0,best=0,thr=128;for(let t=0;t<256;t++)sum+=t*hist[t];for(let t=0;t<256;t++){wB+=hist[t];if(!wB)continue;const wF=w*h-wB;if(!wF)break;sB+=t*hist[t];const v=wB*wF*Math.pow(sB/wB-(sum-sB)/wF,2);if(v>best){best=v;thr=t}}
+    const rows=[],cols=[];for(let y=0;y<h;y++){let n=0;for(let i=0;i<w;i++)if(g[y*w+i]>thr)n++;rows.push(n/w)}for(let i=0;i<w;i++){let n=0;for(let y=0;y<h;y++)if(g[y*w+i]>thr)n++;cols.push(n/h)}
+    const span=(a)=>{let s=0,e=a.length-1;while(s<e&&a[s]<.5)s++;while(e>s&&a[e]<.5)e--;return [s,e]};const [y0,y1]=span(rows),[x0,x1]=span(cols);
+    if((x1-x0)*(y1-y0)>.3*w*h&&((x1-x0)<w*.97||(y1-y0)<h*.97)){const m=2;sx=Math.max(0,(x0-m)/k);sy=Math.max(0,(y0-m)/k);sw=Math.min(W0-sx,(x1-x0+2*m)/k);sh=Math.min(H0-sy,(y1-y0+2*m)/k)}}
+  return {sx,sy,sw,sh}}
+function toJpeg(im,scan){const r=scanCanvas(im,scan);let s=Math.min(1,1700/Math.max(r.sw,r.sh)),q=scan?.7:.72,d='';
+  for(let t=0;t<7;t++){const c=document.createElement('canvas');c.width=Math.round(r.sw*s);c.height=Math.round(r.sh*s);const x=c.getContext('2d');x.drawImage(im,r.sx,r.sy,r.sw,r.sh,0,0,c.width,c.height);
+    if(scan){const D=x.getImageData(0,0,c.width,c.height),p=D.data,hist=new Array(256).fill(0),n=p.length/4;for(let i=0;i<p.length;i+=4){const g=(.299*p[i]+.587*p[i+1]+.114*p[i+2])|0;p[i]=g;hist[g]++}
+      let lo=0,hi=255,a=0;while(a<n*.01&&lo<255)a+=hist[lo++];a=0;while(a<n*.08&&hi>0)a+=hist[hi--];const k=255/Math.max(1,hi-lo);
+      for(let i=0;i<p.length;i+=4){const g=Math.max(0,Math.min(255,(p[i]-lo)*k));p[i]=p[i+1]=p[i+2]=g}x.putImageData(D,0,0)}
+    d=c.toDataURL('image/jpeg',q).split(',')[1];if(d.length<=400000)break;s*=.82;q=Math.max(.45,q-.05)}return d}
+async function data(doc){const P=[];for(let i=0;i<doc.n;i++){const k='inf:img:'+doc.id+':'+i,v=GS.img[k]||await idbGet(k);if(!v)return null;P.push(v.p)}return P.join('')}
+const blob=(b64,mt)=>{const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:mt})};
+async function view(tid,j){const o=GS.trp[tid],doc=o&&o.docs&&o.docs[j];if(!doc)return;toast('Ouverture…');const b=await data(doc);
+  if(!b){toast('Document pas encore reçu sur cet appareil : réessayez dans un instant (connexion nécessaire).');return}
+  const bl=blob(b,doc.mt),u=URL.createObjectURL(bl),nm=(doc.t==='bl'?'BL':'Facture')+' '+(o.cli||'')+(doc.mt==='application/pdf'?'.pdf':'.jpg');
+  const ov=box(`<h2>${esc(TY[doc.t]||'Document')} · ${esc(o.cli||'')}</h2><p class="muted">Ajouté par ${esc(doc.by||'?')} le ${esc(new Date(doc.d).toLocaleDateString('fr-FR'))}</p>
+    ${doc.mt==='application/pdf'?`<iframe src="${u}" title="Document"></iframe>`:`<img src="${u}" alt="Document">`}
+    <div class="acts"><button class="btn2" id="tdsh">Ouvrir / partager</button><button class="btn2 light" id="tddel">Supprimer</button><button class="btn2 light" id="tdx">Fermer</button></div>`);
+  ov.querySelector('#tdx').onclick=close;
+  ov.querySelector('#tdsh').onclick=async()=>{const f=new File([bl],nm.replace(/[\\/:*?"<>|]/g,''),{type:doc.mt});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm})}catch(e){}}else{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.download=f.name;document.body.appendChild(a);a.click();a.remove()}};
+  ov.querySelector('#tddel').onclick=()=>{if(!confirm('Supprimer ce document ?'))return;for(let i=0;i<doc.n;i++)gsDel('inf:img:'+doc.id+':'+i);o.docs.splice(j,1);o.mby=myName();gsPut(tid,o,1);syFlush();close();toast('Document supprimé.');trpPage()}}
+function add(tid){let ty='bl',scan=true;const o=GS.trp[tid];
+  const ov=box(`<h2>Joindre un document</h2><p class="muted">${esc(o.cli||'')}${o.dt?' · '+esc(new Date(o.dt+'T12:00').toLocaleDateString('fr-FR')):''}</p>
+    <div class="tdseg"><button class="btn2 light on" data-ty="bl">BL</button><button class="btn2 light" data-ty="fac">Facture client</button></div>
+    <div class="acts"><button class="btn2" id="tdcam">Scanner (appareil photo)</button><button class="btn2 light" id="tdfil">Fichier PDF ou image</button></div>
+    <label class="muted"><input type="checkbox" id="tdsc" checked> Effet scan : recadré sur la feuille, noir et blanc lisible</label>
+    <p class="muted">Sur iPhone, « Fichier » propose aussi la photothèque et « Choisir un fichier » (PDF déjà scannés, Fichiers, iCloud). PDF jusqu’à 1,5 Mo.</p>
+    <input type="file" id="tdcf" accept="image/*" capture="environment" hidden><input type="file" id="tdff" accept="application/pdf,image/*" hidden>
+    <div id="tdpv"></div><div class="acts"><button class="btn2 light" id="tdx">Annuler</button></div>`);
+  const q=s=>ov.querySelector(s);q('#tdx').onclick=close;
+  ov.querySelectorAll('[data-ty]').forEach(b=>b.onclick=()=>{ty=b.dataset.ty;ov.querySelectorAll('[data-ty]').forEach(x=>x.classList.toggle('on',x===b))});
+  q('#tdcam').onclick=()=>q('#tdcf').click();q('#tdfil').onclick=()=>q('#tdff').click();
+  const go=async inp=>{const f=inp.files[0];inp.value='';if(!f)return;scan=q('#tdsc').checked;let b64,mt;
+    try{if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){if(f.size>PDFMAX){toast('PDF trop lourd ('+(f.size/1e6).toFixed(1).replace('.',',')+' Mo, maximum 1,5 Mo) : prenez plutôt le document avec « Scanner ».');return}b64=await rd(f);mt='application/pdf'}
+      else{toast('Préparation du document…');b64=toJpeg(await ld(f),scan);mt='image/jpeg'}}catch(e){toast('Fichier illisible : '+(e.message||e));return}
+    const pv=q('#tdpv');pv.innerHTML=(mt==='image/jpeg'?`<img src="data:image/jpeg;base64,${b64}" alt="Aperçu">`:`<p><b>PDF prêt</b> (${esc(f.name)})</p>`)+`<p class="muted">${Math.round(b64.length*.75/1024)} Ko</p><div class="acts"><button class="btn2" id="tdok">Enregistrer le ${ty==='bl'?'BL':'la facture'}</button></div>`;
+    pv.querySelector('#tdok').onclick=()=>{const id='td'+Date.now()+'-'+Math.random().toString(36).slice(2,6),N=Math.ceil(b64.length/CH);
+      for(let i=0;i<N;i++){const k='inf:img:'+id+':'+i,v={p:b64.slice(i*CH,(i+1)*CH),m:Date.now()};GS.img[k]=v;idbPut(k,v);syDirty(k)}
+      const r=GS.trp[tid];(r.docs=r.docs||[]).push({t:ty,id,n:N,mt,d:Date.now(),by:myName()});r.mby=myName();gsPut(tid,r,1);syFlush();close();toast((ty==='bl'?'BL':'Facture')+' joint à la livraison.');trpPage()}};
+  q('#tdcf').onchange=()=>go(q('#tdcf'));q('#tdff').onchange=()=>go(q('#tdff'))}
+/* « Modifier » réécrit la livraison sans les documents : on les garde */
+const gp=gsPut;gsPut=function(id,obj){if(/^trp:/.test(id)&&obj&&!obj.docs){const old=GS.trp&&GS.trp[id];if(old&&old.docs)obj.docs=old.docs}return gp.apply(this,arguments)};
+const tp=trpPage;trpPage=function(){const r=tp.apply(this,arguments);try{document.querySelectorAll('.trpp [data-ted]').forEach(b=>{const id=b.dataset.ted,o=GS.trp[id];if(!o)return;const it=b.closest('.sitem');if(!it||it.querySelector('.tdocs'))return;
+  const D=o.docs||[],w=document.createElement('div');w.className='tdocs';w.innerHTML=D.map((d,j)=>`<button class="tdoc" data-tdv="${j}" title="Ouvrir">📎 ${esc(TY[d.t]||'Document')}</button>`).join('');
+  it.querySelector('.st').appendChild(w);w.querySelectorAll('[data-tdv]').forEach(x=>x.onclick=()=>view(id,+x.dataset.tdv));
+  const a=document.createElement('button');a.className='fbtn';a.textContent=D.length?'+ Doc':'Joindre BL/facture';a.onclick=()=>add(id);b.after(a)})}catch(e){}return r};
+})();
 /* SUIVI:BEGIN devis en mode « code magasin seul » : les produits de mise en œuvre / outillage gardent leur nom (V410, V310…) (08/12/2026) */
 (function(){
 if(typeof selLine!=='function')return;const sl0=selLine;
@@ -3293,6 +3372,72 @@ setTimeout(()=>{if(typeof hubPage!=='function')return;const hp0=window.hubPage;w
   g.insertAdjacentHTML('afterbegin',`<button class="ht indigo svtile dbtile" onclick="dbPage()"><span class="htop"><i class="hti">${ic('star')}</i>${n?`<b class="unb htb">${n}</b>`:''}</span><b class="htt">Tableau de bord</b><small class="hts">Devis, marge, retards, stock</small></button>`)}}catch(e){console.warn('db hub',e)}return r}},0);
 })();
 /* SUIVI:END */
+/* TRPDOC (09/12/2026) : BL ou facture client joints à une livraison du planning transport.
+   Fichier découpé en morceaux « inf:img:<id>:<n> » (30 000 caractères, limite du serveur de synchro), comme les photos de la messagerie et de CERAM.
+   Photos : réduites, effet « scan » (recadrage auto sur la feuille, noir et blanc contrasté), JPEG ~300 Ko max. PDF : 1,5 Mo max. */
+(function(){
+if(typeof trpPage!=='function')return;
+const TY={bl:'BL',fac:'Facture client'},PDFMAX=1.5e6,CH=30000;
+const st=document.createElement('style');st.textContent=`.tdocs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tdoc{display:inline-flex;align-items:center;gap:4px;border:1px solid #B5532C;color:#B5532C;background:transparent;border-radius:14px;padding:3px 10px;font-size:13px;font-weight:600;cursor:pointer}
+#tdov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px}#tdov .tdbx{background:var(--bg,#fff);color:inherit;border-radius:14px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:16px}
+#tdov .tdseg{display:flex;gap:8px;margin:8px 0}#tdov .tdseg button{flex:1}#tdov .tdseg button.on{background:#13233F;color:#fff}#tdov img{max-width:100%;border:1px solid #ccc;border-radius:6px}#tdov iframe{width:100%;height:65vh;border:1px solid #ccc;border-radius:6px}#tdov .muted{font-size:13px}`;document.head.appendChild(st);
+const close=()=>{const o=document.getElementById('tdov');if(o)o.remove()};
+const box=h=>{close();const o=document.createElement('div');o.id='tdov';o.innerHTML=`<div class="tdbx">${h}</div>`;o.onclick=e=>{if(e.target===o)close()};document.body.appendChild(o);return o};
+const rd=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=()=>ko(new Error('lecture'));r.readAsDataURL(f)});
+const ld=f=>new Promise((ok,ko)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=()=>ko(new Error('image illisible'));im.src=u});
+/* effet scan : on cherche la feuille (zone claire) pour recadrer, puis gris + contraste étiré, fond blanchi */
+function scanCanvas(im,scan){const W0=im.naturalWidth,H0=im.naturalHeight;let sx=0,sy=0,sw=W0,sh=H0;
+  if(scan){const k=Math.min(1,300/Math.max(W0,H0)),w=Math.round(W0*k),h=Math.round(H0*k),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);
+    const p=x.getImageData(0,0,w,h).data,g=new Uint8Array(w*h),hist=new Array(256).fill(0);for(let i=0;i<w*h;i++){g[i]=(.299*p[i*4]+.587*p[i*4+1]+.114*p[i*4+2])|0;hist[g[i]]++}
+    let sum=0,sB=0,wB=0,best=0,thr=128;for(let t=0;t<256;t++)sum+=t*hist[t];for(let t=0;t<256;t++){wB+=hist[t];if(!wB)continue;const wF=w*h-wB;if(!wF)break;sB+=t*hist[t];const v=wB*wF*Math.pow(sB/wB-(sum-sB)/wF,2);if(v>best){best=v;thr=t}}
+    const rows=[],cols=[];for(let y=0;y<h;y++){let n=0;for(let i=0;i<w;i++)if(g[y*w+i]>thr)n++;rows.push(n/w)}for(let i=0;i<w;i++){let n=0;for(let y=0;y<h;y++)if(g[y*w+i]>thr)n++;cols.push(n/h)}
+    const span=(a)=>{let s=0,e=a.length-1;while(s<e&&a[s]<.5)s++;while(e>s&&a[e]<.5)e--;return [s,e]};const [y0,y1]=span(rows),[x0,x1]=span(cols);
+    if((x1-x0)*(y1-y0)>.3*w*h&&((x1-x0)<w*.97||(y1-y0)<h*.97)){const m=2;sx=Math.max(0,(x0-m)/k);sy=Math.max(0,(y0-m)/k);sw=Math.min(W0-sx,(x1-x0+2*m)/k);sh=Math.min(H0-sy,(y1-y0+2*m)/k)}}
+  return {sx,sy,sw,sh}}
+function toJpeg(im,scan){const r=scanCanvas(im,scan);let s=Math.min(1,1700/Math.max(r.sw,r.sh)),q=scan?.7:.72,d='';
+  for(let t=0;t<7;t++){const c=document.createElement('canvas');c.width=Math.round(r.sw*s);c.height=Math.round(r.sh*s);const x=c.getContext('2d');x.drawImage(im,r.sx,r.sy,r.sw,r.sh,0,0,c.width,c.height);
+    if(scan){const D=x.getImageData(0,0,c.width,c.height),p=D.data,hist=new Array(256).fill(0),n=p.length/4;for(let i=0;i<p.length;i+=4){const g=(.299*p[i]+.587*p[i+1]+.114*p[i+2])|0;p[i]=g;hist[g]++}
+      let lo=0,hi=255,a=0;while(a<n*.01&&lo<255)a+=hist[lo++];a=0;while(a<n*.08&&hi>0)a+=hist[hi--];const k=255/Math.max(1,hi-lo);
+      for(let i=0;i<p.length;i+=4){const g=Math.max(0,Math.min(255,(p[i]-lo)*k));p[i]=p[i+1]=p[i+2]=g}x.putImageData(D,0,0)}
+    d=c.toDataURL('image/jpeg',q).split(',')[1];if(d.length<=400000)break;s*=.82;q=Math.max(.45,q-.05)}return d}
+async function data(doc){const P=[];for(let i=0;i<doc.n;i++){const k='inf:img:'+doc.id+':'+i,v=GS.img[k]||await idbGet(k);if(!v)return null;P.push(v.p)}return P.join('')}
+const blob=(b64,mt)=>{const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:mt})};
+async function view(tid,j){const o=GS.trp[tid],doc=o&&o.docs&&o.docs[j];if(!doc)return;toast('Ouverture…');const b=await data(doc);
+  if(!b){toast('Document pas encore reçu sur cet appareil : réessayez dans un instant (connexion nécessaire).');return}
+  const bl=blob(b,doc.mt),u=URL.createObjectURL(bl),nm=(doc.t==='bl'?'BL':'Facture')+' '+(o.cli||'')+(doc.mt==='application/pdf'?'.pdf':'.jpg');
+  const ov=box(`<h2>${esc(TY[doc.t]||'Document')} · ${esc(o.cli||'')}</h2><p class="muted">Ajouté par ${esc(doc.by||'?')} le ${esc(new Date(doc.d).toLocaleDateString('fr-FR'))}</p>
+    ${doc.mt==='application/pdf'?`<iframe src="${u}" title="Document"></iframe>`:`<img src="${u}" alt="Document">`}
+    <div class="acts"><button class="btn2" id="tdsh">Ouvrir / partager</button><button class="btn2 light" id="tddel">Supprimer</button><button class="btn2 light" id="tdx">Fermer</button></div>`);
+  ov.querySelector('#tdx').onclick=close;
+  ov.querySelector('#tdsh').onclick=async()=>{const f=new File([bl],nm.replace(/[\\/:*?"<>|]/g,''),{type:doc.mt});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm})}catch(e){}}else{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.download=f.name;document.body.appendChild(a);a.click();a.remove()}};
+  ov.querySelector('#tddel').onclick=()=>{if(!confirm('Supprimer ce document ?'))return;for(let i=0;i<doc.n;i++)gsDel('inf:img:'+doc.id+':'+i);o.docs.splice(j,1);o.mby=myName();gsPut(tid,o,1);syFlush();close();toast('Document supprimé.');trpPage()}}
+function add(tid){let ty='bl',scan=true;const o=GS.trp[tid];
+  const ov=box(`<h2>Joindre un document</h2><p class="muted">${esc(o.cli||'')}${o.dt?' · '+esc(new Date(o.dt+'T12:00').toLocaleDateString('fr-FR')):''}</p>
+    <div class="tdseg"><button class="btn2 light on" data-ty="bl">BL</button><button class="btn2 light" data-ty="fac">Facture client</button></div>
+    <div class="acts"><button class="btn2" id="tdcam">Scanner (appareil photo)</button><button class="btn2 light" id="tdfil">Fichier PDF ou image</button></div>
+    <label class="muted"><input type="checkbox" id="tdsc" checked> Effet scan : recadré sur la feuille, noir et blanc lisible</label>
+    <p class="muted">Sur iPhone, « Fichier » propose aussi la photothèque et « Choisir un fichier » (PDF déjà scannés, Fichiers, iCloud). PDF jusqu’à 1,5 Mo.</p>
+    <input type="file" id="tdcf" accept="image/*" capture="environment" hidden><input type="file" id="tdff" accept="application/pdf,image/*" hidden>
+    <div id="tdpv"></div><div class="acts"><button class="btn2 light" id="tdx">Annuler</button></div>`);
+  const q=s=>ov.querySelector(s);q('#tdx').onclick=close;
+  ov.querySelectorAll('[data-ty]').forEach(b=>b.onclick=()=>{ty=b.dataset.ty;ov.querySelectorAll('[data-ty]').forEach(x=>x.classList.toggle('on',x===b))});
+  q('#tdcam').onclick=()=>q('#tdcf').click();q('#tdfil').onclick=()=>q('#tdff').click();
+  const go=async inp=>{const f=inp.files[0];inp.value='';if(!f)return;scan=q('#tdsc').checked;let b64,mt;
+    try{if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){if(f.size>PDFMAX){toast('PDF trop lourd ('+(f.size/1e6).toFixed(1).replace('.',',')+' Mo, maximum 1,5 Mo) : prenez plutôt le document avec « Scanner ».');return}b64=await rd(f);mt='application/pdf'}
+      else{toast('Préparation du document…');b64=toJpeg(await ld(f),scan);mt='image/jpeg'}}catch(e){toast('Fichier illisible : '+(e.message||e));return}
+    const pv=q('#tdpv');pv.innerHTML=(mt==='image/jpeg'?`<img src="data:image/jpeg;base64,${b64}" alt="Aperçu">`:`<p><b>PDF prêt</b> (${esc(f.name)})</p>`)+`<p class="muted">${Math.round(b64.length*.75/1024)} Ko</p><div class="acts"><button class="btn2" id="tdok">Enregistrer ${ty==='bl'?'le BL':'la facture'}</button></div>`;
+    pv.querySelector('#tdok').onclick=()=>{const id='td'+Date.now()+'-'+Math.random().toString(36).slice(2,6),N=Math.ceil(b64.length/CH);
+      for(let i=0;i<N;i++){const k='inf:img:'+id+':'+i,v={p:b64.slice(i*CH,(i+1)*CH),m:Date.now()};GS.img[k]=v;idbPut(k,v);syDirty(k)}
+      const r=GS.trp[tid];(r.docs=r.docs||[]).push({t:ty,id,n:N,mt,d:Date.now(),by:myName()});r.mby=myName();gsPut(tid,r,1);syFlush();close();toast((ty==='bl'?'BL':'Facture')+' joint à la livraison.');trpPage()}};
+  q('#tdcf').onchange=()=>go(q('#tdcf'));q('#tdff').onchange=()=>go(q('#tdff'))}
+/* « Modifier » réécrit la livraison sans les documents : on les garde */
+const gp=gsPut;gsPut=function(id,obj){if(/^trp:/.test(id)&&obj&&!obj.docs){const old=GS.trp&&GS.trp[id];if(old&&old.docs)obj.docs=old.docs}return gp.apply(this,arguments)};
+const tp=trpPage;trpPage=function(){const r=tp.apply(this,arguments);try{document.querySelectorAll('.trpp [data-ted]').forEach(b=>{const id=b.dataset.ted,o=GS.trp[id];if(!o)return;const it=b.closest('.sitem');if(!it||it.querySelector('.tdocs'))return;
+  const D=o.docs||[],w=document.createElement('div');w.className='tdocs';w.innerHTML=D.map((d,j)=>`<button class="tdoc" data-tdv="${j}" title="Ouvrir">📎 ${esc(TY[d.t]||'Document')}</button>`).join('');
+  it.querySelector('.st').appendChild(w);w.querySelectorAll('[data-tdv]').forEach(x=>x.onclick=()=>view(id,+x.dataset.tdv));
+  const a=document.createElement('button');a.className='fbtn';a.textContent=D.length?'+ Doc':'Joindre BL/facture';a.onclick=()=>add(id);b.after(a)})}catch(e){}return r};
+})();
 /* SUIVI:BEGIN Sélection : la page ne remonte plus quand on change la remise, une case, une ligne… (08/12/2026)
    selPage() redessine toute la page ; si on reste sur la même sélection, on garde la position. */
 (function(){let last='';const sp0=selPage;window.selPage=function(...a){const s=SEL(),same=!!document.querySelector('#main .selp')&&last===s.cur&&document.body.dataset.tab!=='x',y=scrollY;
