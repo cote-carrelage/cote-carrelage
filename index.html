@@ -3367,7 +3367,7 @@ setTimeout(()=>{if(typeof hubPage!=='function')return;const hp0=window.hubPage;w
   if(bar&&!document.getElementById('v2brand')){const a=document.createElement('a');a.id='v2brand';a.className='v2brand';a.href='#';a.textContent='Côté Carrelage';a.setAttribute('aria-label','Côté Carrelage : écran d’accueil');a.onclick=goHome;bar.insertBefore(a,bar.firstChild)}
   const img=document.querySelector('#bar .bar-in>img');if(img){img.style.cursor='pointer';img.setAttribute('role','link');img.setAttribute('tabindex','0');img.setAttribute('title','Écran d’accueil');img.addEventListener('click',goHome);img.addEventListener('keydown',e=>{if(e.key==='Enter')goHome(e)})}
 })();
-/* LOT 4 (09/12) : écran d'accueil = bonjour + chiffres du jour (rendez-vous, livraisons, commandes, camion, stocks bas, CERAM) */
+/* LOT 4 (09/12) : écran d'accueil = bonjour + chiffres du jour (rendez-vous, livraisons, camion Italie, camion Espagne, stocks bas, CERAM) */
 (function(){
   if(typeof todayHtml!=='function')return;
   const cap=s=>s.charAt(0).toUpperCase()+s.slice(1),pl=n=>n>1?'s':'',E=s=>esc(String(s==null?'':s));
@@ -3381,7 +3381,7 @@ setTimeout(()=>{if(typeof hubPage!=='function')return;const hp0=window.hubPage;w
     const IT=(o.it||[]).filter(live),ES=(o.es||[]).filter(live),kg=L=>L.reduce((s,x)=>s+(+x.kg||0),0);
     const m=new Date();m.setHours(12,0,0,0);m.setDate(m.getDate()-(m.getDay()+6)%7);const lun=d2(m);m.setDate(m.getDate()+7);const nxt=d2(m);
     const N=IT.filter(x=>x.s===nxt),W=IT.filter(x=>x.s===lun);
-    return {n:IT.length+ES.length,it:IT.length,es:ES.length,ur:IT.concat(ES).filter(x=>x.ur).length,pret:ES.filter(x=>/^(prêt|dispo confirmée)$/i.test(x.st||'')).length,
+    return {eskg:kg(ES),esur:ES.filter(x=>x.ur).length,n:IT.length+ES.length,it:IT.length,es:ES.length,ur:IT.concat(ES).filter(x=>x.ur).length,pret:ES.filter(x=>/^(prêt|dispo confirmée)$/i.test(x.st||'')).length,
       nxt,nn:N.length,nkg:kg(N),wn:W.length,wkg:kg(W),lun}}
   /* stocks bas : lignes de mes sélections pas encore commandées dont l'article est « Plus dispo »
      ou dont la couleur choisie a un stock usine (stock_capri.py, o.q en m²) plus petit que la quantité */
@@ -3394,6 +3394,7 @@ setTimeout(()=>{if(typeof hubPage!=='function')return;const hp0=window.hubPage;w
         if(q<(+it.q||0))out.push({id,x,it,why:q?Math.round(q)+' m² en stock':'pas de stock'})})})}catch(e){}return out}
   function openSel(id){try{const s=SEL();s.cur=id;LS.set('cc_sel',s);if(typeof selBadge==='function')selBadge();selPage()}catch(e){}}
   window.v2low=()=>{const L=low();if(!L.length)return;openSel(L[0].id);if(L.length>1)setTimeout(()=>{try{toast(L.length+' lignes en stock bas : '+[...new Set(L.map(z=>z.x.name||'Sans nom'))].join(', '))}catch(e){}},300)};
+  window.v2cam=k=>{try{camPage();setTimeout(()=>{const e=document.getElementById(k);if(e)e.scrollIntoView({block:'start'})},80)}catch(e){}};
   window.v2new=()=>{try{const s=SEL(),id='s'+Date.now();s.list[id]={name:'',d:Date.now(),items:[],by:ME_U?ME_U.n:''};s.cur=id;SELset(s);selPage();setTimeout(()=>{const n=document.getElementById('sname');if(n)n.focus()},60)}catch(e){try{selPage()}catch(x){}}};
   const tile=(dot,lab,n,sub,on,extra)=>`<button type="button" class="v2t" onclick="${on}"><span class="v2tl">${lab}</span>${dot?`<i class="v2dot ${dot}"></i>`:''}<b class="v2tn num">${n}</b><small class="v2ts">${sub||'&nbsp;'}</small>${extra||''}</button>`;
   window.todayHtml=function(){const x=todayInfo(),off=(myPf().hubOff)||[],T=[],A=[];
@@ -3401,9 +3402,9 @@ setTimeout(()=>{if(typeof hubPage!=='function')return;const hp0=window.hubPage;w
     if(!off.includes('cal'))T.push(tile(x.cal.length?'blue':'','Rendez-vous',x.cal.length,x.cal.length?E(x.cal.slice(0,2).map(o=>o.h||o.t||'').filter(Boolean).join(' · ')):'Aucun aujourd’hui','calPage()'));
     if(!off.includes('trp'))T.push(tile(x.trp.length?'org':'','Livraison'+pl(x.trp.length),x.trp.length,x.trp.length?'Aujourd’hui'+(x.trp[0].cli?' · '+E(x.trp[0].cli):''):'Aucune aujourd’hui','trpPage(0)'));
     const c=cam();
-    if(c){T.push(tile(c.ur?'red':c.n?'blue':'','Commandes',c.n,c.ur?c.ur+' urgente'+pl(c.ur):'Italie '+c.it+' · Espagne '+c.es,'camPage()'));
-      const n=c.nn||c.wn,kg=c.nn?c.nkg:c.wkg,w=c.nn?c.nxt:c.lun,ok=kg>=3000;
-      T.push(tile('','Camion Italie',n?t2(kg):'–',n?n+' cde'+pl(n)+' · charg. '+fd(w):'Aucune commande prévue','camPage()',n?`<span class="v2pill ${ok?'grn':'org'}">${ok?'≥ 3 t':'< 3 t'}</span>`:''))}
+    if(c){const n=c.nn||c.wn,kg=c.nn?c.nkg:c.wkg,w=c.nn?c.nxt:c.lun,ok=kg>=3000;
+      T.push(tile('','Camion Italie',n?t2(kg):'–',n?n+' cde'+pl(n)+' · charg. '+fd(w):'Aucune commande prévue',"v2cam('cam-it')",n?`<span class="v2pill ${ok?'grn':'org'}">${ok?'≥ 3 t':'< 3 t'}</span>`:''));
+      T.push(tile(c.esur?'red':c.pret?'grn':'','Camion Espagne',c.es?t2(c.eskg):'–',c.es?c.es+' cde'+pl(c.es)+' · '+c.pret+' prête'+pl(c.pret):'Aucune commande en attente',"v2cam('cam-es')"))}
     const lw=low();T.push(tile(lw.length?'red':'grn','Stocks bas',lw.length,lw.length?'dans vos sélections':'Tout est dispo',lw.length?'v2low()':'selPage()'));
     if(typeof ceramOK==='function'&&ceramOK()&&typeof crL==='function'){let w=0,mq=0;try{crL().forEach(([k,o])=>{const s=crSt(o);if(s==='att')w++;else if(s==='man')mq++})}catch(e){}
       T.push(tile(mq?'red':w?'org':'','Découpes CERAM',w,mq?mq+' en manque':'en attente','ceramPage()'))}
