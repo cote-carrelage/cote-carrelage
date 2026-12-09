@@ -3046,6 +3046,15 @@ document.addEventListener('click',async e=>{
     S.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;if(k==='chat')return chatPage();if(k[0]==='#'){const t=document.querySelector(k);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}const t=g(k);if(t)t.click()})}
 })();
 /* UX-IOS:END */
+
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN devis en mode « code magasin seul » : les produits de mise en œuvre / outillage gardent leur nom (V410, V310…) (08/12/2026) */
 (function(){
 if(typeof selLine!=='function')return;const sl0=selLine;
@@ -3512,7 +3521,13 @@ function keep(tid,ty,b64,mt,extra){const id='td'+Date.now()+'-'+Math.random().to
   for(let i=0;i<N;i++){const k='inf:img:'+id+':'+i,v={p:b64.slice(i*CH,(i+1)*CH),m:Date.now()};GS.img[k]=v;idbPut(k,v);syDirty(k)}
   const r=GS.trp[tid];(r.docs=r.docs||[]).push(Object.assign({t:ty,id,n:N,mt,d:Date.now(),by:myName()},extra||{}));r.mby=myName();return r}
 let PDFL=null;const pdflib=()=>PDFL||(PDFL=new Promise((ok,ko)=>{if(window.PDFLib)return ok(PDFLib);const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';sc.onload=()=>ok(PDFLib);sc.onerror=()=>{PDFL=null;ko(new Error('pdf-lib'))};document.head.appendChild(sc)}));
-/* signature posée SUR le BL ou la facture choisi (photo : bandeau ajouté en bas ; PDF : bande ajoutée sous la dernière page, rien n'est recouvert) ; sans document : page de signature. La remarque (note) n'y figure jamais. */
+/* zone blanche de la dernière page (en points PDF, origine en bas à gauche) assez grande pour la signature ; la plus basse, sinon null */
+async function blankSpot(bytes,needW,needH){try{const L=await pdfjs(),doc=await L.getDocument({data:bytes.slice()}).promise,pg=await doc.getPage(doc.numPages),v0=pg.getViewport({scale:1}),s=600/v0.width,v=pg.getViewport({scale:s}),c=document.createElement('canvas');c.width=Math.ceil(v.width);c.height=Math.ceil(v.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:v}).promise;
+  const W=c.width,H=c.height,p=x.getImageData(0,0,W,H).data,I=new Uint32Array((W+1)*(H+1));for(let y=0;y<H;y++){let row=0;for(let i=0;i<W;i++){const k=(y*W+i)*4;row+=(p[k]+p[k+1]+p[k+2]<600)?1:0;I[(y+1)*(W+1)+i+1]=I[y*(W+1)+i+1]+row}}
+  const sum=(x0,y0,x1,y1)=>I[y1*(W+1)+x1]-I[y0*(W+1)+x1]-I[y1*(W+1)+x0]+I[y0*(W+1)+x0],w=Math.round(needW*s),h=Math.round(needH*s),m=Math.round(4*s);let best=null;
+  for(let y0=Math.round(H*.15);y0+h+m<=H*.97;y0+=3)for(let x0=m;x0+w+m<=W;x0+=4)if(sum(x0-m,y0-m,x0+w+m,y0+h+m)<=2&&(!best||y0>best.y0))best={x0,y0};
+  return best?{x:best.x0/s,y:v0.height-(best.y0+h)/s}:null}catch(e){return null}}
+/* signature posée SUR le BL ou la facture choisi (photo : bandeau ajouté en bas ; PDF : posée dans un blanc de la dernière page, sinon bande ajoutée dessous ; rien n'est recouvert) ; sans document : page de signature. La remarque (note) n'y figure jamais. */
 function sign(tid){const o=GS.trp[tid],L=(o.docs||[]).map((d,j)=>[d,j]).filter(([d])=>d.t==='bl'||d.t==='fac');
   const def=(L.filter(([d])=>d.t==='bl').pop()||L[L.length-1]||[])[1];
   const ov=box(`<h2>Signature du client</h2><p class="muted">${esc(o.cli||'')}</p>
@@ -3531,13 +3546,16 @@ function sign(tid){const o=GS.trp[tid],L=(o.docs||[]).map((d,j)=>[d,j]).filter((
     const sg=(()=>{const d=x.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=0,y1=0;for(let yy=0;yy<c.height;yy++)for(let xx=0;xx<c.width;xx++)if(d[(yy*c.width+xx)*4+3]>0){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy}
       const m=10,w=Math.max(1,x1-x0+2*m),h=Math.max(1,y1-y0+2*m),k=document.createElement('canvas');k.width=w;k.height=h;k.getContext('2d').drawImage(c,x0-m,y0-m,w,h,0,0,w,h);return k})();
     let b64,mt='image/jpeg';
-    try{if(src&&src.mt==='application/pdf'){const L2=await pdflib(),raw=await data(src);if(!raw)throw new Error('document pas encore reçu');
-        const pdf=await L2.PDFDocument.load(Uint8Array.from(atob(raw),ch=>ch.charCodeAt(0)),{ignoreEncryption:true}),pg=pdf.getPages().pop(),mb=pg.getMediaBox(),W=mb.width,bh=Math.min(140,W*.24);
-        pg.setMediaBox(mb.x,mb.y-bh,W,mb.height+bh);if(pg.setCropBox)pg.setCropBox(mb.x,mb.y-bh,W,mb.height+bh);
-        const f=await pdf.embedFont(L2.StandardFonts.Helvetica),png=await pdf.embedPng(sg.toDataURL('image/png')),Y=mb.y-bh;
-        pg.drawRectangle({x:mb.x,y:Y,width:W,height:bh,color:L2.rgb(1,1,1)});pg.drawLine({start:{x:mb.x+20,y:Y+bh-4},end:{x:mb.x+W-20,y:Y+bh-4},thickness:.8,color:L2.rgb(.07,.14,.25)});
-        pg.drawText(ligne.replace(/[^\x20-\xFF]/g,'-'),{x:mb.x+24,y:Y+bh-20,size:10,font:f,color:L2.rgb(.07,.14,.25)});
-        const sh=bh-34,sw=Math.min(W*.5,sh*sg.width/sg.height);pg.drawImage(png,{x:mb.x+24,y:Y+8,width:sw,height:sw*sg.height/sg.width});
+    try{if(src&&src.mt==='application/pdf'){const L2=await pdflib(),raw=await data(src);if(!raw)throw new Error('document pas encore reçu');const bytes=Uint8Array.from(atob(raw),ch=>ch.charCodeAt(0));
+        /* copie des pages dans un PDF neuf (certains PDF d'Onaya gagnaient une page blanche à l'enregistrement) */
+        const sp=await L2.PDFDocument.load(bytes,{ignoreEncryption:true}),pdf=await L2.PDFDocument.create();(await pdf.copyPages(sp,sp.getPageIndices())).forEach(p=>pdf.addPage(p));
+        const pg=pdf.getPages().pop(),mb=pg.getMediaBox(),W=mb.width,f=await pdf.embedFont(L2.StandardFonts.Helvetica),png=await pdf.embedPng(sg.toDataURL('image/png')),txt=ligne.replace(/[^ -ÿ]/g,'-'),col=L2.rgb(.07,.14,.25);
+        let spot=null;for(const [w,h] of [[230,78],[200,66],[175,58],[150,50]]){spot=await blankSpot(bytes,w,h);if(spot){spot.w=w;spot.h=h;break}}
+        if(spot){const fs=Math.max(6,Math.min(9,spot.w/(txt.length*.5)));const X=mb.x+spot.x,Y=mb.y+spot.y;pg.drawText(txt,{x:X,y:Y+spot.h-fs,size:fs,font:f,color:col});
+          const sh=spot.h-fs-6,sw=Math.min(spot.w,sh*sg.width/sg.height);pg.drawImage(png,{x:X,y:Y,width:sw,height:sw*sg.height/sg.width})}
+        else{const bh=Math.min(140,W*.24),Y=mb.y-bh;pg.setMediaBox(mb.x,Y,W,mb.height+bh);if(pg.setCropBox)pg.setCropBox(mb.x,Y,W,mb.height+bh);
+          pg.drawRectangle({x:mb.x,y:Y,width:W,height:bh,color:L2.rgb(1,1,1)});pg.drawText(txt,{x:mb.x+24,y:Y+bh-20,size:10,font:f,color:col});
+          const sh=bh-34,sw=Math.min(W*.5,sh*sg.width/sg.height);pg.drawImage(png,{x:mb.x+24,y:Y+8,width:sw,height:sw*sg.height/sg.width})}
         b64=await pdf.saveAsBase64();mt='application/pdf'}
       else{let im=null;if(src){const raw=await data(src);if(!raw)throw new Error('document pas encore reçu');im=await new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src='data:image/jpeg;base64,'+raw})}
         const W=im?im.naturalWidth:1240,top=im?im.naturalHeight:Math.round(W*.5),bh=Math.round(W*.26),out=document.createElement('canvas');out.width=W;out.height=top+bh;const y=out.getContext('2d');y.fillStyle='#fff';y.fillRect(0,0,W,top+bh);
