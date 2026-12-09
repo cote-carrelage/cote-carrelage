@@ -3030,6 +3030,14 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN devis en mode « code magasin seul » : les produits de mise en œuvre / outillage gardent leur nom (V410, V310…) (08/12/2026) */
 (function(){
 if(typeof selLine!=='function')return;const sl0=selLine;
@@ -3501,6 +3509,8 @@ function sign(tid){const o=GS.trp[tid],L=(o.docs||[]).map((d,j)=>[d,j]).filter((
         const sh=bh-f*3,sw=Math.min(W*.55,sh*sg.width/sg.height);y.drawImage(sg,f,top+f*2.6,sw,sw*sg.height/sg.width);b64=out.toDataURL('image/jpeg',.75).split(',')[1]}}
     catch(e){toast('Signature impossible : '+(e.message||e));return}
     const r=keep(tid,ty,b64,mt,{nm,src:src?src.id:''});r.done=true;r.signom=nm;gsPut(tid,r,1);syFlush();close();toast(lab+' enregistré(e), livraison marquée Livré.');trpPage()}}
+/* envoi interrompu (appli fermée) : au redémarrage, les morceaux de fichier encore à envoyer sont relus dans IndexedDB ; sans ça l'envoi les prenait pour des suppressions */
+if(typeof syFlush==='function'){const sf=syFlush;syFlush=async function(){try{const d=LS.get('cc_sync_dirty',{});for(const k of Object.keys(d))if(d[k]!=='del'&&k.startsWith('inf:img:')&&!GS.img[k]){const v=await idbGet(k);if(v)GS.img[k]=v}}catch(e){}return sf.apply(this,arguments)}}
 /* « Modifier » réécrit la livraison sans les documents : on les garde */
 const gp=gsPut;gsPut=function(id,obj){if(/^trp:/.test(id)&&obj&&!obj.docs){const old=GS.trp&&GS.trp[id];if(old&&old.docs)obj.docs=old.docs}return gp.apply(this,arguments)};
 const tp=trpPage;trpPage=function(){const r=tp.apply(this,arguments);try{document.querySelectorAll('.trpp [data-ted]').forEach(b=>{const id=b.dataset.ted,o=GS.trp[id];if(!o)return;const it=b.closest('.sitem');if(!it||it.querySelector('.tdocs'))return;
