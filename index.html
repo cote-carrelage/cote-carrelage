@@ -2998,6 +2998,30 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN devis en mode « code magasin seul » : les produits de mise en œuvre / outillage gardent leur nom (V410, V310…) (08/12/2026) */
 (function(){
 if(typeof selLine!=='function')return;const sl0=selLine;
@@ -3371,7 +3395,7 @@ if(typeof trpPage!=='function')return;
 const TY={bl:'BL',fac:'Facture client',bls:'BL signé'},PDFMAX=1.5e6,CH=30000;
 const st=document.createElement('style');st.textContent=`.tdocs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tdocw{display:inline-flex;align-items:center}.tdocx{border:0;background:transparent;color:#999;font-size:15px;padding:2px 6px;cursor:pointer}.tdoc{display:inline-flex;align-items:center;gap:4px;border:1px solid #B5532C;color:#B5532C;background:transparent;border-radius:14px;padding:3px 10px;font-size:13px;font-weight:600;cursor:pointer}
 #tdov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px}#tdov .tdbx{background:var(--bg,#fff);color:inherit;border-radius:14px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:16px}
-#tdov .tdseg{display:flex;gap:8px;margin:8px 0}#tdov .tdseg button{flex:1}#tdov .tdseg button.on{background:#13233F;color:#fff}#tdov img{max-width:100%;border:1px solid #ccc;border-radius:6px}#tdov iframe{width:100%;height:65vh;border:1px solid #ccc;border-radius:6px}#tdov .muted{font-size:13px}`;document.head.appendChild(st);
+#tdov.tdview{padding:0}#tdov.tdview .tdbx{max-width:900px;max-height:100vh;height:100%;border-radius:0;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}#tdov.tdview h2{font-size:17px;margin:4px 0}#tdov.tdview .acts{position:sticky;bottom:0;background:var(--bg,#fff);padding:8px 0;margin:0}#tdov .tdpg img{display:block;max-width:100%;max-height:calc(100vh - 210px);width:auto;height:auto;margin:6px auto;object-fit:contain;box-shadow:0 1px 4px rgba(0,0,0,.25)}#tdov .tdpg p{text-align:center;margin:0 0 8px}#tdov .tdseg{display:flex;gap:8px;margin:8px 0}#tdov .tdseg button{flex:1}#tdov .tdseg button.on{background:#13233F;color:#fff}#tdov img{max-width:100%;border:1px solid #ccc;border-radius:6px}#tdov iframe{width:100%;height:65vh;border:1px solid #ccc;border-radius:6px}#tdov .muted{font-size:13px}`;document.head.appendChild(st);
 const close=()=>{const o=document.getElementById('tdov');if(o)o.remove()};
 const box=h=>{close();const o=document.createElement('div');o.id='tdov';o.innerHTML=`<div class="tdbx">${h}</div>`;o.onclick=e=>{if(e.target===o)close()};document.body.appendChild(o);return o};
 const rd=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=()=>ko(new Error('lecture'));r.readAsDataURL(f)});
@@ -3388,18 +3412,24 @@ function scanCanvas(im,scan){const W0=im.naturalWidth,H0=im.naturalHeight;let sx
 function toJpeg(im,scan){const r=scanCanvas(im,scan);let s=Math.min(1,1700/Math.max(r.sw,r.sh)),q=scan?.7:.72,d='';
   for(let t=0;t<7;t++){const c=document.createElement('canvas');c.width=Math.round(r.sw*s);c.height=Math.round(r.sh*s);const x=c.getContext('2d');x.drawImage(im,r.sx,r.sy,r.sw,r.sh,0,0,c.width,c.height);
     if(scan){const D=x.getImageData(0,0,c.width,c.height),p=D.data,hist=new Array(256).fill(0),n=p.length/4;for(let i=0;i<p.length;i+=4){const g=(.299*p[i]+.587*p[i+1]+.114*p[i+2])|0;p[i]=g;hist[g]++}
-      let lo=0,hi=255,a=0;while(a<n*.01&&lo<255)a+=hist[lo++];a=0;while(a<n*.08&&hi>0)a+=hist[hi--];const k=255/Math.max(1,hi-lo);
+      let lo=0,hi=255,a=0;while(a<n*.01&&lo<255)a+=hist[lo++];a=0;while(a<n*.08&&hi>0)a+=hist[hi--];if(hi-lo<60){lo=Math.min(lo,hi,120);hi=Math.max(hi,lo+60,200)}const k=255/Math.max(1,hi-lo);
       for(let i=0;i<p.length;i+=4){const g=Math.max(0,Math.min(255,(p[i]-lo)*k));p[i]=p[i+1]=p[i+2]=g}x.putImageData(D,0,0)}
     d=c.toDataURL('image/jpeg',q).split(',')[1];if(d.length<=400000)break;s*=.82;q=Math.max(.45,q-.05)}return d}
 async function data(doc){const P=[];for(let i=0;i<doc.n;i++){const k='inf:img:'+doc.id+':'+i,v=GS.img[k]||await idbGet(k);if(!v)return null;P.push(v.p)}return P.join('')}
 const blob=(b64,mt)=>{const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:mt})};
+let PDFJS=null;const pdfjs=()=>PDFJS||(PDFJS=new Promise((ok,ko)=>{if(window.pdfjsLib)return ok(window.pdfjsLib);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok(pdfjsLib)};sc.onerror=()=>{PDFJS=null;ko(new Error('pdf.js'))};document.head.appendChild(sc)}));
+async function pdfPages(b64,el,u){try{const L=await pdfjs(),s=atob(b64),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);const pdf=await L.getDocument({data:a}).promise;el.innerHTML='';
+  for(let n=1;n<=pdf.numPages;n++){const pg=await pdf.getPage(n),v0=pg.getViewport({scale:1}),sc=Math.min(3,Math.max(1.2,1600/v0.width)),v=pg.getViewport({scale:sc}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;
+    await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;const im=document.createElement('img');im.alt='Page '+n;im.src=c.toDataURL('image/jpeg',.85);el.appendChild(im);if(pdf.numPages>1){const t=document.createElement('p');t.className='muted';t.textContent='Page '+n+' / '+pdf.numPages;el.appendChild(t)}}}
+  catch(e){el.innerHTML=`<iframe src="${u}" title="Document"></iframe>`}}
 async function view(tid,j){const o=GS.trp[tid],doc=o&&o.docs&&o.docs[j];if(!doc)return;toast('Ouverture…');const b=await data(doc);
   if(!b){toast('Document pas encore reçu sur cet appareil : réessayez dans un instant (connexion nécessaire).');return}
   const bl=blob(b,doc.mt),u=URL.createObjectURL(bl),nm=(doc.t==='bl'?'BL':doc.t==='bls'?'BL signé':'Facture')+' '+(o.cli||'')+(doc.mt==='application/pdf'?'.pdf':'.jpg');
-  const ov=box(`<h2>${esc(TY[doc.t]||'Document')} · ${esc(o.cli||'')}</h2><p class="muted">${/iPhone|iPad/i.test(navigator.userAgent)&&doc.mt==='application/pdf'?'Toutes les pages : « Ouvrir en grand / enregistrer », puis « Enregistrer dans Fichiers » si besoin. ':''}Ajouté par ${esc(doc.by||'?')} le ${esc(new Date(doc.d).toLocaleDateString('fr-FR'))}</p>
-    ${doc.mt==='application/pdf'?`<iframe src="${u}" title="Document"></iframe>`:`<img src="${u}" alt="Document">`}
+  const ov=box(`<h2>${esc(TY[doc.t]||'Document')} · ${esc(o.cli||'')}</h2><p class="muted">${/iPhone|iPad/i.test(navigator.userAgent)&&doc.mt==='application/pdf'?'Pour le garder : « Ouvrir en grand / enregistrer » puis « Enregistrer dans Fichiers ». ':''}Ajouté par ${esc(doc.by||'?')} le ${esc(new Date(doc.d).toLocaleDateString('fr-FR'))}</p>
+    <div class="tdpg" id="tdpg">${doc.mt==='application/pdf'?'<p class="muted">Affichage des pages…</p>':`<img src="${u}" alt="Document">`}</div>
     <div class="acts"><button class="btn2" id="tdsh">${/iPhone|iPad|Android/i.test(navigator.userAgent)?'Ouvrir en grand / enregistrer':'Télécharger'}</button><button class="btn2 light" id="tddel" style="color:#b3261e">Supprimer le document</button><button class="btn2 light" id="tdx">Fermer</button></div>`);
   ov.querySelector('#tdx').onclick=close;
+  ov.classList.add('tdview');if(doc.mt==='application/pdf')pdfPages(b,ov.querySelector('#tdpg'),u);
   ov.querySelector('#tdsh').onclick=async()=>{const f=new File([bl],nm.replace(/[\\/:*?"<>|]/g,''),{type:doc.mt});
     if(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm})}catch(e){}}else{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.download=f.name;document.body.appendChild(a);a.click();a.remove()}};
   ov.querySelector('#tddel').onclick=()=>del(tid,j)}
