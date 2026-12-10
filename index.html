@@ -3202,6 +3202,16 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN devis en mode « code magasin seul » : les produits de mise en œuvre / outillage gardent leur nom (V410, V310…) (08/12/2026) */
 (function(){
 if(typeof selLine!=='function')return;const sl0=selLine;
@@ -3844,7 +3854,7 @@ const tp=trpPage;trpPage=function(){const r=tp.apply(this,arguments);SEEN=sigT()
 /* VALOCHE (10/12/2026) : relevé bancaire (photo, scan, PDF) -> facture fournisseur.
    Le PC (valoche.py) envoie l'index des factures de FACTURES EN ATTENTES (inf:_fac:AAAA-MM:n). La lecture du relevé et la recherche se font
    sur l'appareil, donc tout de suite. Relevés : inf:val:<id> {d,by,st:'att'|'ok',img:{id,n,mt},L:[{nom,mt,ech,f:[fichiers]}],fic}.
-   Réglages (Admin) : inf:_valcfg {dossier,grp}. Noms appris : inf:_valapp {m:{nom:[usines]}}. */
+   Réglages : noms et groupements inf:_valgrp {grp,by}, modifiables par tout profil qui a l'onglet ; dossier inf:_valcfg {dossier}, Admin seul. Noms appris : inf:_valapp {m:{nom:[usines]}}. */
 const VALO=(()=>{
 const nz=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const nk=s=>nz(s).replace(/[^a-z0-9]/g,'');
 const GRP0='ATLAS CONCORDE = MARCACORONA, SUPERGRES, REFIN, CAESAR, KEOPE\nCONCORDE = MARCACORONA, SUPERGRES, REFIN, CAESAR, KEOPE\nABK = GARDENIA-ARIANA\nVICTORIA = KERABEN\nRIWAL = SAIME\nVICAT = VPI\nASCOT = CAPRI\nVILLEROY = VB\nCASALGRANDE = PADANA\nMARCA CORONA = MARCACORONA';
@@ -3889,7 +3899,8 @@ if(typeof syEnc==='function'){const se=syEnc;syEnc=async function(o){let r;do r=
 const CH=30000,valOK=()=>ISADM||!!(ME_U&&ME_U.id&&(GS.usr[ME_U.id]||{}).val);window.valOK=valOK;
 const eur=v=>(+v||0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €',fd=d=>d?String(d).split('-').reverse().join('/'):'',num=s=>{s=String(s||'').replace(/[\s\u00a0\u202f€]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return Math.round((parseFloat(s)||0)*100)/100};
 const FAC=()=>Object.entries(GS.inf||{}).filter(([k,o])=>k.startsWith('inf:_fac:')&&o&&o.f).flatMap(([k,o])=>o.f),cfg=()=>(GS.inf||{})['inf:_valcfg']||{};
-const G=()=>VALO.grp(cfg().grp||VALO.GRP0),A=()=>((GS.inf||{})['inf:_valapp']||{}).m||{};
+const GT=()=>((GS.inf||{})['inf:_valgrp']||{}).grp||cfg().grp||VALO.GRP0,G=()=>VALO.grp(GT()),A=()=>((GS.inf||{})['inf:_valapp']||{}).m||{};
+const USI=()=>[...new Set(FAC().map(f=>f[1]).filter(Boolean))].sort();
 const REL=()=>Object.entries(GS.inf||{}).filter(([k,o])=>k.startsWith('inf:val:')&&o&&!o.del).sort((a,b)=>(b[1].d||0)-(a[1].d||0));
 const PRIS=sauf=>{const p={};REL().forEach(([k,o])=>{if(k!==sauf&&o.st==='ok')(o.L||[]).forEach(l=>(l.f||[]).forEach(f=>p[f]=o.d))});return p};
 let D=null;                       /* relevé en cours : {id,L,b64,mt,txt} */
@@ -3953,14 +3964,24 @@ function valPage(open){if(!valOK())return;try{navRec({n:'valPage',a:open?[open]:
   <div id="vares"></div><details class="colfold" id="vaq"><summary>Chercher un montant sans relevé</summary><div class="vaed"><label>Montant<input id="vaqm" inputmode="decimal" placeholder="2122,20"></label><label>Nom (facultatif)<input id="vaqn"></label></div><div id="vaqr"></div></details>
   <h2 class="cur">Relevés</h2>${L.length?L.slice(0,n).map(([k,o])=>`<div class="vacard${k===open?' on':''}" data-k="${esc(k)}"><div>${etat(o)} <small class="muted">${new Date(o.d).toLocaleDateString('fr-FR')} · ${esc(o.by||'')}</small></div>${(o.L||[]).map(l=>`<p><b>${esc(l.nom||'?')}</b> · ${eur(l.mt)}${l.ech?' · éch. '+esc(fd(l.ech)):''}<br>${(l.f||[]).length?l.f.map(f=>B[f]?facH(B[f]):`<small class="muted vafi">${esc(f)}</small>`).join('<br>'):'<span class="vadt">pas encore de facture</span>'}</p>`).join('')}${o.fic?`<small class="muted vafi">${esc(o.fic)}</small>`:''}
     <div class="acts">${o.img?'<button class="fbtn" data-vv>Voir le relevé</button>':''}${o.fic?'':`<button class="fbtn" data-vo>${o.st==='ok'?'Modifier':'Chercher à nouveau'}</button>`}<button class="fbtn" data-vx>Supprimer</button></div></div>`).join('')+(L.length>n?'<button class="btn2 light" id="vamore">Voir plus</button>':''):'<p class="muted">Aucun relevé pour l’instant.</p>'}
-  ${ISADM?`<details class="colfold"><summary>Réglages (Admin)</summary><div class="vaset"><label>Dossier où ranger le relevé avec la copie de la facture<input id="vadir" value="${esc(cfg().dossier||'')}" placeholder="Z:\\…"></label><p class="muted">Dossier du disque commun (Z:). Tant qu’il est vide, rien n’est rangé. Les factures d’origine ne bougent jamais.</p><label>Groupements : nom sur le relevé = usines<textarea id="vagrp" rows="8">${esc(cfg().grp||VALO.GRP0)}</textarea></label><p class="muted">Usines écrites comme dans le nom des fichiers (FCT-USINE-date). L’accès par profil se donne dans Admin, « Équipe et tableau de bord ».</p><button class="btn2" id="vacfg">Enregistrer les réglages</button></div></details>`:''}</section>`;
+  <details class="colfold" id="vareg"><summary>Réglages</summary><div class="vaset"><b>Ajouter un nom</b><label>Nom écrit sur le relevé<input id="vann" placeholder="ATLAS CONCORDE" autocapitalize="characters"></label><label>Usine ou usines de ce nom, séparées par des virgules<input id="vanu" placeholder="MARCACORONA, REFIN" autocapitalize="characters"></label><button class="btn2" id="vanadd">Ajouter ce nom</button>
+  <details><summary>Usines connues</summary><p class="muted">${esc(USI().join(', '))}</p></details>
+  <label>Tous les noms (un par ligne : nom sur le relevé = usines)<textarea id="vagrp" rows="8">${esc(GT())}</textarea></label><button class="btn2 light" id="vagok">Enregistrer la liste</button>
+  ${ISADM?`<label>Dossier où ranger le relevé avec la copie de la facture (Admin)<input id="vadir" value="${esc(cfg().dossier||'')}" placeholder="Z:\\…"></label><p class="muted">Dossier du disque commun (Z:). Tant qu’il est vide, rien n’est rangé. Les factures d’origine ne bougent jamais. L’accès par profil se donne dans Admin, « Équipe et tableau de bord ».</p><button class="btn2" id="vacfg">Enregistrer le dossier</button>`:''}</div></details></section>`;
   const g=id=>document.getElementById(id);g('vacam').onclick=()=>g('vacf').click();g('vafil').onclick=()=>g('vaff').click();['vacf','vaff'].forEach(i=>g(i).onchange=()=>{const f=g(i).files[0];recu(f);g(i).value=''});
   const qs=()=>{const l={nom:g('vaqn').value.trim(),mt:num(g('vaqm').value),ech:''};if(!l.mt){g('vaqr').innerHTML='';return}const r=VALO.cherche(l,FAC(),G(),A(),PRIS());g('vaqr').innerHTML=r.P.length?r.P.map(p=>`<div class="vap"><span>${p.f.map(facH).join('<br>')}<small class="vawhy">${esc(l.nom?why(p):p.tot?'même montant':'montant lu sur la facture, total à vérifier')}</small></span></div>`).join(''):'<p class="vadt">Aucune facture de '+eur(l.mt)+'.</p>'};g('vaqm').oninput=g('vaqn').oninput=qs;
   if(g('vamore'))g('vamore').onclick=()=>{valPage.more=n+15;valPage()};
   M.querySelectorAll('[data-k]').forEach(c=>{const k=c.dataset.k,o=GS.inf[k],b=s=>c.querySelector(s);if(b('[data-vv]'))b('[data-vv]').onclick=()=>voir(o);
     if(b('[data-vo]'))b('[data-vo]').onclick=()=>{D={id:k,txt:'',lu:1,L:(o.L||[]).map(l=>({nom:l.nom,mt:+l.mt,ech:l.ech,f:l.f}))};D.L.forEach(l=>{calc(l);if((l.f||[]).length){const j=l.P.findIndex(p=>p.f.map(x=>x[0]).join()===l.f.join());if(j>=0)l.p=j}});saisie();scrollTo(0,0)};
     b('[data-vx]').onclick=()=>{if(!confirm('Supprimer ce relevé de l’appli ?'+(o.fic?' Le PDF déjà rangé sur le PC reste en place.':'')))return;if(o.img)for(let i=0;i<o.img.n;i++){const x='inf:img:'+o.img.id+':'+i;delete GS.img[x];idbDel(x);syDirty(x,1)}gsDel(k);syFlush();valPage()}});
-  if(g('vacfg'))g('vacfg').onclick=()=>{const d=g('vadir').value.trim().replace(/^"|"$/g,'');if(d&&!/^(z:\\|\\\\10\.0\.0\.205\\commun\\)/i.test(d)){toast('Le dossier doit être sur le disque commun (Z:\\…).');return}gsPut('inf:_valcfg',{...cfg(),dossier:d,grp:g('vagrp').value.trim()},1);syFlush();toast('Réglages enregistrés.');valPage()};
+  if(g('vacfg'))g('vacfg').onclick=()=>{const d=g('vadir').value.trim().replace(/^"|"$/g,'');if(d&&!/^(z:\\|\\\\10\.0\.0\.205\\commun\\)/i.test(d)){toast('Le dossier doit être sur le disque commun (Z:\\…).');return}gsPut('inf:_valcfg',{...cfg(),dossier:d},1);syFlush();toast('Dossier enregistré.');valPage()};
+  const g0=GT(),svG=(t,m)=>{gsPut('inf:_valgrp',{grp:t,by:myName()||'Admin'},1);syFlush();toast(m);if(D)D.L.forEach(l=>{if(!(l.p>=0))calc(l)});const y=scrollY;valPage();g('vareg').open=true;scrollTo(0,y)};
+  g('vanadd').onclick=()=>{const n=g('vann').value.replace(/[=\n]/g,' ').replace(/\s+/g,' ').trim().toUpperCase(),us=g('vanu').value.toUpperCase().split(/[,;=]/).map(x=>x.trim()).filter(Boolean),k=VALO.nk(n);if(k.length<3){toast('Écrivez le nom du relevé (3 lettres au moins).');return}if(!us.length){toast('Écrivez au moins une usine.');return}
+    const bad=us.filter(u=>!USI().some(x=>VALO.nk(x)===VALO.nk(u)));if(bad.length&&!confirm('Aucune facture connue pour : '+bad.join(', ')+'. Ajouter quand même ?'))return;
+    const L=GT().split('\n'),i=L.findIndex(l=>l.includes('=')&&VALO.nk(l.split('=')[0])===k);if(i>=0){const o=L[i].split('=')[1].split(',').map(x=>x.trim()).filter(Boolean);us.forEach(u=>{if(!o.some(x=>VALO.nk(x)===VALO.nk(u)))o.push(u)});L[i]=n+' = '+o.join(', ')}else L.push(n+' = '+us.join(', '));
+    svG(L.join('\n').trim(),n+' ajouté.')};
+  g('vagok').onclick=()=>{const T=g('vagrp').value.split('\n').map(x=>x.trim()).filter(Boolean),b=T.find(l=>!VALO.grp(l).some(x=>x.u.length));if(b){toast('Ligne à corriger : « '+b+' ». Écrivez nom = usine.');return}if(!T.length){toast('La liste est vide, rien n’est enregistré.');return}
+    const a=g0.split('\n');GT().split('\n').forEach(l=>{if(!a.includes(l)&&!T.includes(l.trim()))T.push(l)});svG(T.join('\n'),'Liste enregistrée.')};     /* garde ce qu'un collègue a ajouté entre-temps */
   if(open){const c=M.querySelector('.vacard.on');if(c)setTimeout(()=>c.scrollIntoView({block:'center'}),60)}
   if(D&&D.lu)saisie();valPage.sg=sig()}
 const sig=()=>FAC().length+'|'+REL().map(([k,o])=>k+o.m).join();
