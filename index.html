@@ -593,6 +593,7 @@ body.gate .navpn,body.present .navpn{display:none}
 .ntfi{display:block;width:100%;box-sizing:border-box;text-align:left;font:inherit;color:var(--ink);background:var(--surface,#fff);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;cursor:pointer}.ntfi b,.ntfi .ntb,.ntfi small{display:block}.ntfi .ntb{margin:4px 0;font-size:15px}.ntfi small{opacity:.7;font-size:13px}.ntfi.new{border-left:5px solid #B5532C}
 .ntfhl{outline:3px solid #B5532C;outline-offset:2px}#ntfmn:empty{display:none}body.present #ntfc,body.present #ntfq{display:none}
 @media(max-width:480px){#bar .bar-in{column-gap:5px}#bar .navpn{margin-left:0;margin-right:0}}@media(max-width:350px){#bar .bar-in>img{max-width:90px;height:auto}}
+.vars{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:17px;min-height:48px;padding:0 14px}.vaflt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.vaflt select{font:inherit;font-size:16px;min-height:40px;max-width:100%;flex:1 1 130px}.vaflt .fbtn.on{background:#13233F;color:#fff}.vaj{font-size:15px;margin:14px 0 6px}
 /* SUIVI:END */
 </style>
 <style id="design-v2">
@@ -3229,6 +3230,17 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN devis en mode « code magasin seul » : les produits de mise en œuvre / outillage gardent leur nom (V410, V310…) (08/12/2026) */
 (function(){
 if(typeof selLine!=='function')return;const sl0=selLine;
@@ -3925,7 +3937,8 @@ const tp=trpPage;trpPage=function(){const r=tp.apply(this,arguments);SEEN=sigT()
 /* VALOCHE (10/12/2026) : relevé bancaire (photo, scan, PDF) -> facture fournisseur.
    Le PC (valoche.py) envoie l'index des factures de FACTURES EN ATTENTES (inf:_fac:AAAA-MM:n). La lecture du relevé et la recherche se font
    sur l'appareil, donc tout de suite. Relevés : inf:val:<id> {d,by,st:'att'|'ok',img:{id,n,mt},L:[{nom,mt,ech,f:[fichiers]}],fic}.
-   Réglages : noms et groupements inf:_valgrp {grp,by}, modifiables par tout profil qui a l'onglet ; dossier inf:_valcfg {dossier}, Admin seul. Noms appris : inf:_valapp {m:{nom:[usines]}}. */
+   Réglages : noms et groupements inf:_valgrp {grp,by}, modifiables par tout profil qui a l'onglet ; dossier inf:_valcfg {dossier}, Admin seul.
+   Recherche (10/12) : VALO.trouve. Factures réglées : clé FF/…, 9e colonne = 1. Voir la facture : dossier du commun choisi une fois sur PC, sinon demande au PC inf:_vpdf:<id> {k,by,img|err}. Noms appris : inf:_valapp {m:{nom:[usines]}}. */
 const VALO=(()=>{
 const nz=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const nk=s=>nz(s).replace(/[^a-z0-9]/g,'');
 const GRP0='ATLAS CONCORDE = MARCACORONA, SUPERGRES, REFIN, CAESAR, KEOPE\nCONCORDE = MARCACORONA, SUPERGRES, REFIN, CAESAR, KEOPE\nABK = GARDENIA-ARIANA\nVICTORIA = KERABEN\nRIWAL = SAIME\nVICAT = VPI\nASCOT = CAPRI\nVILLEROY = VB\nCASALGRANDE = PADANA\nMARCA CORONA = MARCACORONA';
@@ -3954,14 +3967,28 @@ function cherche(r,F,G,A,pris){const out=[],seen={},C=x=>Math.round(x*100),mt=C(
   const prisK=new Set(F.filter(f=>pris[f[0]]).map(K));       /* même facture rangée deux fois dans le dossier = une seule proposition */
   for(const f of F){if(f[7])continue;const tot=f[4]!=null&&C(f[4])===mt,aut=!tot&&(f[5]||[]).some(x=>C(x)===mt);if(!tot&&!aut)continue;const k=K(f);if(f[4]!=null&&f[2]&&seen[k])continue;seen[k]=1;
     const l=lien(r.nom,f[1],G,A),pr=!!pris[f[0]]||(f[2]&&prisK.has(k)),ec=r.ech&&(f[6]||[]).includes(r.ech),ep=r.ech&&!ec&&(f[6]||[]).some(e=>Math.abs(dj(e,r.ech))<=6),fut=r.ech&&f[3]&&dj(f[3],r.ech)>0;
-    out.push({f:[f],s:(tot?100:55)+(l===2?40:l?35:0)+(ec?25:ep?12:0)-(fut?50:0)-(pr?60:0),tot,l,ec:!!(ec||ep),pris:pr})}
+    out.push({f:[f],s:(tot?100:55)+(l===2?40:l?35:0)+(ec?25:ep?12:0)-(fut?50:0)-(pr?60:0)-(f[8]?30:0),tot,l,ec:!!(ec||ep),pris:pr,reg:f[8]})}
   if(!out.some(p=>p.tot&&p.l&&!p.pris)&&r.nom){/* plusieurs factures (moins les avoirs) du même nom ou groupement */
-    const sk={},B=F.filter(f=>{const k=K(f);if(sk[k]||f[4]==null||pris[f[0]]||prisK.has(k)||!lien(r.nom,f[1],G,A)||(r.ech&&f[3]&&dj(f[3],r.ech)>0))return false;sk[k]=1;return true})
+    const sk={},B=F.filter(f=>{const k=K(f);if(sk[k]||f[8]||f[4]==null||pris[f[0]]||prisK.has(k)||!lien(r.nom,f[1],G,A)||(r.ech&&f[3]&&dj(f[3],r.ech)>0))return false;sk[k]=1;return true})
       .sort((a,b)=>((b[6]||[]).includes(r.ech)-(a[6]||[]).includes(r.ech))||String(b[3]).localeCompare(a[3])).slice(0,26),V=B.map(f=>C(f[4])*(f[7]?-1:1)),S=[];
     const rec=(i,n,s,I)=>{if(I.length>1&&s===mt&&I.some(x=>V[x]>0))S.push(I.slice());if(n===0||S.length>20)return;for(let j=i;j<B.length;j++){I.push(j);rec(j+1,n-1,s+V[j],I);I.pop()}};rec(0,4,0,[]);
     S.map(I=>{const f=I.map(i=>B[i]),e=r.ech?f.filter(x=>(x[6]||[]).includes(r.ech)).length/f.length:0;return {f,s:70+30*e-5*f.length,tot:true,l:1,ec:e===1,multi:1}}).sort((a,b)=>b.s-a.s).slice(0,2).forEach(p=>out.push(p))}
-  out.sort((a,b)=>b.s-a.s);const a=out[0],b=out[1];return {P:out.slice(0,3),sur:!!(a&&!a.multi&&!a.pris&&a.tot&&a.l&&a.s>=125&&(!b||a.s-b.s>=15))}}
-return {parse,cherche,lien,grp,GRP0,nk,mts,day}})();
+  out.sort((a,b)=>b.s-a.s);const a=out[0],b=out[1];return {P:out.slice(0,3),sur:!!(a&&!a.multi&&!a.pris&&!a.reg&&a.tot&&a.l&&a.s>=125&&(!b||a.s-b.s>=15))}}
+/* RECHERCHE : montant (2122 · 2122,20 · 2 122,20), n° de facture, usine, groupement, ou plusieurs à la fois. o : {u,mo,pm,se:[lundi,dimanche],st} */
+function trouve(q,F,G,A,o){o=o||{};q=String(q||'').trim();const C=x=>Math.round(x*100),kq=nk(q),out={},K=f=>f[2]?[f[1],f[2],f[4]].join('|'):f[0];
+  const mn=q.replace(/€/g,' ').match(/(?:^|\s)(\d[\d \u00a0\u202f.,]*)(?=\s|$)/),nb=mn?mn[1].trim().replace(/[.,]$/,''):'',tx=mn?nk(q.replace(/€/g,' ').replace(mn[1],' ')):kq,mx=tx?nz(mn?q.replace(mn[1],' '):q).split(/[^a-z0-9]+/).filter(Boolean):[];
+  const dm=nb.match(/^(.*)[.,](\d{1,2})$/),ent=(dm?dm[1]:nb).replace(/\D/g,''),dec=dm?dm[2]:'',val=nb?+(ent+'.'+(dec||'0')):0;
+  const mont=v=>{if(v==null||!nb)return 0;const c=C(v),e=String(Math.floor(c/100)),d=String(c%100).padStart(2,'0');if(o.pm)return Math.abs(v-val)<=1.0001?3-Math.abs(v-val):0;if(dec)return e===ent&&d.startsWith(dec)?3:0;return e===ent?3:(e+d)===ent?2.5:ent.length>1&&e.startsWith(ent)?1:0};
+  const gu=w=>{const S=new Set();if(w.length>2){G.forEach(g=>{if(g.k.includes(w))g.u.forEach(u=>S.add(u))});Object.keys(A).forEach(k=>{if(k.includes(w))A[k].forEach(u=>S.add(u))})}return S},gt=gu(tx),gm=mx.map(gu);
+  const nom=f=>{if(!tx)return 1;const u=nk(f[1]),n=nk(f[0].split('/').pop());if(u&&(u.startsWith(tx)||(tx.length>2&&u.includes(tx))))return 3;if(gt.has(u))return 2;if(mx.length&&mx.every((w,i)=>u.includes(w)||gm[i].has(u)))return 2;return tx.length>3&&n.includes(tx)?1:0};
+  for(const f of F){if(o.u&&f[1]!==o.u)continue;if(o.mo&&String(f[3]).slice(0,7)!==o.mo)continue;if(o.se&&!(f[6]||[]).some(e=>e>=o.se[0]&&e<=o.se[1]))continue;
+    let s=0,au=0;if(!kq)s=1;else{const num=nk(f[2]);if(kq.length>2&&num&&num.includes(kq)&&!(o.pm&&nb))s=num===kq?9:5;
+      const b=nom(f);if(b){if(!nb)s=Math.max(s,b);else{const a=mont(f[4]);if(a)s=Math.max(s,a+b+2);else if(num&&ent.length>2&&!dec&&!o.pm&&num.includes(ent))s=Math.max(s,b+1.5);else if((dec.length===2||o.pm)&&(f[5]||[]).some(x=>mont(x))){if(!s)au=1;s=Math.max(s,b+.5)}}}}
+    if(!s)continue;const k=K(f),x=out[k];if(x){x.reg=x.reg||f[8]||0;x.c.push(f[0]);if(s>x.s)x.s=s}else out[k]={f,s,au,reg:f[8]||0,c:[f[0]]}}
+  return Object.values(out).filter(x=>!o.st||(o.st==='r'?x.reg:!x.reg)).sort((a,b)=>b.s-a.s||(a.reg-b.reg)||String(b.f[3]).localeCompare(String(a.f[3])))}
+/* échéances à partir du jour d : une ligne par facture non réglée, hors avoirs */
+function avenir(F,d,fin){const V={},R=[];let sans=0;trouve('',F,[],{},{st:'a'}).forEach(x=>{const f=x.f;if(f[7])return;const e=(f[6]||[]).filter(Boolean).sort();if(!e.length){sans++;return}e.forEach(j=>{if(j>=d&&(!fin||j<=fin))R.push({e:j,x,n:e.length})})});R.sort((a,b)=>a.e.localeCompare(b.e)||(b.x.f[4]||0)-(a.x.f[4]||0));return {R,sans}}
+return {trouve,avenir,parse,cherche,lien,grp,GRP0,nk,mts,day}})();
 if(typeof module!=='undefined'&&module.exports)module.exports=VALO;
 else (function(){
 if(typeof gsPut!=='function'||typeof hubPage!=='function')return;
@@ -3999,13 +4026,42 @@ async function lire(f,prog){const pdf=f.type==='application/pdf'||/\.pdf$/i.test
   if(f.size<=1.5e6){let s='';for(let i=0;i<buf.length;i+=8192)s+=String.fromCharCode.apply(null,buf.subarray(i,i+8192));return {b64:btoa(s),mt:'application/pdf',txt}}
   if(doc.numPages>4)throw new Error('PDF trop lourd (plus de 1,5 Mo et plus de 4 pages)');
   const T=cnv(Math.max(...C.map(c=>c.width)),C.reduce((a,c)=>a+c.height,0));let y=0;C.forEach(c=>{T.getContext('2d').drawImage(c,0,y);y+=c.height});return {b64:jpeg(T,400000*C.length),mt:'image/jpeg',txt}}
-const why=p=>[p.multi?p.f.length+' factures qui font ce total':p.tot?'même montant':'montant lu sur la facture, total à vérifier',p.l?'même fournisseur ou groupement':'nom différent',p.ec?'échéance qui correspond':'',p.pris?'déjà sur un autre relevé':''].filter(Boolean).join(' · ');
-const facH=f=>`<b>${esc(f[1]||'Usine ?')}</b> · ${f[7]?'avoir':'facture'} ${f[2]?'n° '+esc(f[2]):'(n° non lu)'} du ${fd(f[3])||'?'} · <b>${f[4]==null?'?':eur(f[4])}</b>${(f[6]||[]).length?` <small class="muted">· éch. ${f[6].map(fd).join(', ')}</small>`:''}<small class="muted vafi">${esc(f[0])}</small>`;
-const byF=()=>{const m={};FAC().forEach(f=>m[f[0]]=f);return m};
+const why=p=>[p.multi?p.f.length+' factures qui font ce total':p.tot?'même montant':'montant lu sur la facture, total à vérifier',p.l?'même fournisseur ou groupement':'nom différent',p.ec?'échéance qui correspond':'',p.pris?'déjà sur un autre relevé':'',p.reg?'déjà classée réglée':''].filter(Boolean).join(' · ');
+const facH=f=>`<b>${esc(f[1]||'Usine ?')}</b> · ${f[7]?'avoir':'facture'} ${f[2]?'n° '+esc(f[2]):'(n° non lu)'} du ${fd(f[3])||'?'} · <b>${f[4]==null?'?':eur(f[4])}</b>${(f[6]||[]).length?` <small class="muted">· éch. ${f[6].map(fd).join(', ')}</small>`:''}<small class="muted vafi">${esc(f[0].replace(/^FF\//,''))}</small>`;
+/* facture déplacée depuis (rangée dans reglees) : retrouvée par son nom FCT-… */
+const byF=()=>{const m={},b={};FAC().forEach(f=>{m[f[0]]=f;const n=f[0].split('/').pop().toLowerCase();b[n]=b[n]?1:f});REL().forEach(([k,o])=>(o.L||[]).forEach(l=>(l.f||[]).forEach(x=>{const n=x.split('/').pop().toLowerCase();if(!m[x]&&b[n]&&b[n]!==1&&/^(fct|fact|facture|avoir|ndc)[-_ ]/.test(n))m[x]=b[n]})));return m};
+/* ---- voir la facture */
+const Q={q:'',u:'',mo:'',pm:0,se:0,st:'',n:20},iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const sem=()=>{const a=new Date();a.setHours(12,0,0,0);a.setDate(a.getDate()-(a.getDay()+6)%7);const b=new Date(a);b.setDate(b.getDate()+6);return [iso(a),iso(b)]};
+const PCF=()=>typeof window.showDirectoryPicker==='function';
+const montre=(w,b,ty)=>{const url=URL.createObjectURL(new Blob([b],{type:ty}));if(w)w.location=url;else location.href=url;setTimeout(()=>URL.revokeObjectURL(url),3e5)};
+async function surPC(key){const ff=key.startsWith('FF/'),P=(ff?key.slice(3):key).split('/'),top=ff?/^FACTURES? FOU/i:/^FACTURES EN ATTENTES$/i;let h=await idbGet('va_commun').catch(()=>null);h=h&&h.h;
+  if(h&&await h.queryPermission({mode:'read'})!=='granted'&&await h.requestPermission({mode:'read'})!=='granted')return null;
+  const va=async r=>{let d=null;for await(const [n,e] of r.entries())if(e.kind==='directory'&&top.test(n)){d=e;break}if(!d)return null;for(const x of P.slice(0,-1))d=await d.getDirectoryHandle(x);return (await d.getFileHandle(P[P.length-1])).getFile()};
+  if(!h){if(!confirm('Pour ouvrir les factures tout de suite sur ce PC, choisissez le disque commun (Z:) dans la fenêtre suivante. C’est à faire une seule fois.'))return null;h=await window.showDirectoryPicker({id:'commun',mode:'read'});const f=await va(h).catch(()=>0);if(f===null){toast('Ce n’est pas le disque commun : choisissez Z:.');return 'non'}await idbPut('va_commun',{h})}
+  return va(h)}
+const DEM=k=>Object.entries(GS.inf||{}).filter(([i,o])=>i.startsWith('inf:_vpdf:')&&o&&o.k===k).sort((a,b)=>(b[1].m||0)-(a[1].m||0))[0];
+async function morceaux(im){const P=[];for(let i=0;i<im.n;i++){const k='inf:img:'+im.id+':'+i,v=GS.img[k]||await idbGet(k);if(!v)return null;P.push(v.p)}const s=atob(P.join('')),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+async function facture(key){if(PCF()){try{const f=await surPC(key);if(f==='non')return;if(f){const ty=/\.pdf$/i.test(f.name)?'application/pdf':f.type;const w=window.open('','_blank');montre(w,await f.arrayBuffer(),ty);return}}catch(e){if(e&&e.name==='AbortError')return;if(e&&e.name==='NotFoundError')toast('Facture déplacée depuis : la liste se met à jour toutes les 30 min.')}}
+  const d=DEM(key);if(d&&d[1].img){const w=window.open('','_blank'),u=await morceaux(d[1].img);if(u){montre(w,u,d[1].img.mt);return}if(w)w.close();toast('La facture arrive sur cet appareil, réessayez dans une minute.');syPull();return}
+  if(d&&!d[1].err){toast('Déjà demandée au PC du bureau, vous serez prévenu.');return}
+  if(!confirm('La facture est sur le PC du bureau. La demander ? Elle arrive au prochain passage de VALOCHE (30 min au plus, de 7 h 15 à 19 h, du lundi au samedi) et vous êtes prévenu.'))return;
+  gsPut('inf:_vpdf:'+Date.now()+'-'+Math.random().toString(36).slice(2,6),{k:key,by:myName()||'Admin'},1);syFlush();toast('Facture demandée.');res()}
+const badge=r=>r?'<b class="camb grn">Réglée</b>':'<b class="camb org">En attente</b>';
+const relDe=c=>REL().find(([k,o])=>(o.L||[]).some(l=>(l.f||[]).some(f=>c.includes(f))));
+const carte=x=>{const R=relDe(x.c),d=DEM(x.f[0]);return `<div class="vacard">${badge(x.reg)}${x.au?' <small class="vadt">montant lu sur la facture, total à vérifier</small>':''}<p>${facH(x.f)}</p><div class="acts"><button class="fbtn" data-vf="${esc(x.f[0])}">${PCF()||(d&&d[1].img)?'Ouvrir la facture':d&&d[1].err?'Redemander la facture':d?'Facture demandée…':'Demander la facture'}</button>${R?`<button class="fbtn" data-vr="${esc(R[0])}">Voir le relevé</button>`:''}</div>${d&&d[1].err&&!PCF()?`<small class="vadt">${esc(d[1].err)}</small>`:''}</div>`};
+const brancheF=E=>{E.querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>facture(b.dataset.vf));E.querySelectorAll('[data-vr]').forEach(b=>b.onclick=()=>{const o=GS.inf[b.dataset.vr];if(o&&o.img)voir(o);else valPage(b.dataset.vr)})};
+function res(){const E=document.getElementById('varr');if(!E)return;const act=Q.q.trim()||Q.u||Q.mo||Q.se||Q.st;document.getElementById('vaeff').hidden=!act;
+  if(!act){E.innerHTML='';return}const L=VALO.trouve(Q.q,FAC(),G(),A(),{u:Q.u,mo:Q.mo,pm:Q.pm,se:Q.se?sem():null,st:Q.st}),t=L.reduce((a,x)=>a+(x.f[4]||0)*(x.f[7]?-1:1),0);
+  E.innerHTML=L.length?`<p class="muted">${L.length} facture${L.length>1?'s':''}${L.length>1?', '+eur(t)+' au total':''}</p>`+L.slice(0,Q.n).map(carte).join('')+(L.length>Q.n?'<button class="btn2 light" id="varm">Voir plus</button>':''):'<p class="vadt">Aucune facture trouvée.</p>';
+  brancheF(E);const m=document.getElementById('varm');if(m)m.onclick=()=>{Q.n+=30;res()}}
+const NJ=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+function lcr(){const {R,sans}=VALO.avenir(FAC(),iso(new Date())),J={};R.forEach(r=>(J[r.e]=J[r.e]||[]).push(r));const s=sem(),T=R.filter(r=>r.e<=s[1]).reduce((a,r)=>a+(r.x.f[4]||0),0);
+  return `<details class="colfold" id="valcr"><summary>Échéances à venir (LCR) · ${R.length}${T?' · '+eur(T)+' d’ici dimanche':''}</summary>${Object.entries(J).map(([e,L])=>`<h3 class="vaj">${NJ[new Date(e+'T12:00').getDay()]} ${fd(e)} · ${eur(L.reduce((a,r)=>a+(r.x.f[4]||0),0))}</h3>${L.map(r=>carte(r.x)).join('')}`).join('')||'<p class="muted">Aucune échéance à venir.</p>'}<p class="muted">Factures en attente seulement.${sans?` Sur ${sans} autres, aucune échéance n’a pu être lue.`:''}</p></details>`}
 function calc(l){const r=VALO.cherche(l,FAC(),G(),A(),PRIS(D&&D.id));l.P=r.P;l.sur=r.sur;l.p=r.sur?0:-1}
 function ligne(l,i){return `<div class="vacard" data-vl="${i}"><div class="vaed"><label>Nom sur le relevé<input data-vn value="${esc(l.nom||'')}"></label><label>Montant<input data-vm inputmode="decimal" value="${l.mt?String(l.mt.toFixed(2)).replace('.',','):''}"></label><label>Échéance<input data-ve type="date" value="${esc(l.ech||'')}"></label></div>
   ${l.P.length?`<p class="${l.sur?'vaok':'vadt'}">${l.sur?'Facture trouvée':'À vérifier : choisissez la bonne facture'}</p>${l.P.map((p,j)=>`<label class="vap${l.p===j?' on':''}"><input type="radio" name="vap${i}" value="${j}"${l.p===j?' checked':''}><span>${p.f.map(facH).join('<br>')}<small class="vawhy">${esc(why(p))}</small></span></label>`).join('')}<label class="vap${l.p===-1?' on':''}"><input type="radio" name="vap${i}" value="-1"${l.p===-1?' checked':''}><span>${l.sur?'Ce n’est pas la bonne':'Aucune de celles-ci'}</span></label>`
-    :`<p class="vadt">${l.mt?'Aucune facture de '+eur(l.mt)+' trouvée dans FACTURES EN ATTENTES. Vérifiez le montant lu.':'Montant non lu : écrivez-le.'}</p>`}
+    :`<p class="vadt">${l.mt?'Aucune facture de '+eur(l.mt)+' trouvée. Vérifiez le montant lu.':'Montant non lu : écrivez-le.'}</p>`}
   <button class="fbtn" data-vdel>Retirer cette ligne</button></div>`}
 function saisie(){const M=document.getElementById('main'),q=s=>M.querySelector(s),ok=D.L.length&&D.L.every(l=>l.p>=0);
   q('#vares').innerHTML=`<h2 class="cur">Relevé lu</h2>${D.L.length?D.L.map(ligne).join(''):'<p class="vadt">Rien de lisible sur ce document : ajoutez la ligne à la main, ou reprenez la photo de plus près.</p>'}
@@ -4029,10 +4085,12 @@ async function recu(f){if(!f)return;const t=D={id:null,L:[],txt:''},r=document.q
 const etat=o=>o.fic?'<b class="camb grn">rangé</b>':o.st!=='ok'?'<b class="camb org">facture à trouver</b>':!o.img?'<b class="camb grn">validé</b>':cfg().dossier?'<b class="camb grn">validé, rangement en cours</b>':'<b class="camb org">validé, dossier à choisir</b>';
 async function voir(o){if(!o.img)return;const w=window.open('','_blank'),P=[];for(let i=0;i<o.img.n;i++){const k='inf:img:'+o.img.id+':'+i,v=GS.img[k]||await idbGet(k);if(!v){if(w)w.close();toast('Scan pas encore reçu sur cet appareil.');return}P.push(v.p)}
   const s=atob(P.join('')),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const url=URL.createObjectURL(new Blob([u],{type:o.img.mt}));if(w)w.location=url;else location.href=url;setTimeout(()=>URL.revokeObjectURL(url),12e4)}
-function valPage(open){if(!valOK())return;try{navRec({n:'valPage',a:open?[open]:[]})}catch(e){}setTab('hub');scrollTo(0,0);const M=document.getElementById('main'),F=FAC(),B=byF(),L=REL(),n=valPage.more||8,maj=Math.max(0,...Object.entries(GS.inf).filter(([k])=>k.startsWith('inf:_fac:')).map(([k,o])=>o.m||0));
-  M.innerHTML=`<section class="rem-page plin valp"><h1>VALOCHE</h1><p class="muted">Donnez un relevé de banque : VALOCHE lit le nom et le montant et retrouve la facture dans FACTURES EN ATTENTES.${F.length?` ${F.length} factures connues, dernier changement le ${new Date(maj).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}.`:' La liste des factures n’est pas encore arrivée du PC.'}</p>
+function valPage(open){if(!valOK())return;if(/^inf:_vpdf:/.test(open||'')){const o=(GS.inf||{})[open];if(o&&o.k)Object.assign(Q,{u:'',mo:'',pm:0,se:0,st:'',n:20,q:o.k.split('/').pop().replace(/\.\w+$/,'')});open=undefined}try{navRec({n:'valPage',a:open?[open]:[]})}catch(e){}setTab('hub');scrollTo(0,0);const M=document.getElementById('main'),F=FAC(),B=byF(),L=REL(),n=valPage.more||8,maj=Math.max(0,...Object.entries(GS.inf).filter(([k])=>k.startsWith('inf:_fac:')).map(([k,o])=>o.m||0));
+  M.innerHTML=`<section class="rem-page plin valp"><h1>VALOCHE</h1><p class="muted">Donnez un relevé de banque : VALOCHE lit le nom et le montant et retrouve la facture.${F.length?` ${F.length} factures connues, dernier changement le ${new Date(maj).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}.`:' La liste des factures n’est pas encore arrivée du PC.'}</p>
   <div class="acts"><button class="btn2" id="vacam">${ic('cam')} Photographier le relevé</button><button class="btn2 light" id="vafil">PDF, scan ou image</button></div><input type="file" id="vacf" accept="image/*" capture="environment" hidden><input type="file" id="vaff" accept="application/pdf,image/*" hidden>
-  <div id="vares"></div><details class="colfold" id="vaq"><summary>Chercher un montant sans relevé</summary><div class="vaed"><label>Montant<input id="vaqm" inputmode="decimal" placeholder="2122,20"></label><label>Nom (facultatif)<input id="vaqn"></label></div><div id="vaqr"></div></details>
+  <div id="vares"></div><h2 class="cur">Chercher une facture</h2><input id="vars" class="vars" type="search" autocomplete="off" placeholder="Montant, n° de facture, usine ou groupe" value="${esc(Q.q)}">
+  <div class="vaflt"><select id="varu" aria-label="Usine"><option value="">Toutes les usines</option>${USI().map(u=>`<option${u===Q.u?' selected':''}>${esc(u)}</option>`).join('')}</select><select id="varo" aria-label="Mois"><option value="">Tous les mois</option>${[...new Set(F.map(f=>String(f[3]).slice(0,7)).filter(x=>x.length===7))].sort().reverse().map(m=>`<option value="${m}"${m===Q.mo?' selected':''}>${m.slice(5)}/${m.slice(0,4)}</option>`).join('')}</select><select id="vart" aria-label="Règlement"><option value="">Toutes</option><option value="a"${Q.st==='a'?' selected':''}>En attente</option><option value="r"${Q.st==='r'?' selected':''}>Réglées</option></select>
+  <button class="fbtn${Q.pm?' on':''}" id="varp" aria-pressed="${!!Q.pm}">Montant à ± 1 €</button><button class="fbtn${Q.se?' on':''}" id="varw" aria-pressed="${!!Q.se}">Échéance cette semaine</button><button class="fbtn" id="vaeff" hidden>Effacer</button></div><div id="varr"></div>${lcr()}
   <h2 class="cur">Relevés</h2>${L.length?L.slice(0,n).map(([k,o])=>`<div class="vacard${k===open?' on':''}" data-k="${esc(k)}"><div>${etat(o)} <small class="muted">${new Date(o.d).toLocaleDateString('fr-FR')} · ${esc(o.by||'')}</small></div>${(o.L||[]).map(l=>`<p><b>${esc(l.nom||'?')}</b> · ${eur(l.mt)}${l.ech?' · éch. '+esc(fd(l.ech)):''}<br>${(l.f||[]).length?l.f.map(f=>B[f]?facH(B[f]):`<small class="muted vafi">${esc(f)}</small>`).join('<br>'):'<span class="vadt">pas encore de facture</span>'}</p>`).join('')}${o.fic?`<small class="muted vafi">${esc(o.fic)}</small>`:''}
     <div class="acts">${o.img?'<button class="fbtn" data-vv>Voir le relevé</button>':''}${o.fic?'':`<button class="fbtn" data-vo>${o.st==='ok'?'Modifier':'Chercher à nouveau'}</button>`}<button class="fbtn" data-vx>Supprimer</button></div></div>`).join('')+(L.length>n?'<button class="btn2 light" id="vamore">Voir plus</button>':''):'<p class="muted">Aucun relevé pour l’instant.</p>'}
   <details class="colfold" id="vareg"><summary>Réglages</summary><div class="vaset"><b>Ajouter un nom</b><label>Nom écrit sur le relevé<input id="vann" placeholder="ATLAS CONCORDE" autocapitalize="characters"></label><label>Usine ou usines de ce nom, séparées par des virgules<input id="vanu" placeholder="MARCACORONA, REFIN" autocapitalize="characters"></label><button class="btn2" id="vanadd">Ajouter ce nom</button>
@@ -4040,7 +4098,8 @@ function valPage(open){if(!valOK())return;try{navRec({n:'valPage',a:open?[open]:
   <label>Tous les noms (un par ligne : nom sur le relevé = usines)<textarea id="vagrp" rows="8">${esc(GT())}</textarea></label><button class="btn2 light" id="vagok">Enregistrer la liste</button>
   ${ISADM?`<label>Dossier où ranger le relevé avec la copie de la facture (Admin)<input id="vadir" value="${esc(cfg().dossier||'')}" placeholder="Z:\\…"></label><p class="muted">Dossier du disque commun (Z:). Tant qu’il est vide, rien n’est rangé. Les factures d’origine ne bougent jamais. L’accès par profil se donne dans Admin, « Équipe et tableau de bord ».</p><button class="btn2" id="vacfg">Enregistrer le dossier</button>`:''}</div></details></section>`;
   const g=id=>document.getElementById(id);g('vacam').onclick=()=>g('vacf').click();g('vafil').onclick=()=>g('vaff').click();['vacf','vaff'].forEach(i=>g(i).onchange=()=>{const f=g(i).files[0];recu(f);g(i).value=''});
-  const qs=()=>{const l={nom:g('vaqn').value.trim(),mt:num(g('vaqm').value),ech:''};if(!l.mt){g('vaqr').innerHTML='';return}const r=VALO.cherche(l,FAC(),G(),A(),PRIS());g('vaqr').innerHTML=r.P.length?r.P.map(p=>`<div class="vap"><span>${p.f.map(facH).join('<br>')}<small class="vawhy">${esc(l.nom?why(p):p.tot?'même montant':'montant lu sur la facture, total à vérifier')}</small></span></div>`).join(''):'<p class="vadt">Aucune facture de '+eur(l.mt)+'.</p>'};g('vaqm').oninput=g('vaqn').oninput=qs;
+  let tq;g('vars').oninput=()=>{Q.q=g('vars').value;Q.n=20;clearTimeout(tq);tq=setTimeout(res,60)};[['varu','u'],['varo','mo'],['vart','st']].forEach(([i,c])=>g(i).onchange=()=>{Q[c]=g(i).value;Q.n=20;res()});
+  [['varp','pm'],['varw','se']].forEach(([i,c])=>g(i).onclick=()=>{Q[c]=Q[c]?0:1;g(i).classList.toggle('on',!!Q[c]);g(i).setAttribute('aria-pressed',!!Q[c]);Q.n=20;res()});g('vaeff').onclick=()=>{Object.assign(Q,{q:'',u:'',mo:'',pm:0,se:0,st:'',n:20});const y=scrollY;valPage();scrollTo(0,y)};brancheF(g('valcr'));res();
   if(g('vamore'))g('vamore').onclick=()=>{valPage.more=n+15;valPage()};
   M.querySelectorAll('[data-k]').forEach(c=>{const k=c.dataset.k,o=GS.inf[k],b=s=>c.querySelector(s);if(b('[data-vv]'))b('[data-vv]').onclick=()=>voir(o);
     if(b('[data-vo]'))b('[data-vo]').onclick=()=>{D={id:k,txt:'',lu:1,L:(o.L||[]).map(l=>({nom:l.nom,mt:+l.mt,ech:l.ech,f:l.f}))};D.L.forEach(l=>{calc(l);if((l.f||[]).length){const j=l.P.findIndex(p=>p.f.map(x=>x[0]).join()===l.f.join());if(j>=0)l.p=j}});saisie();scrollTo(0,0)};
@@ -4055,9 +4114,9 @@ function valPage(open){if(!valOK())return;try{navRec({n:'valPage',a:open?[open]:
     const a=g0.split('\n');GT().split('\n').forEach(l=>{if(!a.includes(l)&&!T.includes(l.trim()))T.push(l)});svG(T.join('\n'),'Liste enregistrée.')};     /* garde ce qu'un collègue a ajouté entre-temps */
   if(open){const c=M.querySelector('.vacard.on');if(c)setTimeout(()=>c.scrollIntoView({block:'center'}),60)}
   if(D&&D.lu)saisie();valPage.sg=sig()}
-const sig=()=>FAC().length+'|'+REL().map(([k,o])=>k+o.m).join();
+const sig=()=>FAC().length+'|'+Object.entries(GS.inf||{}).filter(([k])=>/^inf:_(vpdf|fac|valgrp)/.test(k)).map(([k,o])=>o&&o.m).join()+'|'+REL().map(([k,o])=>k+o.m).join();
 window.valPage=valPage;
-setInterval(()=>{if(!D&&document.querySelector('.valp')&&!document.querySelector('.valp details[open]')&&valPage.sg!==sig())valPage()},5000);
+setInterval(()=>{if(!D&&document.querySelector('.valp')&&!document.querySelector('.valp details[open]')&&!/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement||{}).tagName)&&valPage.sg!==sig()){const y=scrollY;valPage();scrollTo(0,y)}},5000);
 const todo=()=>REL().filter(([k,o])=>o.st!=='ok').length;
 setTimeout(()=>{const wrap=(n,f)=>{const o=window[n];if(typeof o==='function')window[n]=function(...a){const r=o.apply(this,a);try{f()}catch(e){console.warn('valoche',e)}return r}};
   wrap('hubPage',()=>{const g=document.querySelector('#main .hgrid');if(!valOK()||!g||g.querySelector('.vatile'))return;const n=todo();g.insertAdjacentHTML('beforeend',`<button class="ht teal vatile" onclick="valPage()"><span class="htop"><i class="hti">${ic('euro')}</i>${n?`<b class="unb htb">${n}</b>`:''}</span><b class="htt">VALOCHE</b><small class="hts">Relevés de banque et factures</small></button>`)});
@@ -4066,7 +4125,7 @@ setTimeout(()=>{const wrap=(n,f)=>{const o=window[n];if(typeof o==='function')wi
     b.parentNode.querySelector('[data-uval]').onclick=()=>{const u=GS.usr[id];u.val=u.val?0:1;gsPut(id,u,1);syFlush();toast(u.val?u.n+' a maintenant l’onglet VALOCHE.':'Onglet VALOCHE retiré à '+u.n+'.');teamPage()}})});
   const og=window.openGoto;window.openGoto=function(h){if(String(h).split(':')[0]==='val')return valPage(String(h).slice(4)||undefined);return og.apply(this,arguments)}},0);
 if(typeof AGDEF!=='undefined'&&!AGDEF.some(a=>a.id==='valoche'))AGDEF.push({id:'valoche',nom:'VALOCHE',src:['VALOCHE (auto)'],role:'Relevés de banque',quand:'recherche immédiate dans l’appli · liste des factures mise à jour toutes les 30 min, de 7 h 15 à 19 h, du lundi au samedi',
-  fait:['Lit toutes les factures de FACTURES EN ATTENTES, celles d’ALFRED et celles ajoutées à la main, scans compris','Lit le relevé (photo, scan ou PDF) dans l’onglet VALOCHE et retrouve la facture par le montant, le nom et l’échéance','Gère les groupements (Atlas Concorde = Marca Corona, Supergres…) et un montant qui couvre plusieurs factures','Dans le doute, propose 3 factures au maximum','Relevé validé : PDF « relevé + copie de la facture » dans le dossier choisi, puis notification au profil','Ne déplace et ne modifie jamais une facture']});
+  fait:['Lit toutes les factures de FACTURES EN ATTENTES, celles d’ALFRED et celles ajoutées à la main, scans compris','Lit le relevé (photo, scan ou PDF) dans l’onglet VALOCHE et retrouve la facture par le montant, le nom et l’échéance','Gère les groupements (Atlas Concorde = Marca Corona, Supergres…) et un montant qui couvre plusieurs factures','Dans le doute, propose 3 factures au maximum','Relevé validé : PDF « relevé + copie de la facture » dans le dossier choisi, puis notification au profil','Recherche par montant, n°, usine ou groupe dans les factures en attente et réglées (depuis 2025), et liste des échéances à venir','Ne déplace et ne modifie jamais une facture']});
 })();
 /* SUIVI:END */
 /* SUIVI:BEGIN Sélection : la page ne remonte plus quand on change la remise, une case, une ligne… (08/12/2026)
