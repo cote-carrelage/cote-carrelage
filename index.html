@@ -3169,6 +3169,16 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN devis en mode « code magasin seul » : les produits de mise en œuvre / outillage gardent leur nom (V410, V310…) (08/12/2026) */
 (function(){
 if(typeof selLine!=='function')return;const sl0=selLine;
@@ -3610,7 +3620,15 @@ function toJpeg(im,scan){const r=scanCanvas(im,scan);let s=Math.min(1,1700/Math.
       let lo=0,hi=255,a=0;while(a<n*.01&&lo<255)a+=hist[lo++];a=0;while(a<n*.08&&hi>0)a+=hist[hi--];if(hi-lo<60){lo=Math.min(lo,hi,120);hi=Math.max(hi,lo+60,200)}const k=255/Math.max(1,hi-lo);
       for(let i=0;i<p.length;i+=4){const g=Math.max(0,Math.min(255,(p[i]-lo)*k));p[i]=p[i+1]=p[i+2]=g}x.putImageData(D,0,0)}
     d=c.toDataURL('image/jpeg',q).split(',')[1];if(d.length<=400000)break;s*=.82;q=Math.max(.45,q-.05)}return d}
-async function data(doc){const P=[];for(let i=0;i<doc.n;i++){const k='inf:img:'+doc.id+':'+i,v=GS.img[k]||await idbGet(k);if(!v)return null;P.push(v.p)}return P.join('')}
+/* RECEPTION (10/12) : la synchro ne relit que les 15 dernières minutes ; un morceau manqué (envoi interrompu, stockage du téléphone refusé ou vidé) n'était donc plus jamais redemandé.
+   S'il en manque, on les redemande au serveur depuis la date de création du document. */
+const local=async doc=>{const P=[];for(let i=0;i<doc.n;i++){const k='inf:img:'+doc.id+':'+i,v=GS.img[k]||await idbGet(k);if(!v)return null;P.push(v.p)}return P.join('')};
+const RQ={};let WHY='';
+async function refetch(doc){const t0=+((/^td(\d{13})/.exec(doc.id)||[])[1]||0);if(!SY||!t0){WHY='document pas encore reçu';return}
+  let r;try{r=await fetch(SY.u+'?t='+encodeURIComponent(SY.t)+'&since='+(t0-1000)).then(x=>x.json());if(!Array.isArray(r))throw 0}catch(e){WHY='pas de connexion internet pour récupérer le document';return}
+  const pre='inf:img:'+doc.id+':';let n=0;for(const x of r){if(!String(x.id).startsWith(pre)||+x.del)continue;try{const o=await syDec(x.c);GS.img[x.id]=o;idbPut(x.id,o);n++}catch(e){}}
+  WHY=n<doc.n?'l’autre appareil n’a pas fini d’envoyer le document ('+n+' sur '+doc.n+'). Gardez l’appli ouverte dessus, puis réessayez':''}
+async function data(doc){const b=await local(doc);if(b)return b;await (RQ[doc.id]||(RQ[doc.id]=refetch(doc).finally(()=>{delete RQ[doc.id]})));return local(doc)}
 const blob=(b64,mt)=>{const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:mt})};
 let PDFJS=null;const pdfjs=()=>PDFJS||(PDFJS=new Promise((ok,ko)=>{if(window.pdfjsLib)return ok(window.pdfjsLib);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok(pdfjsLib)};sc.onerror=()=>{PDFJS=null;ko(new Error('pdf.js'))};document.head.appendChild(sc)}));
 async function pdfPages(b64,el,u){try{const L=await pdfjs(),s=atob(b64),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);const pdf=await L.getDocument({data:a}).promise;el.innerHTML='';
@@ -3618,7 +3636,7 @@ async function pdfPages(b64,el,u){try{const L=await pdfjs(),s=atob(b64),a=new Ui
     await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;const im=document.createElement('img');im.alt='Page '+n;im.src=c.toDataURL('image/jpeg',.85);el.appendChild(im);if(pdf.numPages>1){const t=document.createElement('p');t.className='muted';t.textContent='Page '+n+' / '+pdf.numPages;el.appendChild(t)}}}
   catch(e){el.innerHTML=`<iframe src="${u}" title="Document"></iframe>`}}
 async function view(tid,j){const o=GS.trp[tid],doc=o&&o.docs&&o.docs[j];if(!doc)return;toast('Ouverture…');const b=await data(doc);
-  if(!b){toast('Document pas encore reçu sur cet appareil : réessayez dans un instant (connexion nécessaire).');return}
+  if(!b){toast('Ouverture impossible : '+(WHY||'document pas encore reçu')+'.');return}
   const bl=blob(b,doc.mt),u=URL.createObjectURL(bl),nm=(TY[doc.t]||'Document')+' '+(o.cli||'')+(doc.mt==='application/pdf'?'.pdf':'.jpg');
   const ov=box(`<h2>${esc(TY[doc.t]||'Document')} · ${esc(o.cli||'')}</h2><p class="muted">${/iPhone|iPad/i.test(navigator.userAgent)&&doc.mt==='application/pdf'?'Pour le garder : « Ouvrir en grand / enregistrer » puis « Enregistrer dans Fichiers ». ':''}Ajouté par ${esc(doc.by||'?')} le ${esc(new Date(doc.d).toLocaleDateString('fr-FR'))}</p>
     <div class="tdpg" id="tdpg">${doc.mt==='application/pdf'?'<p class="muted">Affichage des pages…</p>':`<img src="${u}" alt="Document">`}</div>
@@ -3661,7 +3679,7 @@ async function send(tid,j){const o=GS.trp[tid],D=(o&&o.docs)||[];if(!D.length)re
   const prep=async()=>{const k=++run,d=D[+q('#sdd').value];R=null;q('#sdmail').disabled=true;if(q('#sdmt'))q('#sdmt').disabled=true;if(q('#sdsms'))q('#sdsms').disabled=true;inf('Préparation du document…');
     const jour=o.dt?new Date(o.dt+'T12:00').toLocaleDateString('fr-FR'):'',sg=(typeof PF!=='undefined'&&PF.sig)||('Cordialement,\n'+(myName()||'')+'\nCôté Carrelage – Douai');
     q('#sdb').value='Bonjour,\n\nVeuillez trouver ci-joint '+(VOT[d.t]||'votre document')+(jour?' (livraison du '+jour+')':'')+'.\n\n'+sg;
-    const b=await data(d);if(k!==run)return;if(!b){inf('Document pas encore reçu sur cet appareil : réessayez dans un instant.');return}
+    const b=await data(d);if(k!==run)return;if(!b){inf('Envoi impossible : '+(WHY||'document pas encore reçu')+'.');return}
     const nm=((TY[d.t]||'Document')+' '+(o.cli||'')).replace(/[\\/:*?"<>|\r\n]/g,' ').trim(),pdf=d.mt==='application/pdf',f=new File([blob(b,d.mt)],nm+(pdf?'.pdf':'.jpg'),{type:d.mt});
     R={b,f,imgs:pdf?null:[f],sub:(TY[d.t]||'Document')+' Côté Carrelage'+(jour?' – livraison du '+jour:'')};q('#sdmail').disabled=false;if(q('#sdmt'))q('#sdmt').disabled=false;
     if(mob&&pdf){try{const F=await pdfImgs(b,nm);if(k!==run)return;R.imgs=F}catch(e){if(k!==run)return;inf('Mail prêt. SMS indisponible : connexion internet nécessaire pour convertir le PDF en image.');return}}
@@ -3715,9 +3733,12 @@ function sign(tid){const o=GS.trp[tid],L=(o.docs||[]).map((d,j)=>[d,j]).filter((
   const def=(L.filter(([d])=>d.t==='bl').pop()||L[L.length-1]||[])[1];
   const ov=box(`<h2>Signature du client</h2><p class="muted">${esc(o.cli||'')}</p>
     ${L.length?`<p class="muted">Document à faire signer :</p><div class="mlist">${L.map(([d,j])=>`<label class="mrow"><span><input type="radio" name="sgd" value="${j}"${j===def?' checked':''}> ${esc(TY[d.t])} du ${esc(new Date(d.d).toLocaleDateString('fr-FR'))}${d.mt==='application/pdf'?' (PDF)':''}</span></label>`).join('')}<label class="mrow"><span><input type="radio" name="sgd" value="-1"> Page de signature seule</span></label></div>`:'<p class="muted">Aucun BL ni facture joint : une page « Bon de livraison signé » sera créée.</p>'}
+    <p class="muted" id="sgi"></p>
     <label>Nom du signataire<input id="sgn" value="${esc(o.signom||'')}" placeholder="Nom et prénom"></label>
     <p class="muted">Signez dans le cadre avec le doigt :</p><canvas id="sgc" style="width:100%;height:200px;border:2px dashed #999;border-radius:8px;background:#fff;touch-action:none"></canvas>
     <div class="acts"><button class="btn2" id="sgok">Valider la signature</button><button class="btn2 light" id="sgclr">Effacer</button><button class="btn2 light" id="tdx">Annuler</button></div>`);
+  const pre=async()=>{const ch=ov.querySelector('[name=sgd]:checked'),d=ch&&+ch.value>=0?o.docs[+ch.value]:null,I=ov.querySelector('#sgi');if(!d){I.textContent='';return}I.textContent='Récupération du document…';const b=await data(d);if(ov.querySelector('[name=sgd]:checked')===ch)I.textContent=b?'Document prêt.':'Attention : '+(WHY||'document pas encore reçu')+'.'};
+  ov.querySelectorAll('[name=sgd]').forEach(x=>x.onchange=pre);pre();
   const c=ov.querySelector('#sgc'),R=c.getBoundingClientRect(),dpr=2;c.width=R.width*dpr;c.height=R.height*dpr;const x=c.getContext('2d');x.lineWidth=2.6*dpr;x.lineCap=x.lineJoin='round';x.strokeStyle='#0b1f6b';let dn=false,ink=0,lp=null;
   const pt=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]};
   c.onpointerdown=e=>{dn=true;lp=pt(e);c.setPointerCapture(e.pointerId);e.preventDefault()};c.onpointermove=e=>{if(!dn)return;const p=pt(e);x.beginPath();x.moveTo(lp[0],lp[1]);x.lineTo(p[0],p[1]);x.stroke();lp=p;ink++;e.preventDefault()};c.onpointerup=c.onpointercancel=()=>dn=false;
@@ -3729,7 +3750,7 @@ function sign(tid){const o=GS.trp[tid],L=(o.docs||[]).map((d,j)=>[d,j]).filter((
     const sg=(()=>{const d=x.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=0,y1=0;for(let yy=0;yy<c.height;yy++)for(let xx=0;xx<c.width;xx++)if(d[(yy*c.width+xx)*4+3]>0){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy}
       const m=10,w=Math.max(1,x1-x0+2*m),h=Math.max(1,y1-y0+2*m),k=document.createElement('canvas');k.width=w;k.height=h;k.getContext('2d').drawImage(c,x0-m,y0-m,w,h,0,0,w,h);return k})();
     let b64,mt='image/jpeg';
-    try{if(src&&src.mt==='application/pdf'){const L2=await pdflib(),raw=await data(src);if(!raw)throw new Error('document pas encore reçu');const bytes=Uint8Array.from(atob(raw),ch=>ch.charCodeAt(0));
+    try{if(src&&src.mt==='application/pdf'){const L2=await pdflib(),raw=await data(src);if(!raw)throw new Error(WHY||'document pas encore reçu');const bytes=Uint8Array.from(atob(raw),ch=>ch.charCodeAt(0));
         /* copie des pages dans un PDF neuf (certains PDF d'Onaya gagnaient une page blanche à l'enregistrement) */
         const sp=await L2.PDFDocument.load(bytes,{ignoreEncryption:true}),pdf=await L2.PDFDocument.create();(await pdf.copyPages(sp,sp.getPageIndices())).forEach(p=>pdf.addPage(p));
         const pg=pdf.getPages().pop(),mb=pg.getMediaBox(),W=mb.width,f=await pdf.embedFont(L2.StandardFonts.Helvetica),png=await pdf.embedPng(sg.toDataURL('image/png')),txt=ligne.replace(/[^ -ÿ]/g,'-'),col=L2.rgb(.07,.14,.25);
@@ -3740,7 +3761,7 @@ function sign(tid){const o=GS.trp[tid],L=(o.docs||[]).map((d,j)=>[d,j]).filter((
           pg.drawRectangle({x:mb.x,y:Y,width:W,height:bh,color:L2.rgb(1,1,1)});pg.drawText(txt,{x:mb.x+24,y:Y+bh-20,size:10,font:f,color:col});
           const sh=bh-34,sw=Math.min(W*.5,sh*sg.width/sg.height);pg.drawImage(png,{x:mb.x+24,y:Y+8,width:sw,height:sw*sg.height/sg.width})}
         b64=await pdf.saveAsBase64();mt='application/pdf'}
-      else{let im=null;if(src){const raw=await data(src);if(!raw)throw new Error('document pas encore reçu');im=await new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src='data:image/jpeg;base64,'+raw})}
+      else{let im=null;if(src){const raw=await data(src);if(!raw)throw new Error(WHY||'document pas encore reçu');im=await new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src='data:image/jpeg;base64,'+raw})}
         const W=im?im.naturalWidth:1240,top=im?im.naturalHeight:Math.round(W*.5),bh=Math.round(W*.26),out=document.createElement('canvas');out.width=W;out.height=top+bh;const y=out.getContext('2d');y.fillStyle='#fff';y.fillRect(0,0,W,top+bh);
         if(im)y.drawImage(im,0,0);else{const f=Math.round(W/28);y.fillStyle='#13233F';y.font='bold '+Math.round(f*1.2)+'px sans-serif';y.fillText('BON DE LIVRAISON SIGNÉ',f,f*2.2);y.font=Math.round(f*.9)+'px sans-serif';y.fillText('Côté Carrelage Douai',f,f*3.3);y.fillStyle='#222';
           let yy=f*5;['Client : '+(o.cli||''),'Adresse : '+(o.adr||''),'Livraison du '+(o.dt?new Date(o.dt+'T12:00').toLocaleDateString('fr-FR'):'')].forEach(s=>{y.fillText(s,f,yy);yy+=f*1.6})}
@@ -3748,11 +3769,23 @@ function sign(tid){const o=GS.trp[tid],L=(o.docs||[]).map((d,j)=>[d,j]).filter((
         const sh=bh-f*3,sw=Math.min(W*.55,sh*sg.width/sg.height);y.drawImage(sg,f,top+f*2.6,sw,sw*sg.height/sg.width);b64=out.toDataURL('image/jpeg',.75).split(',')[1]}}
     catch(e){toast('Signature impossible : '+(e.message||e));return}
     const r=keep(tid,ty,b64,mt,{nm,src:src?src.id:''});r.done=true;r.signom=nm;gsPut(tid,r,1);syFlush();close();toast(lab+' enregistré(e), livraison marquée Livré.');trpPage()}}
-/* envoi interrompu (appli fermée) : au redémarrage, les morceaux de fichier encore à envoyer sont relus dans IndexedDB ; sans ça l'envoi les prenait pour des suppressions */
-if(typeof syFlush==='function'){const sf=syFlush;syFlush=async function(){try{const d=LS.get('cc_sync_dirty',{});for(const k of Object.keys(d))if(d[k]!=='del'&&k.startsWith('inf:img:')&&!GS.img[k]){const v=await idbGet(k);if(v)GS.img[k]=v}}catch(e){}return sf.apply(this,arguments)}}
+/* envoi interrompu (appli fermée) : au redémarrage, les morceaux de fichier encore à envoyer sont relus dans IndexedDB ; sans ça l'envoi les prenait pour des suppressions.
+   10/12 : un seul envoi à la fois, fiches avant morceaux de fichiers ; syFlush réécrit la liste d'attente à la fin, donc ce qui est modifié PENDANT un envoi long y est remis (sinon jamais envoyé). */
+if(typeof syFlush==='function'&&typeof syDirty==='function'){const sf=syFlush,sd=syDirty;let run=null,late={};
+  syDirty=function(id,del){if(run)late[id]=del?'del':1;return sd.apply(this,arguments)};
+  const once=async()=>{late={};try{const d=LS.get('cc_sync_dirty',{}),K=Object.keys(d),im=k=>k.startsWith('inf:img:'),o={};K.filter(k=>!im(k)).concat(K.filter(im)).forEach(k=>o[k]=d[k]);
+      for(const k of K)if(d[k]!=='del'&&im(k)&&!GS.img[k]){const v=await idbGet(k);if(v)GS.img[k]=v}
+      LS.set('cc_sync_dirty',Object.assign(o,late))}catch(e){}
+    late={};try{await sf()}finally{const L=late;late={};if(Object.keys(L).length){LS.set('cc_sync_dirty',Object.assign(LS.get('cc_sync_dirty',{}),L));setTimeout(()=>syFlush(),1500)}}};
+  syFlush=function(){return run||(run=once().finally(()=>{run=null}))}}
 /* « Modifier » réécrit la livraison sans les documents : on les garde */
 const gp=gsPut;gsPut=function(id,obj){if(/^trp:/.test(id)&&obj&&obj.mail===undefined){const om=GS.trp&&GS.trp[id];if(om&&om.mail)obj.mail=om.mail}if(/^trp:/.test(id)&&obj&&!obj.docs){const old=GS.trp&&GS.trp[id];if(old&&old.docs)obj.docs=old.docs}return gp.apply(this,arguments)};
-const tp=trpPage;trpPage=function(){const r=tp.apply(this,arguments);try{document.querySelectorAll('.trpp [data-ted]').forEach(b=>{const id=b.dataset.ted,o=GS.trp[id];if(!o)return;const it=b.closest('.sitem');if(!it||it.querySelector('.tdocs'))return;
+/* PLANNING AUTO (10/12) : le planning affiché se redessine quand une livraison a changé ailleurs ; jamais pendant une saisie, une signature ou un document ouvert */
+let SEEN='';const sigT=()=>JSON.stringify(GS.trp||{});
+function trpAuto(){if(!document.querySelector('#main .trpp')||document.getElementById('tsave')||document.getElementById('tdov')||SEEN===sigT())return;const a=document.activeElement;if(a&&a.closest('#main')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
+  const y=scrollY,N=typeof NAV!=='undefined'?NAV:{};N.r=1;try{trpPage(trpPage.wk||0)}finally{N.r=0}scrollTo(0,y)}
+if(typeof syPull==='function'){const pl=syPull;syPull=function(){return Promise.resolve(pl.apply(this,arguments)).then(ch=>{try{trpAuto()}catch(e){}return ch})}}
+const tp=trpPage;trpPage=function(){const r=tp.apply(this,arguments);SEEN=sigT();try{document.querySelectorAll('.trpp [data-ted]').forEach(b=>{const id=b.dataset.ted,o=GS.trp[id];if(!o)return;const it=b.closest('.sitem');if(!it||it.querySelector('.tdocs'))return;
   const D=o.docs||[],w=document.createElement('div');w.className='tdocs';w.innerHTML=D.map((d,j)=>`<span class="tdocw"><button class="tdoc" data-tdv="${j}" title="Ouvrir"${d.t==='bls'||d.t==='facs'?' style="border-color:#2e7d32;color:#2e7d32"':''}>📎 ${esc(TY[d.t]||'Document')}</button><button class="tdocx" data-tdx="${j}" title="Supprimer ce document" aria-label="Supprimer ce document">✕</button></span>`).join('');
   it.querySelector('.st').appendChild(w);w.querySelectorAll('[data-tdv]').forEach(x=>x.onclick=()=>view(id,+x.dataset.tdv));w.querySelectorAll('[data-tdx]').forEach(x=>x.onclick=()=>del(id,+x.dataset.tdx));
   const a=document.createElement('button');a.className='fbtn';a.textContent=D.length?'+ Doc':'Joindre BL/facture';a.onclick=()=>add(id);b.after(a);if(D.length){const n=document.createElement('button');n.className='fbtn';n.textContent='Envoyer';n.onclick=()=>send(id);a.after(n)}{const g=document.createElement('button');g.className='fbtn fsig';g.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5l3 3L8 16l-4 1 1-4z"/><path d="M4 21c2-2 3.5-2 5 0s3 2 5 0 3-2 6 0"/></svg><span>Faire signer</span>';g.onclick=()=>sign(id);a.after(g)}})}catch(e){}return r};
