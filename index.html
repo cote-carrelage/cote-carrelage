@@ -3159,6 +3159,16 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN devis en mode « code magasin seul » : les produits de mise en œuvre / outillage gardent leur nom (V410, V310…) (08/12/2026) */
 (function(){
 if(typeof selLine!=='function')return;const sl0=selLine;
@@ -3792,6 +3802,8 @@ return {parse,cherche,lien,grp,GRP0,nk,mts,day}})();
 if(typeof module!=='undefined'&&module.exports)module.exports=VALO;
 else (function(){
 if(typeof gsPut!=='function'||typeof hubPage!=='function')return;
+/* un envoi chiffré qui commence par « + » était pris pour une formule par Google Sheets et perdu (#ERROR!), 1 fois sur 64 : on rechiffre */
+if(typeof syEnc==='function'){const se=syEnc;syEnc=async function(o){let r;do r=await se(o);while(r[0]==='+');return r}}
 const CH=30000,valOK=()=>ISADM||!!(ME_U&&ME_U.id&&(GS.usr[ME_U.id]||{}).val);window.valOK=valOK;
 const eur=v=>(+v||0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €',fd=d=>d?String(d).split('-').reverse().join('/'):'',num=s=>{s=String(s||'').replace(/[\s\u00a0\u202f€]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return Math.round((parseFloat(s)||0)*100)/100};
 const FAC=()=>Object.entries(GS.inf||{}).filter(([k,o])=>k.startsWith('inf:_fac:')&&o&&o.f).flatMap(([k,o])=>o.f),cfg=()=>(GS.inf||{})['inf:_valcfg']||{};
