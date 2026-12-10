@@ -599,6 +599,7 @@ body.gate .navpn,body.present .navpn{display:none}
 .vatot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:16px 4px 8px;color:var(--ink2);font-size:14px}.vatot b{color:var(--ink);font-size:16px}.vaj span{font-weight:600}.vagr{display:grid;gap:10px;grid-template-columns:1fr}@media(min-width:900px){.vagr{grid-template-columns:1fr 1fr}.vaflt{flex-wrap:wrap;overflow:visible}}
 .vaf{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(19,35,63,.05);overflow:hidden;min-width:0}.vaf>.vapl{margin:0 14px 12px}.vafb{display:flex;width:100%;gap:12px;justify-content:space-between;align-items:flex-start;text-align:left;border:0;background:none;padding:14px;margin:0;cursor:pointer;color:var(--ink);font:inherit}.vafb:hover{background:rgba(19,35,63,.03)}.vaf1{min-width:0;display:flex;flex-direction:column;gap:3px}.vaf1 b{font-size:15.5px;font-weight:650}.vaf1 small{font-size:13px;color:var(--ink2);overflow-wrap:anywhere}.vaf2{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px}.vaf2>b:first-child{font-size:17px;font-weight:700;white-space:nowrap}.vaf2 .camb{font-size:12px;margin:0}.vafn{margin:0!important;padding:0 14px 12px;font-size:12.5px;color:#A85A00}.vavide{text-align:center;padding:28px 12px;color:var(--ink2)}.vavide b{display:block;color:var(--ink);margin-bottom:4px}
 #vavue{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column}#vavue header{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--surface);border-bottom:1px solid var(--line)}#vavue header div{flex:1;min-width:0;color:var(--ink)}#vavue header b,#vavue header small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#vavue header small{color:var(--ink2);font-size:13px}.vavb{flex:1;overflow:auto;padding:12px 12px calc(16px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}.vavb canvas,.vavb img{display:block;width:100%;max-width:900px;height:auto;margin:0 auto 12px;background:#fff;border-radius:6px;box-shadow:0 1px 6px rgba(19,35,63,.18)}.vawt{max-width:340px;margin:22vh auto 0;text-align:center;color:var(--ink)}.vawt small{color:var(--ink2)}.vawt i{display:block;width:34px;height:34px;margin:0 auto 14px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc,#B5532C);animation:vatr 1s linear infinite}@keyframes vatr{to{transform:rotate(1turn)}}.vach{margin-top:6vh;max-width:420px;text-align:left}.vach h2{font-size:20px;margin:0 0 8px}.vach ol{padding-left:20px;line-height:1.6}.vach .btn2{margin:6px 0 20px}.vach .vadt{color:#A85A00;font-weight:600}
+.ctfl{margin:6px 0;padding-left:18px;line-height:1.45}.ctfl li{overflow-wrap:anywhere}
 /* SUIVI:END */
 </style>
 <style id="design-v2">
@@ -3316,6 +3317,39 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+/* SUIVI:BEGIN contrôle des factures (10/12/2026) : prix, remises, frais et quantités comparés par le PC (controle_prix.py, inf:_ctf) ; inf:_ctfok = écarts déjà vus */
+(function(){
+const OKK='inf:_ctfok',rec=()=>(GS.inf||{})['inf:_ctf'],ok=()=>((GS.inf||{})[OKK]||{}).k||{},LI=()=>(rec()||{}).L||[],todo=()=>LI().filter(x=>x.ec.length&&!ok()[x.k]);
+const fd=d=>d?d.split('-').reverse().join('/'):'',nom=k=>k.split('/').pop().replace(/\.pdf$/i,''),LK={conf:'Confirmation',tarif:'Tarif appli',avant:'Facture précédente',frais:'Frais','quantité':'Quantité'};
+function ctfPage(){if(!ISADM)return;try{navRec({n:'ctfPage',a:[]})}catch(e){}setTab('adm');scrollTo(0,0);
+  const o=rec(),T=todo(),V=LI().filter(x=>x.ec.length&&ok()[x.k]),C=LI().filter(x=>!x.ec.length&&x.v),X=LI().filter(x=>!x.ec.length&&!x.v);
+  const voir=x=>window.valFacture?`<button type="button" class="btn2 light" data-cv="${esc(x.k)}">Voir la facture</button>`:'';
+  const c=(x,d)=>{const s=x.ec.reduce((a,e)=>a+(e.e>0?e.e:0),0);return `<div class="mcard facmc"><b>${esc(x.u)} – ${esc(nom(x.k))}</b><p>Facture du ${fd(x.d)}${s?` · <b>${eur(s)} HT facturés en trop à vérifier</b>`:''}</p><ul class="ctfl">${x.ec.map(e=>`<li><b>${LK[e.k]||e.k}</b> : ${esc(e.x)}</li>`).join('')}</ul><p class="muted">${x.conf.length?'Confirmation : '+esc(x.conf.join(', ')):'Confirmation de commande non trouvée'}</p><div class="acts">${voir(x)} <button type="button" class="btn2 light" data-${d?'cre':'cok'}="${esc(x.k)}">${d?'Remettre à vérifier':'Vérifié'}</button></div></div>`};
+  const l=A=>A.map(x=>`<p>${esc(x.u)} – ${esc(nom(x.k))} <small class="muted">${x.v?x.v+' ligne'+(x.v>1?'s':'')+' vérifiée'+(x.v>1?'s':'')+(x.n>x.v?' sur '+x.n:''):x.n?'aucun prix de référence':'lignes illisibles'}</small></p>`).join('');
+  document.getElementById('main').innerHTML=`<section class="rem-page plin sel facmp"><h1>Contrôle des factures</h1><p class="muted">Chaque facture usine est comparée à la confirmation de commande, au tarif de l’appli, sinon à la facture précédente.${o?' Dernier contrôle le '+new Date(o.d).toLocaleDateString('fr-FR')+'.':''}</p>
+  <h2 class="cur">À vérifier (${T.length})</h2>${T.length?T.map(x=>c(x,0)).join(''):`<p class="muted">${o?'Aucun écart.':'Pas encore de données envoyées par le PC.'}</p>`}
+  ${C.length?`<details><summary>Sans écart (${C.length})</summary>${l(C)}</details>`:''}${X.length?`<details><summary>Non contrôlées (${X.length})</summary>${l(X)}</details>`:''}${V.length?`<details><summary>Écarts déjà vus (${V.length})</summary>${V.map(x=>c(x,1)).join('')}</details>`:''}
+  <div class="acts"><button class="btn2 light" onclick="admPage()">Revenir</button></div></section>`;
+  const put=f=>{const k={...ok()};f(k);gsPut(OKK,{k},1);syFlush();const y=scrollY;ctfPage();scrollTo(0,y)},q=(s,f)=>document.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
+  q('[data-cok]',b=>put(k=>{k[b.dataset.cok]={d:Date.now()}}));q('[data-cre]',b=>put(k=>{delete k[b.dataset.cre]}));q('[data-cv]',b=>window.valFacture(b.dataset.cv))}
+window.ctfPage=ctfPage;
+if(typeof AGDEF!=='undefined'){const a=AGDEF.find(a=>a.id==='alfred');if(a&&a.fait)a.fait.push('Prix, remises, frais et quantités de chaque facture comparés à la confirmation, au tarif et à la facture précédente (Admin > Contrôle des factures)')}
+setTimeout(()=>{const ap=window.admPage;window.admPage=function(){const r=ap.apply(this,arguments),m=document.querySelector('#main .calcmenu');if(ISADM&&m&&!m.querySelector('#actf')){const n=todo().length;m.insertAdjacentHTML('beforeend',`<button class="btn2 light" id="actf"><b>Contrôle des factures${n?' · '+n+' à vérifier':''}</b><span>prix, remises et frais facturés par les usines</span></button>`);m.querySelector('#actf').onclick=()=>ctfPage()}return r};
+  const og=window.openGoto;window.openGoto=function(h){if(String(h).split(':')[0]==='ctf')return ctfPage();return og.apply(this,arguments)}},0);
+})();
+/* SUIVI:END */
 /* SUIVI:BEGIN devis en mode « code magasin seul » : les produits de mise en œuvre / outillage gardent leur nom (V410, V310…) (08/12/2026) */
 (function(){
 if(typeof selLine!=='function')return;const sl0=selLine;
@@ -3382,7 +3416,7 @@ const hashOf=u=>{try{const h=new URL(u||'./',location.href).hash.slice(1);try{re
 function remOf(x){const T=x.title||'';let b=null;for(const [id,m] of msgs()){if(m.k!=='rem'&&m.k!=='req')continue;if(m.d>x.t+12e4||m.d<x.t-2592e5)continue;
   if((m.type&&(T===m.type||(m.prod&&T===m.type+' : '+m.prod)))||(m.prod&&T===m.prod)||(m.from&&T.endsWith('– '+m.from)&&(x.body||'').includes((m.txt||'').slice(0,40)))){if(!b||m.d>b[1].d)b=[id,m]}}return b}
 const full=x=>{const r=ISADM&&hashOf(x.url)==='adm'?remOf(x):null;return r&&r[1].txt&&r[1].txt.length>(x.body||'').length?r[1].txt:(x.body||'')};
-const LB={adm:'Admin',msg:'Messages',chat:'Messagerie',cal:'Agenda',trp:'Planning transport',val:'VALOCHE',ceram:'CERAM DECOUPE',sel:'Sélections',rel:'Relances',facm:'Factures manquantes'};
+const LB={adm:'Admin',msg:'Messages',chat:'Messagerie',cal:'Agenda',trp:'Planning transport',val:'VALOCHE',ceram:'CERAM DECOUPE',sel:'Sélections',rel:'Relances',facm:'Factures manquantes',ctf:'Contrôle des factures'};
 const lab=x=>LB[hashOf(x.url).split(':')[0]]||'';
 const when=d=>new Date(d).toLocaleString('fr-FR',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 let touch=0;['pointerdown','keydown'].forEach(e=>document.addEventListener(e,()=>{touch=Date.now()},true));
@@ -4139,6 +4173,7 @@ let KF=null;const cleF=()=>KF||(KF=(async()=>{const b=Uint8Array.from(atob(SY.k)
 async function surSite(f){if(!f[9]||!SY)return null;let q;try{q=await fetch('./factures/'+f[9]+'.bin')}catch(e){throw new Error('pas de connexion internet')}if(q.status===404)throw new Error('attente');if(!q.ok)throw new Error('le site ne répond pas, réessayez');
   const b=new Uint8Array(await q.arrayBuffer());if(b[0]===60&&b[1]===33)throw new Error('pas de connexion internet');const p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},await cleF(),b.slice(12)));return {u:p.slice(1),mt:{49:'application/pdf',50:'image/jpeg',51:'image/png'}[p[0]]}}
 async function recue(key){const d=DEM(key);if(!d||!d[1].img)return null;const u=await morceaux(d[1].img);return u?{u,mt:d[1].img.mt}:null}
+window.valFacture=k=>facture(k);
 async function facture(key){const no=++VUE,f=byF()[key]||[key,'','','',null,[],[],0],old=document.getElementById('vavue');if(old)old.remove();
   const V=document.createElement('div');V.id='vavue';V.setAttribute('role','dialog');V.setAttribute('aria-modal','true');V.setAttribute('aria-label','Facture');
   V.innerHTML=`<header><div><b>${esc(nomU(f[1])||'Facture')}</b><small>${esc([f[2]?'n° '+f[2]:'',fd(f[3]),f[4]==null?'':eur(f[4])].filter(Boolean).join(' · '))}</small></div><button class="vapl" id="vavd" hidden>${MOBV?'Partager':'Télécharger'}</button><button class="vapl" id="vavx">Fermer</button></header><div class="vavb"><div class="vawt"><i></i><p>Ouverture de la facture…</p></div></div>`;
