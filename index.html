@@ -3192,6 +3192,16 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN devis en mode « code magasin seul » : les produits de mise en œuvre / outillage gardent leur nom (V410, V310…) (08/12/2026) */
 (function(){
 if(typeof selLine!=='function')return;const sl0=selLine;
@@ -3782,15 +3792,38 @@ function sign(tid){const o=GS.trp[tid],L=(o.docs||[]).map((d,j)=>[d,j]).filter((
         const sh=bh-f*3,sw=Math.min(W*.55,sh*sg.width/sg.height);y.drawImage(sg,f,top+f*2.6,sw,sw*sg.height/sg.width);b64=out.toDataURL('image/jpeg',.75).split(',')[1]}}
     catch(e){toast('Signature impossible : '+(e.message||e));return}
     const r=keep(tid,ty,b64,mt,{nm,src:src?src.id:''});r.done=true;r.signom=nm;gsPut(tid,r,1);syFlush();close();toast(lab+' enregistré(e), livraison marquée Livré.');trpPage()}}
-/* envoi interrompu (appli fermée) : au redémarrage, les morceaux de fichier encore à envoyer sont relus dans IndexedDB ; sans ça l'envoi les prenait pour des suppressions.
-   10/12 : un seul envoi à la fois, fiches avant morceaux de fichiers ; syFlush réécrit la liste d'attente à la fin, donc ce qui est modifié PENDANT un envoi long y est remis (sinon jamais envoyé). */
-if(typeof syFlush==='function'&&typeof syDirty==='function'){const sf=syFlush,sd=syDirty;let run=null,late={};
-  syDirty=function(id,del){if(run)late[id]=del?'del':1;return sd.apply(this,arguments)};
-  const once=async()=>{late={};try{const d=LS.get('cc_sync_dirty',{}),K=Object.keys(d),im=k=>k.startsWith('inf:img:'),o={};K.filter(k=>!im(k)).concat(K.filter(im)).forEach(k=>o[k]=d[k]);
-      for(const k of K)if(d[k]!=='del'&&im(k)&&!GS.img[k]){const v=await idbGet(k);if(v)GS.img[k]=v}
-      LS.set('cc_sync_dirty',Object.assign(o,late))}catch(e){}
-    late={};try{await sf()}finally{const L=late;late={};if(Object.keys(L).length){LS.set('cc_sync_dirty',Object.assign(LS.get('cc_sync_dirty',{}),L));setTimeout(()=>syFlush(),1500)}}};
+/* ENVOI (10/12, réécrit) : un seul envoi à la fois, fiches avant morceaux de fichiers, et chaque envoi réussi est noté tout de suite :
+   une appli fermée en route reprend où elle en était (avant, elle recommençait au début et les livraisons attendaient des heures derrière les photos).
+   Seule une vraie suppression ('del') supprime : une fiche que cet onglet ne connaît pas est relue dans le stockage, jamais effacée du serveur. */
+if(typeof syFlush==='function'&&typeof syDirty==='function'){const sd=syDirty;let run=null;const ver={};
+  syDirty=function(id){ver[id]=(ver[id]||0)+1;return sd.apply(this,arguments)};
+  const im=k=>k.startsWith('inf:img:'),kept=(ty,id)=>((LS.get('cc_gs',{})||{})[ty]||{})[id];
+  const once=async()=>{if(!SY)return;const K=Object.keys(LS.get('cc_sync_dirty',{}));let bad=0;
+    for(const id of K.filter(k=>!im(k)).concat(K.filter(im))){const st0=LS.get('cc_sync_dirty',{})[id];if(!st0)continue;const v=ver[id],ty=recType(id),del=st0==='del';let c=null;
+      if(!del){if(ty==='img')c=GS.img[id]||await idbGet(id);else if(ty){c=GS[ty][id];const l=kept(ty,id);if(l&&(!c||(l.m||0)>(c.m||0)))c=GS[ty][id]=l}else c=SEL().list[id]}
+      const m=del?Date.now():c&&(c.m||c.d),done=()=>{if(ver[id]!==v)return;if(!del&&ty&&ty!=='img'){const l=kept(ty,id);if(l&&c&&(l.m||0)>(c.m||0))return}const d=LS.get('cc_sync_dirty',{});if(d[id]!==st0)return;delete d[id];LS.set('cc_sync_dirty',d)};
+      if(!del&&(!c||(!ty&&!c.name&&!(c.items||[]).length))){done();continue}
+      let r;try{const body=JSON.stringify({t:SY.t,id,m,del:del?1:0,c:del?'':await syEnc(c)});r=await fetch(SY.u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body})}catch(e){syStat('☁ Hors ligne : envoi en attente');return}
+      if(r.ok)done();else if(++bad>2)break}
+    if(bad){syStat('☁ Envoi en attente');return}
+    if(Object.keys(LS.get('cc_sync_dirty',{})).length)setTimeout(()=>syFlush(),1500);
+    syStat('☁ Synchronisé '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))};
   syFlush=function(){return run||(run=once().finally(()=>{run=null}))}}
+/* RATTRAPAGE (10/12) : la synchro normale ne demande que les fiches datées après la dernière reçue (moins 15 min). Une livraison saisie à 8 h 56 sur un iPhone
+   mais arrivée au serveur à 10 h 30 était donc sautée pour toujours par le PC. Ici on relit tout et on ajoute ce qui manque, sans toucher à ce qui est plus récent ici.
+   PC : à l'ouverture, toutes les 15 min et en ouvrant le planning (5 min mini). Téléphone : 1 fois par heure au plus (environ 4 Mo). */
+const TELF=/iPhone|iPad|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||''));let fullT=TELF?+LS.get('cc_full_t',0)||0:0,fullRun=null;
+async function fullPull(){const r=await fetch(SY.u+'?t='+encodeURIComponent(SY.t)+'&since=0').then(x=>x.json());if(!Array.isArray(r))throw 0;
+  const N=[];for(const x of r){const id=String(x.id),ty=recType(id);if(id==='test-connexion')continue;
+    if(ty==='img'){if(!+x.del&&!GS.img[id]&&!await idbGet(id))try{idbPut(id,GS.img[id]=await syDec(x.c))}catch(e){}continue}
+    const l=ty?GS[ty][id]:SEL().list[id],lm=l?(l.m||l.d||0):-1;
+    if(+x.del){if(l&&lm<=+x.m)N.push([id,ty,+x.m,null])}else if(lm<+x.m)try{N.push([id,ty,+x.m,await syDec(x.c)])}catch(e){}}
+  const s=SEL(),dirty=LS.get('cc_sync_dirty',{});let ch=false,cs=false;
+  for(const [id,ty,m,o] of N){if(dirty[id])continue;const T=ty?GS[ty]:s.list,l=T[id],lm=l?(l.m||l.d||0):-1;if(o?lm>=m:(!l||lm>m))continue;if(o)T[id]=o;else delete T[id];ch=true;if(!ty)cs=true}
+  fullT=Date.now();LS.set('cc_full_t',fullT);if(!ch)return false;
+  LS.set('cc_gs',GS);if(cs){if(s.cur&&!s.list[s.cur])s.cur='';LS.set('cc_sel',s);selBadge()}
+  gsFix();injectCustom();applyOv();hubBadge();trpAuto();if(cs&&selOnPage())selKeep();return true}
+function catchUp(min){if(!SY||fullRun||document.hidden||(typeof GATED!=='undefined'&&GATED)||Date.now()-fullT<(TELF?60:min)*6e4)return;fullRun=fullPull().catch(()=>{}).finally(()=>{fullRun=null})}
 /* « Modifier » réécrit la livraison sans les documents : on les garde */
 const gp=gsPut;gsPut=function(id,obj){if(/^trp:/.test(id)&&obj&&obj.mail===undefined){const om=GS.trp&&GS.trp[id];if(om&&om.mail)obj.mail=om.mail}if(/^trp:/.test(id)&&obj&&!obj.docs){const old=GS.trp&&GS.trp[id];if(old&&old.docs)obj.docs=old.docs}return gp.apply(this,arguments)};
 /* réparation unique (10/12) : morceau n° 10 du BL du 09/12 perdu par Google Sheets (#ERROR!) ; l'appareil qui l'a encore le renvoie. À retirer une fois réparé. */
@@ -3800,8 +3833,8 @@ async function heal(){if(fixed||!SY||LS.get('cc_fix1ben',0))return;const v=await
 let SEEN='';const sigT=()=>JSON.stringify(GS.trp||{});
 function trpAuto(){if(!document.querySelector('#main .trpp')||document.getElementById('tsave')||document.getElementById('tdov')||SEEN===sigT())return;const a=document.activeElement;if(a&&a.closest('#main')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
   const y=scrollY,N=typeof NAV!=='undefined'?NAV:{};N.r=1;try{trpPage(trpPage.wk||0)}finally{N.r=0}scrollTo(0,y)}
-if(typeof syPull==='function'){const pl=syPull;syPull=function(){return Promise.resolve(pl.apply(this,arguments)).then(ch=>{try{trpAuto()}catch(e){}heal().catch(()=>{});return ch})}}
-const tp=trpPage;trpPage=function(){const r=tp.apply(this,arguments);SEEN=sigT();try{document.querySelectorAll('.trpp [data-ted]').forEach(b=>{const id=b.dataset.ted,o=GS.trp[id];if(!o)return;const it=b.closest('.sitem');if(!it||it.querySelector('.tdocs'))return;
+if(typeof syPull==='function'){const pl=syPull;syPull=function(){return Promise.resolve(pl.apply(this,arguments)).then(ch=>{try{trpAuto()}catch(e){}heal().catch(()=>{});catchUp(15);return ch})}}
+const tp=trpPage;trpPage=function(){const r=tp.apply(this,arguments);SEEN=sigT();catchUp(5);try{document.querySelectorAll('.trpp [data-ted]').forEach(b=>{const id=b.dataset.ted,o=GS.trp[id];if(!o)return;const it=b.closest('.sitem');if(!it||it.querySelector('.tdocs'))return;
   const D=o.docs||[],w=document.createElement('div');w.className='tdocs';w.innerHTML=D.map((d,j)=>`<span class="tdocw"><button class="tdoc" data-tdv="${j}" title="Ouvrir"${d.t==='bls'||d.t==='facs'?' style="border-color:#2e7d32;color:#2e7d32"':''}>📎 ${esc(TY[d.t]||'Document')}</button><button class="tdocx" data-tdx="${j}" title="Supprimer ce document" aria-label="Supprimer ce document">✕</button></span>`).join('');
   it.querySelector('.st').appendChild(w);w.querySelectorAll('[data-tdv]').forEach(x=>x.onclick=()=>view(id,+x.dataset.tdv));w.querySelectorAll('[data-tdx]').forEach(x=>x.onclick=()=>del(id,+x.dataset.tdx));
   const a=document.createElement('button');a.className='fbtn';a.textContent=D.length?'+ Doc':'Joindre BL/facture';a.onclick=()=>add(id);b.after(a);if(D.length){const n=document.createElement('button');n.className='fbtn';n.textContent='Envoyer';n.onclick=()=>send(id);a.after(n)}{const g=document.createElement('button');g.className='fbtn fsig';g.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5l3 3L8 16l-4 1 1-4z"/><path d="M4 21c2-2 3.5-2 5 0s3 2 5 0 3-2 6 0"/></svg><span>Faire signer</span>';g.onclick=()=>sign(id);a.after(g)}})}catch(e){}return r};
