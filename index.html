@@ -799,30 +799,9 @@ body.on{min-height:100vh;min-height:100dvh;background:radial-gradient(1100px 520
  .tabbar button[aria-current=page] svg{transform:translateY(-1px)}
 }
 @media (min-width:1000px){
- /* PC : comme la maquette — menu et en-tête en verre clair flottants, fond légèrement teinté */
- body.on{padding-left:248px;background:radial-gradient(45% 50% at 12% 6%,rgba(19,35,63,.30),transparent 70%),radial-gradient(40% 45% at 92% 18%,rgba(181,83,44,.26),transparent 70%),radial-gradient(45% 45% at 55% 100%,rgba(60,111,182,.22),transparent 70%),var(--bg);background-attachment:fixed}
- body.on .tabbar{top:14px;bottom:14px;left:14px;width:220px;border-radius:24px;background:rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(22px) saturate(180%)!important;backdrop-filter:blur(22px) saturate(180%)!important;border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 12px 36px rgba(19,35,63,.12),inset 0 1px 0 rgba(255,255,255,.9)!important}
- body.on .tabbar .v2brand{color:var(--ink)}
- body.on .tabbar .v2brand{display:flex!important;align-items:center;gap:10px;font-size:15.5px;font-weight:800;white-space:nowrap;padding:6px 8px;top:18px}
- body.on .tabbar .v2brand::before{content:"";flex:none;width:34px;height:34px;border-radius:11px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='11' fill='%2313233F'/><g transform='translate(7 7) scale(.9167)'><path d='M12 2l4.5 4.5L12 11 7.5 6.5z' fill='%23B5532C'/><path d='M6.5 7.5L11 12l-4.5 4.5L2 12z' fill='%23fff'/><path d='M17.5 7.5L22 12l-4.5 4.5L13 12z' fill='%239AA6BA'/><path d='M12 13l4.5 4.5L12 22l-4.5-4.5z' fill='%23fff' opacity='.85'/></g></svg>") center/contain no-repeat;box-shadow:0 4px 12px rgba(19,35,63,.25)}
- body.on .tabbar{padding-top:92px}
- body.on .tabbar .v2brand:hover{background:rgba(19,35,63,.05)}
- body.on .tabbar button{color:var(--ink2)}
- body.on .tabbar button:hover{background:rgba(19,35,63,.05);color:var(--ink)}
- body.on .tabbar button[aria-current=page]{background:rgba(255,255,255,.9)!important;color:var(--acc)!important;box-shadow:inset 0 1px 0 #fff,0 4px 14px rgba(19,35,63,.1)!important}
- body.on .bar,body.on .bar.scrolled{margin:14px 14px 0 0;top:14px;border-radius:22px!important;background:rgba(255,255,255,.55)!important;color:var(--ink);border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 10px 30px rgba(19,35,63,.1),inset 0 1px 0 rgba(255,255,255,.9)}
- body.on .bar .search input{background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(19,35,63,.08),inset 0 0 0 1px rgba(19,35,63,.06)}
- body.on .bar .tool,body.on .bar .morebtn,body.on .bar .msgq,body.on .bar .pahide,body.on .bar .rembtn,body.on .bar .adminbtn{background:rgba(19,35,63,.06)!important;color:var(--ink)!important}
- body.on .bar .tr,body.on .bar .lockbtn{color:var(--ink2)}
- body.on .bar .tr input{border-color:rgba(19,35,63,.12);background:rgba(255,255,255,.7);color:var(--ink)}
- body.on .bar .cats button{background:rgba(19,35,63,.05)!important;color:var(--ink)!important}
- body.on .bar .cats button small{color:var(--ink2)}
- body.on .bar .cats button[aria-pressed=true]{background:var(--navy)!important;color:#fff!important}
- body.on .bar .cats button[aria-pressed=true] small{color:#B9C3D6}
- body.on .bar .msgq i{border-color:#fff}
- body.on #undobar{left:calc(50% + 124px)}
- body.on .selp>.selside{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.75);border-radius:24px;padding:16px;box-shadow:0 10px 30px rgba(19,35,63,.1),inset 0 1px 0 rgba(255,255,255,.9);top:110px}
+ body.on .tabbar{background:rgba(19,35,63,.95)!important;box-shadow:inset -1px 0 0 rgba(255,255,255,.07)}
  body.on .tabbar button{transition:background .2s ease,color .2s ease}
+ body.on .tabbar button[aria-current=page]{background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 3px 0 0 #E8875A}
 }
 #v2fab,.btn2.v2primary{background:linear-gradient(180deg,#C0603A,#A8481F)!important;box-shadow:0 8px 20px rgba(181,83,44,.32),inset 0 1px 0 rgba(255,255,255,.28)!important}
 .btn2,#v2fab,.qt,.ht,.tc2,.tabbar button,.v2recent>*{transition:transform .15s ease,background-color .2s ease,box-shadow .2s ease}
@@ -843,17 +822,7 @@ body.on{min-height:100vh;min-height:100dvh;background:radial-gradient(1100px 520
  .tabbar{background:rgba(24,37,61,.74)!important;border-top-color:rgba(255,255,255,.08)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 }
 @media (prefers-color-scheme:dark) and (min-width:1000px){
- body.on{background:var(--bg)}
- body.on .tabbar,body.on .bar,body.on .bar.scrolled{background:rgba(24,37,61,.78)!important;border-color:rgba(255,255,255,.08)!important;box-shadow:0 12px 36px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)!important;color:#EEF1F6}
- body.on .tabbar .v2brand{color:#fff}
- body.on .tabbar button{color:#A9B3C4}
- body.on .tabbar button:hover{background:rgba(255,255,255,.06);color:#fff}
- body.on .tabbar button[aria-current=page]{background:rgba(255,255,255,.1)!important;color:#E8875A!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)!important}
- body.on .bar .tool,body.on .bar .morebtn,body.on .bar .msgq,body.on .bar .pahide,body.on .bar .rembtn,body.on .bar .adminbtn,body.on .bar .cats button{background:rgba(255,255,255,.08)!important;color:#fff!important}
- body.on .bar .tr input{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff}
- body.on .bar .search input{background:rgba(255,255,255,.08);box-shadow:none}
- body.on .bar .msgq i{border-color:#18253D}
- body.on .selp>.selside{background:rgba(24,37,61,.7);border-color:rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+ body.on .tabbar{background:rgba(12,21,38,.96)!important}
 }
 @media (prefers-reduced-motion:reduce){.hello .qgrid>*,.v2recent{animation:none}.btn2,#v2fab,.qt,.ht,.tc2,.tabbar button{transition:none}}
 /* GLASS:END */
@@ -3135,6 +3104,15 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN devis en mode « code magasin seul » : les produits de mise en œuvre / outillage gardent leur nom (V410, V310…) (08/12/2026) */
 (function(){
 if(typeof selLine!=='function')return;const sl0=selLine;
@@ -3538,7 +3516,7 @@ if(typeof trpPage!=='function')return;
 const TY={bl:'BL',fac:'Facture client',bls:'BL signé',facs:'Facture signée'},PDFMAX=1.5e6,CH=30000;
 const st=document.createElement('style');st.textContent=`.tdocs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tdocw{display:inline-flex;align-items:center}.tdocx{border:0;background:transparent;color:#999;font-size:15px;padding:2px 6px;cursor:pointer}.tdoc{display:inline-flex;align-items:center;gap:4px;border:1px solid #B5532C;color:#B5532C;background:transparent;border-radius:14px;padding:3px 10px;font-size:13px;font-weight:600;cursor:pointer}
 #tdov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px}#tdov .tdbx{background:var(--bg,#fff);color:inherit;border-radius:14px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:16px}
-#tdov.tdview{padding:0}#tdov.tdview .tdbx{max-width:900px;max-height:100vh;height:100%;border-radius:0;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}#tdov.tdview h2{font-size:17px;margin:4px 0}#tdov.tdview .acts{position:sticky;bottom:0;background:var(--bg,#fff);padding:8px 0;margin:0}#tdov .tdpg img{display:block;max-width:100%;max-height:calc(100vh - 210px);width:auto;height:auto;margin:6px auto;object-fit:contain;box-shadow:0 1px 4px rgba(0,0,0,.25)}#tdov .tdpg p{text-align:center;margin:0 0 8px}#tdov .tdseg{display:flex;gap:8px;margin:8px 0}#tdov .tdseg button{flex:1}#tdov .tdseg button.on{background:#13233F;color:#fff}#tdov img{max-width:100%;border:1px solid #ccc;border-radius:6px}#tdov iframe{width:100%;height:65vh;border:1px solid #ccc;border-radius:6px}#tdov .muted{font-size:13px}`;document.head.appendChild(st);
+#tdov.tdview{padding:0}#tdov.tdview .tdbx{max-width:900px;max-height:100vh;height:100%;border-radius:0;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}#tdov.tdview h2{font-size:17px;margin:4px 0}#tdov.tdview .acts{position:sticky;bottom:0;background:var(--bg,#fff);padding:8px 0;margin:0}#tdov .tdpg img{display:block;max-width:100%;max-height:calc(100vh - 210px);width:auto;height:auto;margin:6px auto;object-fit:contain;box-shadow:0 1px 4px rgba(0,0,0,.25)}#tdov .tdpg p{text-align:center;margin:0 0 8px}#tdov .sdl{display:block;font-size:14px;font-weight:600;margin:10px 0}#tdov .sdl input,#tdov .sdl select,#tdov .sdl textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px;font:inherit;font-weight:400;font-size:16px;border:1px solid rgba(128,140,160,.45);border-radius:10px;background:var(--card,#fff);color:inherit}#tdov .sdl textarea{min-height:130px}#tdov .acts button:disabled{opacity:.45}#tdov .tdseg{display:flex;gap:8px;margin:8px 0}#tdov .tdseg button{flex:1}#tdov .tdseg button.on{background:#13233F;color:#fff}#tdov img{max-width:100%;border:1px solid #ccc;border-radius:6px}#tdov iframe{width:100%;height:65vh;border:1px solid #ccc;border-radius:6px}#tdov .muted{font-size:13px}`;document.head.appendChild(st);
 const close=()=>{const o=document.getElementById('tdov');if(o)o.remove()};
 const box=h=>{close();const o=document.createElement('div');o.id='tdov';o.innerHTML=`<div class="tdbx">${h}</div>`;o.onclick=e=>{if(e.target===o)close()};document.body.appendChild(o);return o};
 const rd=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=()=>ko(new Error('lecture'));r.readAsDataURL(f)});
@@ -3570,12 +3548,63 @@ async function view(tid,j){const o=GS.trp[tid],doc=o&&o.docs&&o.docs[j];if(!doc)
   const bl=blob(b,doc.mt),u=URL.createObjectURL(bl),nm=(TY[doc.t]||'Document')+' '+(o.cli||'')+(doc.mt==='application/pdf'?'.pdf':'.jpg');
   const ov=box(`<h2>${esc(TY[doc.t]||'Document')} · ${esc(o.cli||'')}</h2><p class="muted">${/iPhone|iPad/i.test(navigator.userAgent)&&doc.mt==='application/pdf'?'Pour le garder : « Ouvrir en grand / enregistrer » puis « Enregistrer dans Fichiers ». ':''}Ajouté par ${esc(doc.by||'?')} le ${esc(new Date(doc.d).toLocaleDateString('fr-FR'))}</p>
     <div class="tdpg" id="tdpg">${doc.mt==='application/pdf'?'<p class="muted">Affichage des pages…</p>':`<img src="${u}" alt="Document">`}</div>
-    <div class="acts"><button class="btn2" id="tdsh">${/iPhone|iPad|Android/i.test(navigator.userAgent)?'Ouvrir en grand / enregistrer':'Télécharger'}</button><button class="btn2 light" id="tddel" style="color:#b3261e">Supprimer le document</button><button class="btn2 light" id="tdx">Fermer</button></div>`);
+    <div class="acts"><button class="btn2" id="tdsh">${/iPhone|iPad|Android/i.test(navigator.userAgent)?'Ouvrir en grand / enregistrer':'Télécharger'}</button><button class="btn2" id="tdsend">Envoyer au client</button><button class="btn2 light" id="tddel" style="color:#b3261e">Supprimer le document</button><button class="btn2 light" id="tdx">Fermer</button></div>`);
   ov.querySelector('#tdx').onclick=close;
   ov.classList.add('tdview');if(doc.mt==='application/pdf')pdfPages(b,ov.querySelector('#tdpg'),u);
   ov.querySelector('#tdsh').onclick=async()=>{const f=new File([bl],nm.replace(/[\\/:*?"<>|]/g,''),{type:doc.mt});
     if(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm})}catch(e){}}else{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.download=f.name;document.body.appendChild(a);a.click();a.remove()}};
-  ov.querySelector('#tddel').onclick=()=>del(tid,j)}
+  ov.querySelector('#tdsend').onclick=()=>send(tid,j);ov.querySelector('#tddel').onclick=()=>del(tid,j)}
+/* ENVOI AU CLIENT (10/12) : rien ne part tout seul, c'est l'utilisateur qui appuie sur Envoyer.
+   Téléphone : feuille de partage avec le fichier (mail = PDF, SMS = images, car un PDF passe mal en MMS). PC : brouillon .eml (Outlook) avec destinataire, texte et pièce jointe. La remarque interne n'est jamais reprise. */
+const MOB=()=>/iPhone|iPad|Android/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const VOT={bl:'votre bon de livraison',fac:'votre facture',bls:'votre bon de livraison signé',facs:'votre facture signée'};
+const okMail=m=>/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(m);
+/* mail et téléphone : ceux de la livraison, sinon ceux de la sélection d'où vient la livraison */
+function coord(tid,o){let c={};try{c=SEL().list[String(tid).replace(/^trp:sel/,'')]||{}}catch(e){}return {mail:o.mail||c.mail||'',tel:o.tel||c.tel||''}}
+const b64u=s=>{const u=new TextEncoder().encode(s);let r='';for(let i=0;i<u.length;i++)r+=String.fromCharCode(u[i]);return btoa(r)};
+const l76=s=>s.replace(/.{1,76}/g,'$&\r\n');
+const hd=s=>{const out=[];let cur='';for(const ch of s){if(new TextEncoder().encode(cur+ch).length>42){out.push(cur);cur=''}cur+=ch}out.push(cur);return out.map(x=>'=?UTF-8?B?'+b64u(x)+'?=').join('\r\n ')};
+function eml(to,sub,body,f,b64){const B='=_cotec_'+Date.now().toString(36),fn=f.name.normalize('NFD').replace(/[^\x20-\x7e]/g,'').replace(/["\\]/g,'');
+  return ['X-Unsent: 1','To: '+to,'Subject: '+hd(sub),'MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+B+'"','','--'+B,'Content-Type: text/html; charset=utf-8','Content-Transfer-Encoding: base64','',l76(b64u('<html><body style="font-family:Calibri,Arial,sans-serif;font-size:11pt">'+esc(body).replace(/\r?\n/g,'<br>')+'</body></html>'))+'--'+B,
+    'Content-Type: '+f.type+'; name="'+fn+'"','Content-Transfer-Encoding: base64','Content-Disposition: attachment; filename="'+fn+'"','',l76(b64)+'--'+B+'--',''].join('\r\n')}
+const save=(bl,name)=>{const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+async function pdfImgs(b64,nm){const L=await pdfjs(),pdf=await L.getDocument({data:Uint8Array.from(atob(b64),c=>c.charCodeAt(0))}).promise,F=[];
+  for(let n=1;n<=pdf.numPages;n++){const pg=await pdf.getPage(n),v=pg.getViewport({scale:1400/pg.getViewport({scale:1}).width}),c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
+    F.push(new File([await new Promise(ok=>c.toBlob(ok,'image/jpeg',.8))],nm+(pdf.numPages>1?' page '+n:'')+'.jpg',{type:'image/jpeg'}))}return F}
+async function send(tid,j){const o=GS.trp[tid],D=(o&&o.docs)||[];if(!D.length)return;
+  if(j==null){j=D.length-1;for(let i=D.length-1;i>=0;i--)if(D[i].t==='bls'||D[i].t==='facs'){j=i;break}}
+  const co=coord(tid,o),mob=MOB();
+  const ov=box(`<h2>Envoyer au client</h2><p class="muted">${esc(o.cli||'')}</p>
+    <label class="sdl">Document<select id="sdd">${D.map((d,i)=>`<option value="${i}"${i===j?' selected':''}>${esc(TY[d.t]||'Document')} du ${esc(new Date(d.d).toLocaleDateString('fr-FR'))}</option>`).join('')}</select></label>
+    <label class="sdl">Mail du client<input id="sdm" type="email" autocapitalize="off" autocomplete="off" value="${esc(co.mail)}" placeholder="adresse mail"></label>
+    ${mob?`<label class="sdl">Téléphone du client<input id="sdt" type="tel" autocomplete="off" value="${esc(co.tel)}" placeholder="numéro de portable"></label>`:''}
+    <label class="sdl">Message<textarea id="sdb" rows="6"></textarea></label>
+    <div class="acts"><button class="btn2" id="sdmail" disabled>${mob?'Par mail':'Brouillon avec le document joint'}</button>${mob?'<button class="btn2" id="sdsms" disabled>Par SMS</button>':'<button class="btn2 light" id="sdmt" disabled>Nouveau mail, document à glisser</button>'}<button class="btn2 light" id="tdx">Annuler</button></div>
+    <p class="muted" id="sdi">Préparation du document…</p>
+    <p class="muted">${mob?'Choisissez Mail ou Messages dans le menu de partage : le document est déjà joint. L’adresse ou le numéro est copié, collez-le dans « À ». Rien ne part avant que vous appuyiez sur Envoyer.':'« Brouillon » : un fichier est téléchargé, ouvrez-le avec Outlook, le document est déjà joint. « Nouveau mail » : le mail s’ouvre prérempli et le document est téléchargé, glissez-le dedans. Rien ne part avant que vous cliquiez sur Envoyer. Pour un SMS, ouvrez cette livraison sur l’iPhone.'}</p>`);
+  const q=s=>ov.querySelector(s),inf=t=>{q('#sdi').textContent=t};let R=null,run=0;q('#tdx').onclick=close;
+  /* le fichier est prêt AVANT l'appui : l'iPhone refuse le partage s'il faut attendre après le clic */
+  const prep=async()=>{const k=++run,d=D[+q('#sdd').value];R=null;q('#sdmail').disabled=true;if(q('#sdmt'))q('#sdmt').disabled=true;if(q('#sdsms'))q('#sdsms').disabled=true;inf('Préparation du document…');
+    const jour=o.dt?new Date(o.dt+'T12:00').toLocaleDateString('fr-FR'):'',sg=(typeof PF!=='undefined'&&PF.sig)||('Cordialement,\n'+(myName()||'')+'\nCôté Carrelage – Douai');
+    q('#sdb').value='Bonjour,\n\nVeuillez trouver ci-joint '+(VOT[d.t]||'votre document')+(jour?' (livraison du '+jour+')':'')+'.\n\n'+sg;
+    const b=await data(d);if(k!==run)return;if(!b){inf('Document pas encore reçu sur cet appareil : réessayez dans un instant.');return}
+    const nm=((TY[d.t]||'Document')+' '+(o.cli||'')).replace(/[\\/:*?"<>|\r\n]/g,' ').trim(),pdf=d.mt==='application/pdf',f=new File([blob(b,d.mt)],nm+(pdf?'.pdf':'.jpg'),{type:d.mt});
+    R={b,f,imgs:pdf?null:[f],sub:(TY[d.t]||'Document')+' Côté Carrelage'+(jour?' – livraison du '+jour:'')};q('#sdmail').disabled=false;if(q('#sdmt'))q('#sdmt').disabled=false;
+    if(mob&&pdf){try{const F=await pdfImgs(b,nm);if(k!==run)return;R.imgs=F}catch(e){if(k!==run)return;inf('Mail prêt. SMS indisponible : connexion internet nécessaire pour convertir le PDF en image.');return}}
+    if(q('#sdsms'))q('#sdsms').disabled=false;inf('Document prêt.')};
+  q('#sdd').onchange=prep;
+  const memo=()=>{const r=GS.trp[tid];if(!r)return;const m=q('#sdm').value.trim(),t=q('#sdt')?q('#sdt').value.trim():null;let ch=false;if(m!==(r.mail||'')&&(!m||okMail(m))){r.mail=m;ch=true}if(t!==null&&t!==(r.tel||'')){r.tel=t;ch=true}if(ch){r.mby=myName();gsPut(tid,r,1);syFlush()}};
+  const share=(files,to)=>{const p={files,text:q('#sdb').value};if(!(navigator.canShare&&navigator.canShare(p))){files.forEach(f=>save(f,f.name));inf('Partage impossible sur cet appareil : document téléchargé, joignez-le à votre message.');memo();return}
+    /* copie sans attendre, puis partage dans le même appui */
+    if(to&&navigator.clipboard)navigator.clipboard.writeText(to).catch(()=>{});
+    navigator.share(p).catch(e=>{if(e&&e.name!=='AbortError')inf('Partage refusé par l’appareil : réessayez.')});memo()};
+  q('#sdmail').onclick=()=>{if(!R)return;const m=q('#sdm').value.trim();if(m&&!okMail(m)){toast('Adresse mail incorrecte.');return}
+    if(mob){share([R.f],m);return}
+    save(new Blob([eml(m,R.sub,q('#sdb').value,R.f,R.b)],{type:'message/rfc822'}),R.f.name.replace(/\.\w+$/,'')+'.eml');memo();inf('Brouillon téléchargé : ouvrez-le pour l’envoyer depuis Outlook.')};
+  if(q('#sdmt'))q('#sdmt').onclick=()=>{if(!R)return;const m=q('#sdm').value.trim();if(m&&!okMail(m)){toast('Adresse mail incorrecte.');return}save(R.f,R.f.name);memo();inf('Document téléchargé : glissez-le dans le mail avant d’envoyer.');
+    const h='mailto:'+encodeURIComponent(m).replace('%40','@')+'?subject='+encodeURIComponent(R.sub)+'&body='+encodeURIComponent(q('#sdb').value.replace(/\r?\n/g,'\r\n'));setTimeout(()=>{location.href=h},400)};
+  if(q('#sdsms'))q('#sdsms').onclick=()=>{if(R&&R.imgs)share(R.imgs,q('#sdt').value.trim())};
+  prep()}
 function del(tid,j){const o=GS.trp[tid],doc=o&&o.docs&&o.docs[j];if(!doc||!confirm('Supprimer ce document : '+(TY[doc.t]||'document')+' ?'))return;for(let i=0;i<doc.n;i++)gsDel('inf:img:'+doc.id+':'+i);o.docs.splice(j,1);o.mby=myName();gsPut(tid,o,1);syFlush();close();toast('Document supprimé.');trpPage()}
 function add(tid){let ty='bl',scan=true;const o=GS.trp[tid];
   const ov=box(`<h2>Joindre un document</h2><p class="muted">${esc(o.cli||'')}${o.dt?' · '+esc(new Date(o.dt+'T12:00').toLocaleDateString('fr-FR')):''}</p>
@@ -3648,11 +3677,11 @@ function sign(tid){const o=GS.trp[tid],L=(o.docs||[]).map((d,j)=>[d,j]).filter((
 /* envoi interrompu (appli fermée) : au redémarrage, les morceaux de fichier encore à envoyer sont relus dans IndexedDB ; sans ça l'envoi les prenait pour des suppressions */
 if(typeof syFlush==='function'){const sf=syFlush;syFlush=async function(){try{const d=LS.get('cc_sync_dirty',{});for(const k of Object.keys(d))if(d[k]!=='del'&&k.startsWith('inf:img:')&&!GS.img[k]){const v=await idbGet(k);if(v)GS.img[k]=v}}catch(e){}return sf.apply(this,arguments)}}
 /* « Modifier » réécrit la livraison sans les documents : on les garde */
-const gp=gsPut;gsPut=function(id,obj){if(/^trp:/.test(id)&&obj&&!obj.docs){const old=GS.trp&&GS.trp[id];if(old&&old.docs)obj.docs=old.docs}return gp.apply(this,arguments)};
+const gp=gsPut;gsPut=function(id,obj){if(/^trp:/.test(id)&&obj&&obj.mail===undefined){const om=GS.trp&&GS.trp[id];if(om&&om.mail)obj.mail=om.mail}if(/^trp:/.test(id)&&obj&&!obj.docs){const old=GS.trp&&GS.trp[id];if(old&&old.docs)obj.docs=old.docs}return gp.apply(this,arguments)};
 const tp=trpPage;trpPage=function(){const r=tp.apply(this,arguments);try{document.querySelectorAll('.trpp [data-ted]').forEach(b=>{const id=b.dataset.ted,o=GS.trp[id];if(!o)return;const it=b.closest('.sitem');if(!it||it.querySelector('.tdocs'))return;
   const D=o.docs||[],w=document.createElement('div');w.className='tdocs';w.innerHTML=D.map((d,j)=>`<span class="tdocw"><button class="tdoc" data-tdv="${j}" title="Ouvrir"${d.t==='bls'||d.t==='facs'?' style="border-color:#2e7d32;color:#2e7d32"':''}>📎 ${esc(TY[d.t]||'Document')}</button><button class="tdocx" data-tdx="${j}" title="Supprimer ce document" aria-label="Supprimer ce document">✕</button></span>`).join('');
   it.querySelector('.st').appendChild(w);w.querySelectorAll('[data-tdv]').forEach(x=>x.onclick=()=>view(id,+x.dataset.tdv));w.querySelectorAll('[data-tdx]').forEach(x=>x.onclick=()=>del(id,+x.dataset.tdx));
-  const a=document.createElement('button');a.className='fbtn';a.textContent=D.length?'+ Doc':'Joindre BL/facture';a.onclick=()=>add(id);b.after(a);{const g=document.createElement('button');g.className='fbtn fsig';g.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5l3 3L8 16l-4 1 1-4z"/><path d="M4 21c2-2 3.5-2 5 0s3 2 5 0 3-2 6 0"/></svg><span>Faire signer</span>';g.onclick=()=>sign(id);a.after(g)}})}catch(e){}return r};
+  const a=document.createElement('button');a.className='fbtn';a.textContent=D.length?'+ Doc':'Joindre BL/facture';a.onclick=()=>add(id);b.after(a);if(D.length){const n=document.createElement('button');n.className='fbtn';n.textContent='Envoyer';n.onclick=()=>send(id);a.after(n)}{const g=document.createElement('button');g.className='fbtn fsig';g.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5l3 3L8 16l-4 1 1-4z"/><path d="M4 21c2-2 3.5-2 5 0s3 2 5 0 3-2 6 0"/></svg><span>Faire signer</span>';g.onclick=()=>sign(id);a.after(g)}})}catch(e){}return r};
 })();
 /* SUIVI:END */
 /* SUIVI:BEGIN Sélection : la page ne remonte plus quand on change la remise, une case, une ligne… (08/12/2026)
