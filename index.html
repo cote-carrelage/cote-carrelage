@@ -580,6 +580,12 @@ body.gate .navpn,body.present .navpn{display:none}
 #dmov .dminf{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:4px 0 10px}#dmov .dminf label{font-size:12px;color:var(--muted,#6e6e73)}#dmov .dminf input{width:100%;display:block}
 .stkcol{display:block;margin-top:3px;font-size:12px;font-weight:600;color:#2e7d32}.stkcol.no{color:#b5532c}.stkcol:empty{display:none}
 .fsig{display:inline-flex;align-items:center;gap:6px}.fsig svg{width:18px;height:18px;flex:none}
+/* VALOCHE (10/12) */
+.valp .vacard{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.valp .vacard.on{outline:2px solid #B5532C}.valp .vacard p{margin:8px 0}
+.vaed{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}.vaed label,.vaset label{font-size:12.5px;color:var(--muted,#666);display:block;min-width:0}.vaed input,.vaset input,.vaset textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;margin-top:3px;min-height:42px;-webkit-appearance:none;appearance:none}
+@media(max-width:600px){.vaed{grid-template-columns:1fr 1fr}.vacard .vaed label:first-child{grid-column:1/-1}}
+.valp .vap{display:flex;flex-direction:row;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px;margin:6px 0;cursor:pointer}.valp .vap.on{border-color:#1e8a3d;background:rgba(30,138,61,.07)}.valp .vap input{margin:3px 0 0;flex:none;width:18px;min-height:0;height:18px}.valp .vap span{min-width:0;flex:1;text-align:left;color:var(--ink,#1d1d1f);font-size:15px;font-weight:400}
+.vafi,.vawhy{display:block;font-size:12.5px;overflow-wrap:anywhere}.vawhy{color:var(--muted,#666);margin-top:3px}.valp .vaok{color:#1e8a3d;font-weight:600}.valp .vadt{color:#b25000;font-weight:600}.vatx{white-space:pre-wrap;font-size:12px;overflow-wrap:anywhere}
 /* SUIVI:END */
 </style>
 <style id="design-v2">
@@ -3144,6 +3150,15 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN devis en mode « code magasin seul » : les produits de mise en œuvre / outillage gardent leur nom (V410, V310…) (08/12/2026) */
 (function(){
 if(typeof selLine!=='function')return;const sl0=selLine;
@@ -3731,6 +3746,141 @@ const tp=trpPage;trpPage=function(){const r=tp.apply(this,arguments);try{documen
   const D=o.docs||[],w=document.createElement('div');w.className='tdocs';w.innerHTML=D.map((d,j)=>`<span class="tdocw"><button class="tdoc" data-tdv="${j}" title="Ouvrir"${d.t==='bls'||d.t==='facs'?' style="border-color:#2e7d32;color:#2e7d32"':''}>📎 ${esc(TY[d.t]||'Document')}</button><button class="tdocx" data-tdx="${j}" title="Supprimer ce document" aria-label="Supprimer ce document">✕</button></span>`).join('');
   it.querySelector('.st').appendChild(w);w.querySelectorAll('[data-tdv]').forEach(x=>x.onclick=()=>view(id,+x.dataset.tdv));w.querySelectorAll('[data-tdx]').forEach(x=>x.onclick=()=>del(id,+x.dataset.tdx));
   const a=document.createElement('button');a.className='fbtn';a.textContent=D.length?'+ Doc':'Joindre BL/facture';a.onclick=()=>add(id);b.after(a);if(D.length){const n=document.createElement('button');n.className='fbtn';n.textContent='Envoyer';n.onclick=()=>send(id);a.after(n)}{const g=document.createElement('button');g.className='fbtn fsig';g.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5l3 3L8 16l-4 1 1-4z"/><path d="M4 21c2-2 3.5-2 5 0s3 2 5 0 3-2 6 0"/></svg><span>Faire signer</span>';g.onclick=()=>sign(id);a.after(g)}})}catch(e){}return r};
+})();
+/* SUIVI:END */
+/* SUIVI:BEGIN valoche */
+/* VALOCHE (10/12/2026) : relevé bancaire (photo, scan, PDF) -> facture fournisseur.
+   Le PC (valoche.py) envoie l'index des factures de FACTURES EN ATTENTES (inf:_fac:AAAA-MM:n). La lecture du relevé et la recherche se font
+   sur l'appareil, donc tout de suite. Relevés : inf:val:<id> {d,by,st:'att'|'ok',img:{id,n,mt},L:[{nom,mt,ech,f:[fichiers]}],fic}.
+   Réglages (Admin) : inf:_valcfg {dossier,grp}. Noms appris : inf:_valapp {m:{nom:[usines]}}. */
+const VALO=(()=>{
+const nz=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const nk=s=>nz(s).replace(/[^a-z0-9]/g,'');
+const GRP0='ATLAS CONCORDE = MARCACORONA, SUPERGRES, REFIN, CAESAR, KEOPE\nCONCORDE = MARCACORONA, SUPERGRES, REFIN, CAESAR, KEOPE\nABK = GARDENIA-ARIANA\nVICTORIA = KERABEN\nRIWAL = SAIME\nVICAT = VPI\nASCOT = CAPRI\nVILLEROY = VB\nCASALGRANDE = PADANA\nMARCA CORONA = MARCACORONA';
+const grp=t=>String(t||'').split(/\n/).map(l=>l.split('=')).filter(x=>x.length===2&&nk(x[0]).length>2).map(([a,b])=>({k:nk(a),u:b.split(',').map(nk).filter(Boolean)}));
+const RXM=/(^|[^\d.,])(\d{1,3}(?:[ \u00a0\u202f.]\d{3})+|\d+)\s?,\s?(\d{2})(?![\d%]|\s?%)/g,RXD=/(^|\D)(\d{1,2})\s?[.\/\-]\s?(\d{1,2})\s?[.\/\-]\s?(20\d\d|\d\d)(?!\d)/;
+const mts=l=>[...String(l).matchAll(RXM)].map(m=>({v:+(m[2].replace(/\D/g,'')+'.'+m[3])}));
+const day=l=>{const m=String(l).match(RXD);if(!m)return '';const y=m[4].length===2?'20'+m[4]:m[4],a=+m[3],j=+m[2];return a>=1&&a<=12&&j>=1&&j<=31?y+'-'+String(a).padStart(2,'0')+'-'+String(j).padStart(2,'0'):''};
+const STOP=/\b(na|bo|vir(ement)?s?|sepa|prlv|prelevement|lcr|effets?|eur(os?)?|emis|recu|motif|ben|ref(erence)?|de|du|des|le|la|fact(ure)?s?|echeance|montant|carte|cb)\b/gi;
+const nom=l=>String(l).replace(RXM,' ').replace(new RegExp(RXD.source,'g'),' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9&' ]+/g,' ').replace(/\b\w*\d\w*\b/g,' ').replace(STOP,' ').replace(/(^|\s)\S(?=\s|$)/g,' ').replace(/\s+/g,' ').trim().toUpperCase().slice(0,45);
+/* texte du relevé -> lignes {nom, mt, ech} */
+function parse(t){t=String(t||'');const L=t.split(/\r?\n/).map(x=>x.replace(/[|\[\]{}_]/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean),R=[];
+  const NON=/total|rejet|capital|si[eè]ge|solde|report|valeur\s|siret|\brcs\b|frais/i,ge=day((t.match(/(?:r[èe]glement\s*:|[ée]ch[ée]ance|relev[ée]\s+en\s+euros)[^\n]{0,30}/i)||[''])[0]);
+  const tl=L.find(l=>/total du relev/i.test(l)&&mts(l).length)||L.find(l=>/rejet total/i.test(l)&&mts(l).length),tot=tl?mts(tl).pop().v:0;parse.tot=tot;
+  for(const l of L){if(NON.test(l))continue;const M=mts(l),n=nom(l),d=day(l);if(n.replace(/ /g,'').length<3)continue;
+    if(M.length){const m=M[M.length-1];if(m.v>=1)R.push({nom:n,mt:m.v,ech:d||ge})}
+    else if(tot&&d&&/\b(s\.?p\.?a|s\.?r\.?l|s\.?a\.?s?|s\.?l|gmbh|ceram\w*)\b|\b(NA|BO)\b/i.test(l))R.push({nom:n,mt:0,ech:d})}      /* montant mal lu sur la ligne */
+  const z=R.filter(x=>!x.mt);if(z.length===1){const v=Math.round((tot-R.reduce((a,x)=>a+x.mt,0))*100)/100;if(v>0)z[0].mt=v}     /* ce qui manque pour faire le total du relevé */
+  if(!R.length){const c={};L.forEach(l=>mts(l).forEach(m=>{if(m.v>=5&&!/capital|si[eè]ge/i.test(l))c[m.v]=(c[m.v]||0)+1}));const b=Object.entries(c).sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0];
+    const nl=L.find(l=>/\b(s\.?p\.?a|s\.?r\.?l|gmbh|ceram\w*)\b/i.test(l)&&!/bnp|cote carrelage|banque/i.test(l));if(b)R.push({nom:nl?nom(nl):'',mt:+b[0],ech:ge})}
+  return R}
+/* le nom du relevé désigne-t-il cette usine ? 2 = directement, 1 = par groupement */
+function lien(n,u,G,A){const a=nk(n),b=nk(u);if(!a||!b)return 0;if(b.length>2&&a.includes(b))return 2;if(nz(u).split(/[^a-z0-9]+/).some(w=>w.length>3&&a.includes(w)))return 2;if((A[a]||[]).includes(b))return 2;return G.some(g=>a.includes(g.k)&&g.u.includes(b))?1:0}
+const dj=(a,b)=>a&&b?Math.round((new Date(a+'T12:00')-new Date(b+'T12:00'))/864e5):null;
+/* F : [fichier, usine, n°, date, total, autres montants, échéances, avoir] ; pris : {fichier: date du relevé} */
+function cherche(r,F,G,A,pris){const out=[],seen={},C=x=>Math.round(x*100),mt=C(+r.mt||0),K=f=>[f[1],f[2]||(f[3]+f[4]),f[3],f[4]].join('|');if(!mt)return {P:[],sur:false};
+  const prisK=new Set(F.filter(f=>pris[f[0]]).map(K));       /* même facture rangée deux fois dans le dossier = une seule proposition */
+  for(const f of F){if(f[7])continue;const tot=f[4]!=null&&C(f[4])===mt,aut=!tot&&(f[5]||[]).some(x=>C(x)===mt);if(!tot&&!aut)continue;const k=K(f);if(f[4]!=null&&f[2]&&seen[k])continue;seen[k]=1;
+    const l=lien(r.nom,f[1],G,A),pr=!!pris[f[0]]||(f[2]&&prisK.has(k)),ec=r.ech&&(f[6]||[]).includes(r.ech),ep=r.ech&&!ec&&(f[6]||[]).some(e=>Math.abs(dj(e,r.ech))<=6),fut=r.ech&&f[3]&&dj(f[3],r.ech)>0;
+    out.push({f:[f],s:(tot?100:55)+(l===2?40:l?35:0)+(ec?25:ep?12:0)-(fut?50:0)-(pr?60:0),tot,l,ec:!!(ec||ep),pris:pr})}
+  if(!out.some(p=>p.tot&&p.l&&!p.pris)&&r.nom){/* plusieurs factures (moins les avoirs) du même nom ou groupement */
+    const sk={},B=F.filter(f=>{const k=K(f);if(sk[k]||f[4]==null||pris[f[0]]||prisK.has(k)||!lien(r.nom,f[1],G,A)||(r.ech&&f[3]&&dj(f[3],r.ech)>0))return false;sk[k]=1;return true})
+      .sort((a,b)=>((b[6]||[]).includes(r.ech)-(a[6]||[]).includes(r.ech))||String(b[3]).localeCompare(a[3])).slice(0,26),V=B.map(f=>C(f[4])*(f[7]?-1:1)),S=[];
+    const rec=(i,n,s,I)=>{if(I.length>1&&s===mt&&I.some(x=>V[x]>0))S.push(I.slice());if(n===0||S.length>20)return;for(let j=i;j<B.length;j++){I.push(j);rec(j+1,n-1,s+V[j],I);I.pop()}};rec(0,4,0,[]);
+    S.map(I=>{const f=I.map(i=>B[i]),e=r.ech?f.filter(x=>(x[6]||[]).includes(r.ech)).length/f.length:0;return {f,s:70+30*e-5*f.length,tot:true,l:1,ec:e===1,multi:1}}).sort((a,b)=>b.s-a.s).slice(0,2).forEach(p=>out.push(p))}
+  out.sort((a,b)=>b.s-a.s);const a=out[0],b=out[1];return {P:out.slice(0,3),sur:!!(a&&!a.multi&&!a.pris&&a.tot&&a.l&&a.s>=125&&(!b||a.s-b.s>=15))}}
+return {parse,cherche,lien,grp,GRP0,nk,mts,day}})();
+if(typeof module!=='undefined'&&module.exports)module.exports=VALO;
+else (function(){
+if(typeof gsPut!=='function'||typeof hubPage!=='function')return;
+const CH=30000,valOK=()=>ISADM||!!(ME_U&&ME_U.id&&(GS.usr[ME_U.id]||{}).val);window.valOK=valOK;
+const eur=v=>(+v||0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €',fd=d=>d?String(d).split('-').reverse().join('/'):'',num=s=>{s=String(s||'').replace(/[\s\u00a0\u202f€]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return Math.round((parseFloat(s)||0)*100)/100};
+const FAC=()=>Object.entries(GS.inf||{}).filter(([k,o])=>k.startsWith('inf:_fac:')&&o&&o.f).flatMap(([k,o])=>o.f),cfg=()=>(GS.inf||{})['inf:_valcfg']||{};
+const G=()=>VALO.grp(cfg().grp||VALO.GRP0),A=()=>((GS.inf||{})['inf:_valapp']||{}).m||{};
+const REL=()=>Object.entries(GS.inf||{}).filter(([k,o])=>k.startsWith('inf:val:')&&o&&!o.del).sort((a,b)=>(b[1].d||0)-(a[1].d||0));
+const PRIS=sauf=>{const p={};REL().forEach(([k,o])=>{if(k!==sauf&&o.st==='ok')(o.L||[]).forEach(l=>(l.f||[]).forEach(f=>p[f]=o.d))});return p};
+let D=null;                       /* relevé en cours : {id,L,b64,mt,txt} */
+const loadS=(u,ok)=>new Promise((y,n)=>{if(ok())return y();const s=document.createElement('script');s.src=u;s.onload=y;s.onerror=()=>n(new Error('connexion nécessaire pour lire le document'));document.head.appendChild(s)});
+const pdfL=async()=>{const b='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';await loadS(b+'pdf.min.js',()=>window.pdfjsLib);pdfjsLib.GlobalWorkerOptions.workerSrc=b+'pdf.worker.min.js';return pdfjsLib};
+const cnv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);return c};
+const img=f=>new Promise((ok,ko)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const mx=Math.max(i.naturalWidth,i.naturalHeight),s=Math.min(1.6,2600/mx),c=cnv(i.naturalWidth*s,i.naturalHeight*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c)};i.onerror=()=>ko(new Error('image illisible'));i.src=u});
+/* gris, et ombres de la photo effacées (chaque pixel comparé à la clarté du papier autour) */
+function net(c){const x=c.getContext('2d'),w=c.width,h=c.height,I=x.getImageData(0,0,w,h),p=I.data,B=32,bw=Math.ceil(w/B),bh=Math.ceil(h/B),m=new Float32Array(bw*bh);
+  for(let i=0;i<p.length;i+=4)p[i]=.299*p[i]+.587*p[i+1]+.114*p[i+2];
+  for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){const H=new Uint16Array(256);let n=0;for(let y=by*B;y<Math.min(h,by*B+B);y+=2)for(let q=bx*B;q<Math.min(w,bx*B+B);q+=2){H[p[(y*w+q)*4]]++;n++}let a=0,v=255;while(v>0&&a<n*.2)a+=H[v--];m[by*bw+bx]=Math.max(60,v)}
+  for(let y=0;y<h;y++){const fy=Math.max(0,Math.min(bh-1.001,y/B-.5)),y0=fy|0,ty=fy-y0,y1=Math.min(bh-1,y0+1);for(let q=0;q<w;q++){const fx=Math.max(0,Math.min(bw-1.001,q/B-.5)),x0=fx|0,tx=fx-x0,x1=Math.min(bw-1,x0+1),bg=(m[y0*bw+x0]*(1-tx)+m[y0*bw+x1]*tx)*(1-ty)+(m[y1*bw+x0]*(1-tx)+m[y1*bw+x1]*tx)*ty,i=(y*w+q)*4,r=p[i]/bg,g=r>.9?255:r<.35?0:(r-.35)/.55*255;p[i]=p[i+1]=p[i+2]=g}}
+  x.putImageData(I,0,0);return c}
+function jpeg(c,max){let s=Math.min(1,1700/Math.max(c.width,Math.min(c.height,c.width*1.5))),q=.72,d='';for(let t=0;t<8;t++){const k=cnv(c.width*s,c.height*s);k.getContext('2d').drawImage(c,0,0,k.width,k.height);d=k.toDataURL('image/jpeg',q).split(',')[1];if(d.length<=max)break;s*=.85;q=Math.max(.45,q-.05)}return d}
+async function ocr(c,prog){await loadTess();const w=await Tesseract.createWorker('fra',1,{logger:m=>{if(m.status==='recognizing text')prog(Math.round(m.progress*100))}});
+  try{await w.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});return (await w.recognize(c)).data.text||''}finally{try{await w.terminate()}catch(e){}}}
+async function lire(f,prog){const pdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
+  if(!pdf){const c=net(await img(f)),b64=jpeg(c,400000);return {b64,mt:'image/jpeg',txt:await ocr(c,prog)}}
+  const L=await pdfL(),buf=new Uint8Array(await f.arrayBuffer()),doc=await L.getDocument({data:buf.slice()}).promise,n=Math.min(4,doc.numPages);let txt='';const C=[];
+  for(let i=1;i<=n;i++){const pg=await doc.getPage(i),it=(await pg.getTextContent()).items.filter(x=>x.str&&x.str.trim()),R=[];it.forEach(x=>{const y=x.transform[5];let r=R.find(r=>Math.abs(r.y-y)<3.5);if(!r)R.push(r={y,t:[]});r.t.push([x.transform[4],x.str])});
+    txt+=R.sort((a,b)=>b.y-a.y).map(r=>r.t.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(' | ')).join('\n')+'\n'}
+  const scan=txt.replace(/\s/g,'').length<60;
+  if(!scan&&f.size<=1.5e6){}else for(let i=1;i<=n;i++){const pg=await doc.getPage(i),v=pg.getViewport({scale:1800/pg.getViewport({scale:1}).width}),c=cnv(v.width,v.height);await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;C.push(c)}
+  if(scan){txt='';for(const c of C)txt+=await ocr(net(c),prog)+'\n'}
+  if(f.size<=1.5e6){let s='';for(let i=0;i<buf.length;i+=8192)s+=String.fromCharCode.apply(null,buf.subarray(i,i+8192));return {b64:btoa(s),mt:'application/pdf',txt}}
+  if(doc.numPages>4)throw new Error('PDF trop lourd (plus de 1,5 Mo et plus de 4 pages)');
+  const T=cnv(Math.max(...C.map(c=>c.width)),C.reduce((a,c)=>a+c.height,0));let y=0;C.forEach(c=>{T.getContext('2d').drawImage(c,0,y);y+=c.height});return {b64:jpeg(T,400000*C.length),mt:'image/jpeg',txt}}
+const why=p=>[p.multi?p.f.length+' factures qui font ce total':p.tot?'même montant':'montant lu sur la facture, total à vérifier',p.l?'même fournisseur ou groupement':'nom différent',p.ec?'échéance qui correspond':'',p.pris?'déjà sur un autre relevé':''].filter(Boolean).join(' · ');
+const facH=f=>`<b>${esc(f[1]||'Usine ?')}</b> · ${f[7]?'avoir':'facture'} ${f[2]?'n° '+esc(f[2]):'(n° non lu)'} du ${fd(f[3])||'?'} · <b>${f[4]==null?'?':eur(f[4])}</b>${(f[6]||[]).length?` <small class="muted">· éch. ${f[6].map(fd).join(', ')}</small>`:''}<small class="muted vafi">${esc(f[0])}</small>`;
+const byF=()=>{const m={};FAC().forEach(f=>m[f[0]]=f);return m};
+function calc(l){const r=VALO.cherche(l,FAC(),G(),A(),PRIS(D&&D.id));l.P=r.P;l.sur=r.sur;l.p=r.sur?0:-1}
+function ligne(l,i){return `<div class="vacard" data-vl="${i}"><div class="vaed"><label>Nom sur le relevé<input data-vn value="${esc(l.nom||'')}"></label><label>Montant<input data-vm inputmode="decimal" value="${l.mt?String(l.mt.toFixed(2)).replace('.',','):''}"></label><label>Échéance<input data-ve type="date" value="${esc(l.ech||'')}"></label></div>
+  ${l.P.length?`<p class="${l.sur?'vaok':'vadt'}">${l.sur?'Facture trouvée':'À vérifier : choisissez la bonne facture'}</p>${l.P.map((p,j)=>`<label class="vap${l.p===j?' on':''}"><input type="radio" name="vap${i}" value="${j}"${l.p===j?' checked':''}><span>${p.f.map(facH).join('<br>')}<small class="vawhy">${esc(why(p))}</small></span></label>`).join('')}<label class="vap${l.p===-1?' on':''}"><input type="radio" name="vap${i}" value="-1"${l.p===-1?' checked':''}><span>${l.sur?'Ce n’est pas la bonne':'Aucune de celles-ci'}</span></label>`
+    :`<p class="vadt">${l.mt?'Aucune facture de '+eur(l.mt)+' trouvée dans FACTURES EN ATTENTES. Vérifiez le montant lu.':'Montant non lu : écrivez-le.'}</p>`}
+  <button class="fbtn" data-vdel>Retirer cette ligne</button></div>`}
+function saisie(){const M=document.getElementById('main'),q=s=>M.querySelector(s),ok=D.L.length&&D.L.every(l=>l.p>=0);
+  q('#vares').innerHTML=`<h2 class="cur">Relevé lu</h2>${D.L.length?D.L.map(ligne).join(''):'<p class="vadt">Rien de lisible sur ce document : ajoutez la ligne à la main, ou reprenez la photo de plus près.</p>'}
+   ${D.tot&&Math.abs(D.tot-D.L.reduce((a,l)=>a+(l.mt||0),0))>.009?`<p class="vadt">Total du relevé : ${eur(D.tot)}. Les lignes lues font ${eur(D.L.reduce((a,l)=>a+(l.mt||0),0))} : vérifiez les montants.</p>`:''}
+   <div class="acts"><button class="btn2 light" id="vaadd">Ajouter une ligne</button></div><div class="acts">${D.L.length?`<button class="btn2" id="vasave">${ok?'Valider':'Garder en attente'}</button>`:''}<button class="btn2 light" id="vacan">Annuler</button></div>
+   ${D.L.length&&!ok?'<p class="muted">En attente : vous serez prévenu si une facture de ce montant arrive dans le dossier.</p>':''}${D.txt?`<details class="colfold"><summary>Texte lu</summary><pre class="vatx">${esc(D.txt)}</pre></details>`:''}`;
+  M.querySelectorAll('[data-vl]').forEach(c=>{const l=D.L[+c.dataset.vl],up=()=>{l.nom=c.querySelector('[data-vn]').value.trim();l.mt=num(c.querySelector('[data-vm]').value);l.ech=c.querySelector('[data-ve]').value;calc(l);saisie()};
+    c.querySelectorAll('.vaed input').forEach(i=>i.onchange=up);c.querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{l.p=+r.value;saisie()});c.querySelector('[data-vdel]').onclick=()=>{D.L.splice(+c.dataset.vl,1);saisie()}});
+  q('#vaadd').onclick=()=>{const l={nom:'',mt:0,ech:''};calc(l);D.L.push(l);saisie()};q('#vacan').onclick=()=>{D=null;valPage()};if(q('#vasave'))q('#vasave').onclick=()=>garde(ok)}
+function garde(ok){const now=Date.now(),old=D.id&&GS.inf[D.id],id=D.id||'inf:val:'+now+'-'+Math.random().toString(36).slice(2,6);let im=old&&old.img;
+  if(!D.L.every(l=>l.mt>0)){toast('Écrivez le montant de chaque ligne.');return}
+  if(old&&old.fic){toast('Ce relevé vient d’être rangé, il n’est plus modifiable.');D=null;valPage();return}
+  if(!im&&D.b64){const mid='va'+now+'-'+Math.random().toString(36).slice(2,6),n=Math.ceil(D.b64.length/CH);for(let i=0;i<n;i++){const k='inf:img:'+mid+':'+i,v={p:D.b64.slice(i*CH,(i+1)*CH),m:now};GS.img[k]=v;idbPut(k,v);syDirty(k)}im={id:mid,n,mt:D.mt}}
+  const ap={...A()};let ch=0;       /* nom différent mais facture choisie à la main : retenu pour la prochaine fois */
+  const L=D.L.map(l=>{const p=l.P[l.p],f=p?p.f.map(x=>x[0]):[];if(p&&!p.l&&!p.multi&&VALO.nk(l.nom).length>3&&p.f[0][1]){const k=VALO.nk(l.nom),u=VALO.nk(p.f[0][1]);if(!(ap[k]||[]).includes(u)){ap[k]=[...(ap[k]||[]),u];ch=1}}return {nom:l.nom,mt:l.mt,ech:l.ech,f,vu:p?[]:l.P.flatMap(x=>x.f.map(y=>y[0]))}});
+  if(ch)gsPut('inf:_valapp',{m:ap},1);
+  gsPut(id,{d:old?old.d:now,by:old?old.by:(myName()||'Admin'),st:ok?'ok':'att',img:im||null,L},1);syFlush();D=null;toast(ok?'Relevé validé.':'Relevé gardé en attente.');valPage()}
+async function recu(f){if(!f)return;const t=D={id:null,L:[],txt:''},r=document.querySelector('#main #vares');r.innerHTML='<p class="vaok" id="vapr">Lecture du relevé…</p>';
+  try{const x=await lire(f,p=>{const e=document.getElementById('vapr');if(e)e.textContent='Lecture du relevé… '+p+' %'});if(D!==t)return;Object.assign(D,x);D.L=VALO.parse(x.txt);D.tot=VALO.parse.tot;D.lu=1;D.L.forEach(calc);if(document.querySelector('.valp'))saisie()}
+  catch(e){if(D===t)D=null;r.innerHTML=`<p class="vadt">Lecture impossible : ${esc(e.message||e)}</p>`}}
+const etat=o=>o.fic?'<b class="camb grn">rangé</b>':o.st!=='ok'?'<b class="camb org">facture à trouver</b>':!o.img?'<b class="camb grn">validé</b>':cfg().dossier?'<b class="camb grn">validé, rangement en cours</b>':'<b class="camb org">validé, dossier à choisir</b>';
+async function voir(o){if(!o.img)return;const w=window.open('','_blank'),P=[];for(let i=0;i<o.img.n;i++){const k='inf:img:'+o.img.id+':'+i,v=GS.img[k]||await idbGet(k);if(!v){if(w)w.close();toast('Scan pas encore reçu sur cet appareil.');return}P.push(v.p)}
+  const s=atob(P.join('')),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const url=URL.createObjectURL(new Blob([u],{type:o.img.mt}));if(w)w.location=url;else location.href=url;setTimeout(()=>URL.revokeObjectURL(url),12e4)}
+function valPage(open){if(!valOK())return;try{navRec({n:'valPage',a:open?[open]:[]})}catch(e){}setTab('hub');scrollTo(0,0);const M=document.getElementById('main'),F=FAC(),B=byF(),L=REL(),n=valPage.more||8,maj=Math.max(0,...Object.entries(GS.inf).filter(([k])=>k.startsWith('inf:_fac:')).map(([k,o])=>o.m||0));
+  M.innerHTML=`<section class="rem-page plin valp"><h1>VALOCHE</h1><p class="muted">Donnez un relevé de banque : VALOCHE lit le nom et le montant et retrouve la facture dans FACTURES EN ATTENTES.${F.length?` ${F.length} factures connues, dernier changement le ${new Date(maj).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}.`:' La liste des factures n’est pas encore arrivée du PC.'}</p>
+  <div class="acts"><button class="btn2" id="vacam">${ic('cam')} Photographier le relevé</button><button class="btn2 light" id="vafil">PDF, scan ou image</button></div><input type="file" id="vacf" accept="image/*" capture="environment" hidden><input type="file" id="vaff" accept="application/pdf,image/*" hidden>
+  <div id="vares"></div><details class="colfold" id="vaq"><summary>Chercher un montant sans relevé</summary><div class="vaed"><label>Montant<input id="vaqm" inputmode="decimal" placeholder="2122,20"></label><label>Nom (facultatif)<input id="vaqn"></label></div><div id="vaqr"></div></details>
+  <h2 class="cur">Relevés</h2>${L.length?L.slice(0,n).map(([k,o])=>`<div class="vacard${k===open?' on':''}" data-k="${esc(k)}"><div>${etat(o)} <small class="muted">${new Date(o.d).toLocaleDateString('fr-FR')} · ${esc(o.by||'')}</small></div>${(o.L||[]).map(l=>`<p><b>${esc(l.nom||'?')}</b> · ${eur(l.mt)}${l.ech?' · éch. '+esc(fd(l.ech)):''}<br>${(l.f||[]).length?l.f.map(f=>B[f]?facH(B[f]):`<small class="muted vafi">${esc(f)}</small>`).join('<br>'):'<span class="vadt">pas encore de facture</span>'}</p>`).join('')}${o.fic?`<small class="muted vafi">${esc(o.fic)}</small>`:''}
+    <div class="acts">${o.img?'<button class="fbtn" data-vv>Voir le relevé</button>':''}${o.fic?'':`<button class="fbtn" data-vo>${o.st==='ok'?'Modifier':'Chercher à nouveau'}</button>`}<button class="fbtn" data-vx>Supprimer</button></div></div>`).join('')+(L.length>n?'<button class="btn2 light" id="vamore">Voir plus</button>':''):'<p class="muted">Aucun relevé pour l’instant.</p>'}
+  ${ISADM?`<details class="colfold"><summary>Réglages (Admin)</summary><div class="vaset"><label>Dossier où ranger le relevé avec la copie de la facture<input id="vadir" value="${esc(cfg().dossier||'')}" placeholder="Z:\\…"></label><p class="muted">Dossier du disque commun (Z:). Tant qu’il est vide, rien n’est rangé. Les factures d’origine ne bougent jamais.</p><label>Groupements : nom sur le relevé = usines<textarea id="vagrp" rows="8">${esc(cfg().grp||VALO.GRP0)}</textarea></label><p class="muted">Usines écrites comme dans le nom des fichiers (FCT-USINE-date). L’accès par profil se donne dans Admin, « Équipe et tableau de bord ».</p><button class="btn2" id="vacfg">Enregistrer les réglages</button></div></details>`:''}</section>`;
+  const g=id=>document.getElementById(id);g('vacam').onclick=()=>g('vacf').click();g('vafil').onclick=()=>g('vaff').click();['vacf','vaff'].forEach(i=>g(i).onchange=()=>{const f=g(i).files[0];recu(f);g(i).value=''});
+  const qs=()=>{const l={nom:g('vaqn').value.trim(),mt:num(g('vaqm').value),ech:''};if(!l.mt){g('vaqr').innerHTML='';return}const r=VALO.cherche(l,FAC(),G(),A(),PRIS());g('vaqr').innerHTML=r.P.length?r.P.map(p=>`<div class="vap"><span>${p.f.map(facH).join('<br>')}<small class="vawhy">${esc(l.nom?why(p):p.tot?'même montant':'montant lu sur la facture, total à vérifier')}</small></span></div>`).join(''):'<p class="vadt">Aucune facture de '+eur(l.mt)+'.</p>'};g('vaqm').oninput=g('vaqn').oninput=qs;
+  if(g('vamore'))g('vamore').onclick=()=>{valPage.more=n+15;valPage()};
+  M.querySelectorAll('[data-k]').forEach(c=>{const k=c.dataset.k,o=GS.inf[k],b=s=>c.querySelector(s);if(b('[data-vv]'))b('[data-vv]').onclick=()=>voir(o);
+    if(b('[data-vo]'))b('[data-vo]').onclick=()=>{D={id:k,txt:'',lu:1,L:(o.L||[]).map(l=>({nom:l.nom,mt:+l.mt,ech:l.ech,f:l.f}))};D.L.forEach(l=>{calc(l);if((l.f||[]).length){const j=l.P.findIndex(p=>p.f.map(x=>x[0]).join()===l.f.join());if(j>=0)l.p=j}});saisie();scrollTo(0,0)};
+    b('[data-vx]').onclick=()=>{if(!confirm('Supprimer ce relevé de l’appli ?'+(o.fic?' Le PDF déjà rangé sur le PC reste en place.':'')))return;if(o.img)for(let i=0;i<o.img.n;i++){const x='inf:img:'+o.img.id+':'+i;delete GS.img[x];idbDel(x);syDirty(x,1)}gsDel(k);syFlush();valPage()}});
+  if(g('vacfg'))g('vacfg').onclick=()=>{const d=g('vadir').value.trim().replace(/^"|"$/g,'');if(d&&!/^(z:\\|\\\\10\.0\.0\.205\\commun\\)/i.test(d)){toast('Le dossier doit être sur le disque commun (Z:\\…).');return}gsPut('inf:_valcfg',{...cfg(),dossier:d,grp:g('vagrp').value.trim()},1);syFlush();toast('Réglages enregistrés.');valPage()};
+  if(open){const c=M.querySelector('.vacard.on');if(c)setTimeout(()=>c.scrollIntoView({block:'center'}),60)}
+  if(D&&D.lu)saisie();valPage.sg=sig()}
+const sig=()=>FAC().length+'|'+REL().map(([k,o])=>k+o.m).join();
+window.valPage=valPage;
+setInterval(()=>{if(!D&&document.querySelector('.valp')&&!document.querySelector('.valp details[open]')&&valPage.sg!==sig())valPage()},5000);
+const todo=()=>REL().filter(([k,o])=>o.st!=='ok').length;
+setTimeout(()=>{const wrap=(n,f)=>{const o=window[n];if(typeof o==='function')window[n]=function(...a){const r=o.apply(this,a);try{f()}catch(e){console.warn('valoche',e)}return r}};
+  wrap('hubPage',()=>{const g=document.querySelector('#main .hgrid');if(!valOK()||!g||g.querySelector('.vatile'))return;const n=todo();g.insertAdjacentHTML('beforeend',`<button class="ht teal vatile" onclick="valPage()"><span class="htop"><i class="hti">${ic('euro')}</i>${n?`<b class="unb htb">${n}</b>`:''}</span><b class="htt">VALOCHE</b><small class="hts">Relevés de banque et factures</small></button>`)});
+  wrap('admPage',()=>{const m=document.querySelector('#main .calcmenu');if(!ISADM||!m||m.querySelector('#avalo'))return;const n=todo();m.insertAdjacentHTML('beforeend',`<button class="btn2 light" id="avalo"><b>VALOCHE${n?' · '+n+' en attente':''}</b><span>relevés de banque : retrouver la facture, réglages</span></button>`);m.querySelector('#avalo').onclick=()=>valPage()});
+  wrap('teamPage',()=>{document.querySelectorAll('#main [data-ucer]').forEach(b=>{const id=b.dataset.ucer,u=GS.usr[id];if(!u||b.parentNode.querySelector('[data-uval]'))return;b.insertAdjacentHTML('afterend',` <button class="fbtn" data-uval="${id}">${u.val?'✓ Onglet VALOCHE (retirer)':'Donner l’onglet VALOCHE'}</button>`);
+    b.parentNode.querySelector('[data-uval]').onclick=()=>{const u=GS.usr[id];u.val=u.val?0:1;gsPut(id,u,1);syFlush();toast(u.val?u.n+' a maintenant l’onglet VALOCHE.':'Onglet VALOCHE retiré à '+u.n+'.');teamPage()}})});
+  const og=window.openGoto;window.openGoto=function(h){if(String(h).split(':')[0]==='val')return valPage(String(h).slice(4)||undefined);return og.apply(this,arguments)}},0);
+if(typeof AGDEF!=='undefined'&&!AGDEF.some(a=>a.id==='valoche'))AGDEF.push({id:'valoche',nom:'VALOCHE',src:['VALOCHE (auto)'],role:'Relevés de banque',quand:'recherche immédiate dans l’appli · liste des factures mise à jour toutes les 30 min, de 7 h 15 à 19 h, du lundi au samedi',
+  fait:['Lit toutes les factures de FACTURES EN ATTENTES, celles d’ALFRED et celles ajoutées à la main, scans compris','Lit le relevé (photo, scan ou PDF) dans l’onglet VALOCHE et retrouve la facture par le montant, le nom et l’échéance','Gère les groupements (Atlas Concorde = Marca Corona, Supergres…) et un montant qui couvre plusieurs factures','Dans le doute, propose 3 factures au maximum','Relevé validé : PDF « relevé + copie de la facture » dans le dossier choisi, puis notification au profil','Ne déplace et ne modifie jamais une facture']});
 })();
 /* SUIVI:END */
 /* SUIVI:BEGIN Sélection : la page ne remonte plus quand on change la remise, une case, une ligne… (08/12/2026)
