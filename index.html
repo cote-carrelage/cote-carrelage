@@ -3256,6 +3256,17 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN devis en mode « code magasin seul » : les produits de mise en œuvre / outillage gardent leur nom (V410, V310…) (08/12/2026) */
 (function(){
 if(typeof selLine!=='function')return;const sl0=selLine;
@@ -3273,6 +3284,28 @@ window.poidsL=function(l){try{const r=l&&l.r,q=+(l.real||l.q)||0;if(!r||!q)retur
   const m=[r[2],r[1],r[4]].map(x=>String(x||'').match(/(\d+(?:[.,]\d+)?)\s*kg\b/i)).find(Boolean);if(m&&r[6]!=='m²')return q*parseFloat(m[1].replace(',','.'));}catch(e){}return null};
 window.poidsT=function(L){return (L||[]).reduce((a,l)=>a+(poidsL(l)||0),0)};
 if(typeof selText==='function'){const st0=selText;window.selText=function(c,mode){let t=st0(c,mode);try{const p=SELPRO;SELPRO=!!c.pro;const k=poidsT((c.items||[]).map(selLine));SELPRO=p;if(k>=1)t+='\nPoids total estimé : '+Math.round(k).toLocaleString('fr-FR')+' kg'}catch(e){}return t}}
+})();
+/* SUIVI:END */
+/* SUIVI:BEGIN factures manquantes (10/12/2026) : commandes reçues sans facture, liste envoyée par le PC (factures_manquantes.py, inf:_facm) ; inf:_facmok = commandes pour lesquelles aucune facture n'est attendue */
+(function(){
+const OKK='inf:_facmok',rec=()=>(GS.inf||{})['inf:_facm'],ok=()=>((GS.inf||{})[OKK]||{}).k||{};
+const LI=()=>((rec()||{}).L||[]).filter(x=>!ok()[x.k]),late=()=>{const t=iso(new Date());return LI().filter(x=>x.lim<=t)};
+const fd=d=>d?d.split('-').reverse().join('/'):'',days=d=>Math.round((new Date(iso(new Date())+'T12:00')-new Date(d+'T12:00'))/864e5);
+function facmPage(){if(!ISADM)return;try{navRec({n:'facmPage',a:[]})}catch(e){}setTab('adm');scrollTo(0,0);
+  const o=rec(),t=iso(new Date()),A=LI(),R=A.filter(x=>x.lim<=t),W=A.filter(x=>x.lim>t),X=Object.entries(ok()).sort((a,b)=>b[1].d-a[1].d).slice(0,20);
+  const c=(x,l)=>`<div class="mcard facmc"><b>${esc(x.u)}${x.c?' – '+esc(x.c):''}</b><p>${[x.n&&esc(x.n),x.m2&&String(x.m2).replace('.',',')+' m²',esc(x.p)].filter(Boolean).join(' · ')}</p><p>${l?`Reçue le ${fd(x.rec)}, il y a ${days(x.rec)} jours : facture pas arrivée.`:`Reçue le ${fd(x.rec)} · alerte le ${fd(x.lim)} si la facture n’est pas là.`}</p><div class="acts"><button type="button" class="btn2 light" data-fok="${esc(x.k)}">Pas de facture attendue</button></div></div>`;
+  document.getElementById('main').innerHTML=`<section class="rem-page plin sel facmp"><h1>Factures manquantes</h1><p class="muted">Commandes reçues depuis plus de 10 jours sans facture. CERAM DECOUPE facture en fin de mois : les 10 jours partent de la fin du mois.${o?' Vérifié par ALFRED, liste du '+new Date(o.d).toLocaleDateString('fr-FR')+'.':''}</p>
+  <h2 class="cur">En retard (${R.length})</h2>${R.length?R.map(x=>c(x,1)).join(''):`<p class="muted">${o?'Aucune facture en retard.':'Pas encore de données envoyées par le PC.'}</p>`}
+  ${W.length?`<h2 class="cur">Reçues, facture attendue (${W.length})</h2>${W.map(x=>c(x,0)).join('')}`:''}
+  ${X.length?`<details><summary>Retirées de la liste (${X.length})</summary>${X.map(([k,v])=>`<p>${esc(v.t||k)} <button type="button" class="fbtn" data-fre="${esc(k)}">Remettre</button></p>`).join('')}</details>`:''}
+  <div class="acts"><button class="btn2 light" onclick="admPage()">Revenir</button></div></section>`;
+  const put=f=>{const k={...ok()};f(k);gsPut(OKK,{k},1);syFlush();const y=scrollY;facmPage();scrollTo(0,y)};
+  document.querySelectorAll('[data-fok]').forEach(b=>b.onclick=()=>{const x=A.find(y=>y.k===b.dataset.fok);put(k=>{k[x.k]={d:Date.now(),t:[x.u,x.c,x.n].filter(Boolean).join(' – ')}});toast('Retirée de la liste, plus d’alerte pour cette commande.')});
+  document.querySelectorAll('[data-fre]').forEach(b=>b.onclick=()=>put(k=>{delete k[b.dataset.fre]}))}
+window.facmPage=facmPage;
+if(typeof AGDEF!=='undefined'){const a=AGDEF.find(a=>a.id==='alfred');if(a){if(a.src)a.src.push('ALFRED (auto)');if(a.fait)a.fait.push('Commande reçue depuis 10 jours sans facture : notification, puis un rappel par semaine (Admin > Factures manquantes)')}}
+setTimeout(()=>{const ap=window.admPage;window.admPage=function(){const r=ap.apply(this,arguments),m=document.querySelector('#main .calcmenu');if(ISADM&&m&&!m.querySelector('#afacm')){const n=late().length;m.insertAdjacentHTML('beforeend',`<button class="btn2 light" id="afacm"><b>Factures manquantes${n?' · '+n+' en retard':''}</b><span>commandes reçues depuis plus de 10 jours sans facture</span></button>`);m.querySelector('#afacm').onclick=()=>facmPage()}return r};
+  const og=window.openGoto;window.openGoto=function(h){if(String(h).split(':')[0]==='facm')return facmPage();return og.apply(this,arguments)}},0);
 })();
 /* SUIVI:END */
 /* SUIVI:BEGIN boutons Page précédente / Page suivante, comme un navigateur (08/12/2026) */
@@ -3300,7 +3333,7 @@ const hashOf=u=>{try{const h=new URL(u||'./',location.href).hash.slice(1);try{re
 function remOf(x){const T=x.title||'';let b=null;for(const [id,m] of msgs()){if(m.k!=='rem'&&m.k!=='req')continue;if(m.d>x.t+12e4||m.d<x.t-2592e5)continue;
   if((m.type&&(T===m.type||(m.prod&&T===m.type+' : '+m.prod)))||(m.prod&&T===m.prod)||(m.from&&T.endsWith('– '+m.from)&&(x.body||'').includes((m.txt||'').slice(0,40)))){if(!b||m.d>b[1].d)b=[id,m]}}return b}
 const full=x=>{const r=ISADM&&hashOf(x.url)==='adm'?remOf(x):null;return r&&r[1].txt&&r[1].txt.length>(x.body||'').length?r[1].txt:(x.body||'')};
-const LB={adm:'Admin',msg:'Messages',chat:'Messagerie',cal:'Agenda',trp:'Planning transport',val:'VALOCHE',ceram:'CERAM DECOUPE',sel:'Sélections',rel:'Relances'};
+const LB={adm:'Admin',msg:'Messages',chat:'Messagerie',cal:'Agenda',trp:'Planning transport',val:'VALOCHE',ceram:'CERAM DECOUPE',sel:'Sélections',rel:'Relances',facm:'Factures manquantes'};
 const lab=x=>LB[hashOf(x.url).split(':')[0]]||'';
 const when=d=>new Date(d).toLocaleString('fr-FR',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 let touch=0;['pointerdown','keydown'].forEach(e=>document.addEventListener(e,()=>{touch=Date.now()},true));
