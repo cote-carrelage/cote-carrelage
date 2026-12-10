@@ -1322,5 +1322,996 @@
 "Durstone|XTRA TILE – DURSLAB": {
 "cat": "https://www.durstone.es/wp-content/uploads/DURSLAB-DURSTONE-2026-mail.pdf",
 "page": "https://www.durstone.es/catalogos/"
+},
+"Imola|AURA": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTIzMjEsInB1ciI6ImJsb2JfaWQifX0=--5fc12f7f0588937bc2dc13c647703e10c6a59bfe/DP%20AURA.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTQxMzMsInB1ciI6ImJsb2JfaWQifX0=--99da0f6dc8e7b79a8cc6aa408bfb9d45655315f6/aura-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/aura"
+},
+"Imola|AZUMA": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTM3MCwicHVyIjoiYmxvYl9pZCJ9fQ==--c7eb4c91e21e169b68d2965122d314c8278898cb/DP%20AZUMA.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzE4OCwicHVyIjoiYmxvYl9pZCJ9fQ==--f87897e8d5ef2a9110d79c95a25e8862e0fd75eb/azuma-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/azuma"
+},
+"Imola|AZUMA ROCK": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTQyNiwicHVyIjoiYmxvYl9pZCJ9fQ==--7a94cb4f1c0fc21698259da5d886ee76b00dd327/DP%20AZUMA%20ROCK.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzI1NSwicHVyIjoiYmxvYl9pZCJ9fQ==--71141359203091f11b021fba06f7edf15c73f222/azuma-rock-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/azuma-rock"
+},
+"Imola|AZUMA UP": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTQwMiwicHVyIjoiYmxvYl9pZCJ9fQ==--800677be4a9a8b316c2d31f376b66d431f63045a/DP%20AZUMA%20UP.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzIzMiwicHVyIjoiYmxvYl9pZCJ9fQ==--8852510b56f6216191a617354b8f58b48ac69345/azuma-up-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/azuma-up"
+},
+"Imola|Azuma Up": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTQwMiwicHVyIjoiYmxvYl9pZCJ9fQ==--800677be4a9a8b316c2d31f376b66d431f63045a/DP%20AZUMA%20UP.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzIzMiwicHVyIjoiYmxvYl9pZCJ9fQ==--8852510b56f6216191a617354b8f58b48ac69345/azuma-up-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/azuma-up"
+},
+"Imola|BLOX": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTM4NiwicHVyIjoiYmxvYl9pZCJ9fQ==--d46cee3e1e252aa613388f08fdf19f6f76d5a018/DP%20BLOX.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzIxMiwicHVyIjoiYmxvYl9pZCJ9fQ==--71f730fd3e47d13b78b9cb09c0499c3c2620f380/blox-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/blox"
+},
+"Imola|BLUE SAVOY": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTM3NCwicHVyIjoiYmxvYl9pZCJ9fQ==--e2a810839298eba98d18eca4d1def052af41e937/DP%20BLUE%20SAVOY.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzE5NCwicHVyIjoiYmxvYl9pZCJ9fQ==--4e6e90c952ea65925a5da50229d07df6bacfb258/blue-savoy-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/blue-savoy"
+},
+"Imola|CLOSER": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTQzOCwicHVyIjoiYmxvYl9pZCJ9fQ==--cefe0abb33705918e098951088baad76e5455f96/DP%20CLOSER.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzI2MSwicHVyIjoiYmxvYl9pZCJ9fQ==--78cfc09d30abaf1878e9aaa4d36faa1781fdc8d8/closer-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/closer"
+},
+"Imola|CREATIVE CONCRETE": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTM1NCwicHVyIjoiYmxvYl9pZCJ9fQ==--1b8c2c8e5ee7c6752f0e62fc043defe6b6292035/DP%20CREATIVE%20CONCRETE.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzE3NSwicHVyIjoiYmxvYl9pZCJ9fQ==--611351d3207dd0bc760e8b58f73e69a681daeea0/creative-concrete-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/creative-concrete"
+},
+"Imola|CREW BITTER": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTQxNCwicHVyIjoiYmxvYl9pZCJ9fQ==--e7ccd6577b16c18087b626e859198f27ff08d525/DP%20CREW%20BITTER.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzI0OSwicHVyIjoiYmxvYl9pZCJ9fQ==--ffdc6cbee2794e311f646376e757f96b0ee3a0e8/crew-bitter-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/crew-bitter"
+},
+"Imola|CREW HONEY": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTQyMiwicHVyIjoiYmxvYl9pZCJ9fQ==--58ad84eb100570f22427cf90115079cb762ba574/DP%20CREW%20HONEY.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzI1MywicHVyIjoiYmxvYl9pZCJ9fQ==--13cb7db5d218a47ddea7d06d4d67eadbb8a6c2b4/crew-honey-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/crew-honey"
+},
+"Imola|CREW UMAMI": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTQxOCwicHVyIjoiYmxvYl9pZCJ9fQ==--0b3e1e93e1553d9f2b97500a29bc48346b322b0f/DP%20CREW%20UMAMI.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzI1MSwicHVyIjoiYmxvYl9pZCJ9fQ==--783a193e59e3f275c6efab5a55080187094597a1/crew-umami-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/crew-umami"
+},
+"Imola|CROMIA": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTQ0MiwicHVyIjoiYmxvYl9pZCJ9fQ==--e68c7c304a2964bdc363fd2b58238633da10a94f/DP%20CROMIA.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzI2MywicHVyIjoiYmxvYl9pZCJ9fQ==--6c4cf17ab7df3752da51c01978dd3aa25cf15b2e/cromia-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/cromia"
+},
+"Imola|ELIXIR": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTQxMCwicHVyIjoiYmxvYl9pZCJ9fQ==--bad0ebde037df506d9a54b94ad51c26ede2897c6/DP%20ELIXIR.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzI0NCwicHVyIjoiYmxvYl9pZCJ9fQ==--133cdfaa7e702339830c314ede6d085b1a458785/elixir-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/elixir"
+},
+"Imola|FORMA": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTQzNCwicHVyIjoiYmxvYl9pZCJ9fQ==--a8ef2271b052cef62e2f319c9b15d8572def076f/DP%20FORMA.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzI1OSwicHVyIjoiYmxvYl9pZCJ9fQ==--b3bac00e90aa21c7ea30802aaa05ec2e1162e5be/forma-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/forma"
+},
+"Imola|KUNI": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTM1OCwicHVyIjoiYmxvYl9pZCJ9fQ==--3ce056c0c4f9a7e30acbfa2d8427cd05a24fc3e0/DP%20KUNI.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzE3NywicHVyIjoiYmxvYl9pZCJ9fQ==--f21e6eb66616feba712d4d4915c78ae817972caa/kuni-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/kuni"
+},
+"Imola|LIME-ROCK": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTQ0NiwicHVyIjoiYmxvYl9pZCJ9fQ==--6063e844dd3dc3c0728ccfef303c047cf50f02e7/DP%20LIME-ROCK.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzI2NSwicHVyIjoiYmxvYl9pZCJ9fQ==--a9712c4b09d85e434616397299a2b0ee61f09884/lime-rock-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/lime-rock"
+},
+"Imola|MOTHER": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTQzMCwicHVyIjoiYmxvYl9pZCJ9fQ==--246b9c0a99bbb75d2ff2e5ddd01f7acd5fc65bfa/DP%20MOTHER.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzI1NywicHVyIjoiYmxvYl9pZCJ9fQ==--ac77ee0d80b601ea08c879e45eea565b8589ada5/mother-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/mother"
+},
+"Imola|MUSE": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTQ1MCwicHVyIjoiYmxvYl9pZCJ9fQ==--a246799abd668dfa17eb45fd08599e1d693d2352/DP%20MUSE.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzI2OCwicHVyIjoiYmxvYl9pZCJ9fQ==--83e12e2a48187a119208514bc55599791fc8c8fa/muse-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/muse"
+},
+"Imola|NUDE": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTIzMjksInB1ciI6ImJsb2JfaWQifX0=--8fa58b03efd57ac42bf07586174a520dd66a2d90/DP%20NUDE.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTQxMzcsInB1ciI6ImJsb2JfaWQifX0=--6007ac7b2a3acfd72ac07453aae7046954c4b26e/nude-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/nude"
+},
+"Imola|RADICI": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTIzMjUsInB1ciI6ImJsb2JfaWQifX0=--f0e873a5863751edebc4812bbc551e5703fef575/DP%20RADICI.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTQxMzUsInB1ciI6ImJsb2JfaWQifX0=--24a737ead5ea8d8769a66167610fa0fad0152ce5/radici-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/radici"
+},
+"Imola|RETINA": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTM5OCwicHVyIjoiYmxvYl9pZCJ9fQ==--6eee1f4fdeb5f1673666d22ee08f8619dc28afec/DP%20RETINA.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzIyNiwicHVyIjoiYmxvYl9pZCJ9fQ==--66b9ef4c6271ad093d8a3f110761e2fb14619f71/retina-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/retina"
+},
+"Imola|SEMI_RE": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTIzMzcsInB1ciI6ImJsb2JfaWQifX0=--87a5f30a1bcdd864edda511422954fc5516a34ab/DP%20SEMI_RE.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTQxNDEsInB1ciI6ImJsb2JfaWQifX0=--a053105a9881d86eee11cfc320b11b2b63d04ad2/semi_re-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/semi_re"
+},
+"Imola|STONCRETE": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTM4MiwicHVyIjoiYmxvYl9pZCJ9fQ==--03368b31608b0678fe0ac517bb85ccc7906d832b/DP%20STONCRETE.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzIwNiwicHVyIjoiYmxvYl9pZCJ9fQ==--7434ada295db1789681d9c81e29eabf63316fdbd/stoncrete-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/stoncrete"
+},
+"Imola|TAO": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTIzMzMsInB1ciI6ImJsb2JfaWQifX0=--91ae9155fffa21fcc84d86384899ad0dca8e3787/DP%20TAO.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTQxMzksInB1ciI6ImJsb2JfaWQifX0=--fb01608d6cf588c8e7e56b6835e8a0a469dca0cf/tao-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/tao"
+},
+"Imola|THE ROCK": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTM5NCwicHVyIjoiYmxvYl9pZCJ9fQ==--7de668b81e4d087f5967e58f6d37f40baa42268c/DP%20THE%20ROCK.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzIyMywicHVyIjoiYmxvYl9pZCJ9fQ==--a90a3bdd143351aaa1e50718a0687c31c815679c/the-rock-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/the-rock"
+},
+"Imola|THE ROOM": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTM3OCwicHVyIjoiYmxvYl9pZCJ9fQ==--0b3b5e26cc40ed096eb6bd4ce23c3109b38f24ee/DP%20THE%20ROOM.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzIwMywicHVyIjoiYmxvYl9pZCJ9fQ==--8b3adab485b4422ae94efec2266b8eeb36257f8b/the-room-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/the-room"
+},
+"Imola|TRAIL": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTM5MCwicHVyIjoiYmxvYl9pZCJ9fQ==--3985fb6b069be90e028dd25c998bb577d8c77a0c/DP%20TRAIL.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzIxOCwicHVyIjoiYmxvYl9pZCJ9fQ==--ea8d0f5d5726017cd516d079fc29e57235c8e670/trail-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/trail"
+},
+"Imola|TUBE": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTM2NiwicHVyIjoiYmxvYl9pZCJ9fQ==--cf0a0c3a376c11b03a9129346b3f27e6799b2385/DP%20TUBE.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzE4MiwicHVyIjoiYmxvYl9pZCJ9fQ==--1e4f75eb0af5f2e8552b7ccb563e23aa83a955cb/tube-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/tube"
+},
+"Imola|VIBES": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTQwNiwicHVyIjoiYmxvYl9pZCJ9fQ==--d625aca3fba5d223b509e38705f48576a53e58b5/DP%20VIBES.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzIzOCwicHVyIjoiYmxvYl9pZCJ9fQ==--6a772fd031136794e14aba66556a5e063489656a/vibes-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/vibes"
+},
+"Imola|X-ROCK": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTM2MiwicHVyIjoiYmxvYl9pZCJ9fQ==--49d0125a7623fe90a429b01367eb6c22c4b65056/DP%20X-ROCK.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzE3OSwicHVyIjoiYmxvYl9pZCJ9fQ==--6a9c7654ba38449435be9b2611fbafac47388699/x-rock-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/x-rock"
+},
+"La Fabbrica - AVA|ABSOLUTE": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/06/LF_AVA_Absolute_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/06/LF_AVA_Absolute_catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/06/absolute_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/absolute/"
+},
+"La Fabbrica - AVA|AESTHETICA": {
+"ft": [
+[
+"Catalogue Hegel",
+"https://www.lafabbrica.it/wp-content/uploads/2023/06/LF_AVA_Aesthetica-Hegel_catalog-1.pdf"
+],
+[
+"Fiche technique Hegel",
+"https://www.lafabbrica.it/wp-content/uploads/2023/06/LF_AVA_Aesthetica-Hegel_Technical-features_2025.pdf"
+],
+[
+"Catalogue Wilde",
+"https://www.lafabbrica.it/wp-content/uploads/2023/06/LF_AVA_Aesthetica-Wilde_catalog-1.pdf"
+],
+[
+"Fiche technique Wilde",
+"https://www.lafabbrica.it/wp-content/uploads/2023/06/LF_AVA_Aesthetica-Wilde_Technical-features_2025.pdf"
+]
+],
+"page": "https://www.lafabbrica.it/collections/aesthetica-hegel/"
+},
+"La Fabbrica - AVA|AMAZON": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Amazon_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Amazon_Catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/05/amazon_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/amazon/"
+},
+"La Fabbrica - AVA|AVORIO SEGESTA": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2024/11/LF_AVA_Avorio-Segesta_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2024/11/LF_AVA_Avorio-Segesta_Catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2024/11/Segesta_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/avorio-segesta/"
+},
+"La Fabbrica - AVA|BIANCO IMPERIALE": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2024/11/LF_AVA_Bianco-Imperiale_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2024/11/LF_AVA_Bianco-Imperiale_Catalog-1.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2024/11/Bianco-Imperiale_feat-1.jpg",
+"page": "https://www.lafabbrica.it/collections/bianco-imperiale/"
+},
+"La Fabbrica - AVA|BLACK GOLD": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2024/11/LF_AVA_Black-Gold_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2024/11/LF_AVA_Black-Gold_Catalog-2.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2024/11/Black-Gold_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/black-gold/"
+},
+"La Fabbrica - AVA|BLUE EVOLUTION": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Blue-Evolution_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Blue-Evolution_catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/05/blue-evolution_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/blue-evolution/"
+},
+"La Fabbrica - AVA|BOLGHERI STONE": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/09/LF_AVA_Bolgheri-Stone_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/09/LF_AVA_Bolgheri-Stone_Catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/05/bolgheri-stone_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/bolgheri-stone/"
+},
+"La Fabbrica - AVA|BRECCIA ARGENTUM": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/06/LF_AVA_Breccia-Argentum_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/06/LF_AVA_Breccia-Argentum_catalog-1.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/06/breccia-argentum_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/breccia-argentum/"
+},
+"La Fabbrica - AVA|BRECCIA CAPRAIA": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2024/11/LF_AVA_Breccia-Capraia_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2024/11/LF_AVA_Breccia-Capraia_Catalog-2.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2024/11/BRECCIA-CAPRAIA_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/breccia-capraia/"
+},
+"La Fabbrica - AVA|BRECCIA SICILIA": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2024/11/LF_AVA_Breccia-Sicilia_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2024/11/LF_AVA_Breccia-Sicilia_Catalog-2.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2024/11/Breccia-sicilia_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/breccia-sicilia/"
+},
+"La Fabbrica - AVA|BRONZE AMANI": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/06/LF_AVA_Bronze-Amani_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/06/LF_AVA_Bronze-Amani_catalog-4.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/06/bronze-amani_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/bronze-amani/"
+},
+"La Fabbrica - AVA|CA' FOSCARI": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Ca-Foscari_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Ca-Foscari_catalog-1.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/05/ca-foscari_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/ca-foscari/"
+},
+"La Fabbrica - AVA|CALACATTA ORO": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/06/LF_AVA_Calacatta-Oro_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/06/LF_AVA_Calacatta-Oro_catalog-1.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/06/calacatta-oro_feat-1.jpg",
+"page": "https://www.lafabbrica.it/collections/calacatta-oro/"
+},
+"La Fabbrica - AVA|CHIANCA": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_La-Chianca_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Chianca_Catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/05/chianca_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/chianca/"
+},
+"La Fabbrica - AVA|DEEP STONE": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2024/09/LF_AVA_Deep-Stone-Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2024/09/LF_AVA_Deep-Stone_Catalog-2.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2024/09/deepstone_feat-1.jpg",
+"page": "https://www.lafabbrica.it/collections/deep-stone/"
+},
+"La Fabbrica - AVA|GEMSTONE": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Gemstone_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Gemstone_catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/05/gemstone_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/gemstone/"
+},
+"La Fabbrica - AVA|GRANITI COLLECTION": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2025/11/LF-AVA_Graniti_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2025/11/LF_AVA_Graniti_Preview-Catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2025/11/graniti_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/graniti/"
+},
+"La Fabbrica - AVA|GREEN SKY": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2024/11/LF_AVA_Green-Sky_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2024/11/LF_AVA_Green-Sky_Catalog-1.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2024/11/green-sky_feat-1.jpg",
+"page": "https://www.lafabbrica.it/collections/green-sky/"
+},
+"La Fabbrica - AVA|GREEN SUNSET": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2024/01/LF_AVA_Green-Sunset_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2025/05/LF_AVA_Green-Sunset_catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2025/05/green-sunset_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/green-sunset/"
+},
+"La Fabbrica - AVA|GROOVES": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2024/09/LF_AVA_Grooves_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2024/09/LF_AVA_Grooves_Catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2024/09/feat.jpg",
+"page": "https://www.lafabbrica.it/collections/grooves/"
+},
+"La Fabbrica - AVA|HONEYWOOD": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/09/LF_AVA_Honey-Wood_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/09/LF_AVA_Honey-Wood_Catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/05/honey-wood_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/honey-wood/"
+},
+"La Fabbrica - AVA|HURBAN": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Hurban_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Hurban_catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/05/hurban_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/hurban/"
+},
+"La Fabbrica - AVA|I QUARZI": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_I-Quarzi_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_I-Quarzi_catalog-1.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/05/i-quarzi_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/i-quarzi/"
+},
+"La Fabbrica - AVA|IL CERRETO": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Il-Cerreto_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Il-Cerreto_catalog-1.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/05/il-cerreto_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/il-cerreto/"
+},
+"La Fabbrica - AVA|IMAGINE": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Imagine_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Imagine_catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/05/imagine_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/imagine/"
+},
+"La Fabbrica - AVA|KIST": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2024/11/LF_AVA_Kist_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2024/11/LF_AVA_Kist_Catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2024/11/kist_feat-1.jpg",
+"page": "https://www.lafabbrica.it/collections/kist/"
+},
+"La Fabbrica - AVA|KIST LUX": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2024/11/LF_AVA_Kist-Lux_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2024/11/LF_AVA_Kist-Lux_Catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2024/11/kist-lux_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/kist-lux/"
+},
+"La Fabbrica - AVA|LE MALTE": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/09/LF_AVA_Le-Malte_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2024/01/LF_AVA_Le-Malte_Catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/09/le-malte_FEAT.jpg",
+"page": "https://www.lafabbrica.it/collections/le-malte/"
+},
+"La Fabbrica - AVA|MACCHIA ANTICA": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/06/LF_AVA_Macchia-Antica_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/06/LF_AVA_Macchia-Antica_catalog-1.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/06/macchia-antica_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/macchia-antica/"
+},
+"La Fabbrica - AVA|MOON CREAM": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2025/11/LF-AVA_Moon-Cream_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2025/11/LF-AVA_Moon-Cream_Catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2025/11/Moon-Cream_faet.jpg",
+"page": "https://www.lafabbrica.it/collections/moon-cream/"
+},
+"La Fabbrica - AVA|NOBLE STONE": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/09/LF_AVA_Noble-Stone_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/09/LF_AVA_Noble-Stone_Catalog_Nov_2026.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/09/noble-stone_FEAT.jpg",
+"page": "https://www.lafabbrica.it/collections/noble-stone/"
+},
+"La Fabbrica - AVA|ONICE IRIDE": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Onice-Iride_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Onice-Iride_catalog-1.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/05/onice-iride_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/onice-iride/"
+},
+"La Fabbrica - AVA|PIERRES DES CHATEAUX": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Pierres-des-Chateux_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Pierres-des-Chateaux_catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/05/pierres-des-chateaux_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/pierres-des-chateaux/"
+},
+"La Fabbrica - AVA|SAHARA NOIR": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Sahara-Noir_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Sahara-Noir_catalog-1.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/05/sahara-noir_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/sahara-noir/"
+},
+"La Fabbrica - AVA|SKYLINE": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Skyline_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Skyline_catalog-1.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/05/skyline_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/skyline/"
+},
+"La Fabbrica - AVA|SMALL": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/05/LF_AVA_Small_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2024/01/LF_AVA_Small_catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/05/small_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/small/"
+},
+"La Fabbrica - AVA|STATUARIO": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/06/LF_AVA_Statuario_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/06/LF_AVA_Statuario_catalog-1.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/06/statuario_feat-1.jpg",
+"page": "https://www.lafabbrica.it/collections/statuario/"
+},
+"La Fabbrica - AVA|STATUARIO REALE": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/09/LF_AVA_Statuario-Reale_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/09/LF_AVA_Statuario-Reale_catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/06/statuario-reale_feat-1.jpg",
+"page": "https://www.lafabbrica.it/collections/statuario-reale/"
+},
+"La Fabbrica - AVA|UP": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2023/09/LF_AVA_Up_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2023/09/LF_AVA_UP_catalog.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2023/05/up_feat.jpg",
+"page": "https://www.lafabbrica.it/collections/up/"
+},
+"La Fabbrica - AVA|VELARIS": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2025/02/LF_AVA_Velaris_Technical-features_2025.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2025/02/LF_AVA_Velaris_Web_Catalog-1.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2025/02/Velaris_on-feat.jpg",
+"page": "https://www.lafabbrica.it/collections/velaris/"
+},
+"La Fabbrica - AVA|VENEZIA": {
+"ft": [
+[
+"Fiche technique",
+"https://www.lafabbrica.it/wp-content/uploads/2025/11/LF-AVA_Venezia_Technical-features.pdf"
+]
+],
+"cat": "https://www.lafabbrica.it/wp-content/uploads/2025/11/LF_AVA_Venezia_Catalog_.pdf",
+"img": "https://lafabbrica-static.devhoop.com/wp-content/uploads/2025/11/Venezia_main.jpg",
+"page": "https://www.lafabbrica.it/collections/venezia/"
+},
+"La Faenza|AESTHETICA": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20AESTHETICA.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/aesthetica/"
+},
+"La Faenza|BIANCO": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20BIANCO.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/bianco/"
+},
+"La Faenza|BLANCO": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20BLANCO.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/blanco/"
+},
+"La Faenza|COCOON - FAVENTIA": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20COCOON.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/cocoon/"
+},
+"La Faenza|COCOON - TRAVERTINO": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20COCOON.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/cocoon/"
+},
+"La Faenza|COTTOFAENZA": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20COTTOFAENZA.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/cottofaenza/"
+},
+"La Faenza|COUTURE - LOIRA": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20COUTURE.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/couture/"
+},
+"La Faenza|COUTURE - ZEUS": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20COUTURE.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/couture/"
+},
+"La Faenza|CREA-LA": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20CREA-LA.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/crea-la/"
+},
+"La Faenza|DAMA": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20DAMA.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/dama/"
+},
+"La Faenza|GEA": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20GEA.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/gea/"
+},
+"La Faenza|LASTRA": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20LASTRA.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/lastra/"
+},
+"La Faenza|MAXXI": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20MAXXI.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/maxxi/"
+},
+"La Faenza|ORO": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20ORO.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/oro/"
+},
+"La Faenza|PARTY - ALGARVE": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20PARTY.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/party/"
+},
+"La Faenza|PARTY - MAJO": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20PARTY.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/party/"
+},
+"La Faenza|TREX3": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20TREX3.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/trex3/"
+},
+"La Faenza|VIS": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20VIS.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/vis/"
+},
+"La Faenza|YAKISUGI": {
+"cat": "https://files.lafaenzaceramica.com/collections/faenza_produzione/collection_items_file_depliant/DP%20YAKISUGI.pdf",
+"page": "https://lafaenzaceramica.com/fr/collections/yakisugi/"
+},
+"Leonardo (Imola)|ARTWORK": {
+"cat": "https://files.leonardoceramica.com/collections/leonardo_produzione/collection_items_file_depliant/DP%20ARTWORK.pdf",
+"page": "https://leonardoceramica.com/fr/collections/artwork/"
+},
+"Leonardo (Imola)|ASHIMA": {
+"cat": "https://files.leonardoceramica.com/collections/leonardo_produzione/collection_items_file_depliant/DP%20ASHIMA.pdf",
+"page": "https://leonardoceramica.com/fr/collections/ashima/"
+},
+"Leonardo (Imola)|ATTITUDE": {
+"cat": "https://files.leonardoceramica.com/collections/leonardo_produzione/collection_items_file_depliant/DP%20ATTITUDE.pdf",
+"page": "https://leonardoceramica.com/fr/collections/attitude/"
+},
+"Leonardo (Imola)|CODE": {
+"cat": "https://files.leonardoceramica.com/collections/leonardo_produzione/collection_items_file_depliant/DP%20CODE.pdf",
+"page": "https://leonardoceramica.com/fr/collections/code/"
+},
+"Leonardo (Imola)|CRUSH": {
+"cat": "https://files.leonardoceramica.com/collections/leonardo_produzione/collection_items_file_depliant/DP%20CRUSH.pdf",
+"page": "https://leonardoceramica.com/fr/collections/crush/"
+},
+"Leonardo (Imola)|ENDLESS": {
+"cat": "https://files.leonardoceramica.com/collections/leonardo_produzione/collection_items_file_depliant/DP%20ENDLESS.pdf",
+"page": "https://leonardoceramica.com/fr/collections/endless/"
+},
+"Leonardo (Imola)|ICON": {
+"cat": "https://files.leonardoceramica.com/collections/leonardo_produzione/collection_items_file_depliant/DP%20ICON.pdf",
+"page": "https://leonardoceramica.com/fr/collections/icon/"
+},
+"Leonardo (Imola)|MICRON 2.0": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTM1MCwicHVyIjoiYmxvYl9pZCJ9fQ==--1aa9f61db79fa3af0627c0b563a85c926f5ae397/DP%20MICRON%202.0.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzE3MywicHVyIjoiYmxvYl9pZCJ9fQ==--d5c5ea25c943bda8c6b6562625a0b2946c99d109/micron-2-0-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/micron-2-0"
+},
+"Leonardo (Imola)|MOON": {
+"cat": "https://files.leonardoceramica.com/collections/leonardo_produzione/collection_items_file_depliant/DP%20MOON.pdf",
+"page": "https://leonardoceramica.com/fr/collections/moon/"
+},
+"Leonardo (Imola)|MORGANA": {
+"cat": "https://files.leonardoceramica.com/collections/leonardo_produzione/collection_items_file_depliant/DP%20MORGANA.pdf",
+"page": "https://leonardoceramica.com/fr/collections/morgana/"
+},
+"Leonardo (Imola)|MOTIF": {
+"cat": "https://files.leonardoceramica.com/collections/leonardo_produzione/collection_items_file_depliant/DP%20MOTIF.pdf",
+"page": "https://leonardoceramica.com/fr/collections/motif/"
+},
+"Leonardo (Imola)|MYCRO": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTQ1NCwicHVyIjoiYmxvYl9pZCJ9fQ==--1dd3c7472d4ee1b01fb7011cd750b24ab0bcff59/DP%20MYCRO.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzI3MywicHVyIjoiYmxvYl9pZCJ9fQ==--e21ba24eb54abc7c21b1e0ca804b0603b59a0f6d/mycro-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/mycro"
+},
+"Leonardo (Imola)|OVERCOME": {
+"cat": "https://files.leonardoceramica.com/collections/leonardo_produzione/collection_items_file_depliant/DP%20OVERCOME.pdf",
+"page": "https://leonardoceramica.com/fr/collections/overcome/"
+},
+"Leonardo (Imola)|OXYD": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTQ2MiwicHVyIjoiYmxvYl9pZCJ9fQ==--6b479f1d3b688562454badf78ab3e08dbcbfee20/DP%20OXYD.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzI3NywicHVyIjoiYmxvYl9pZCJ9fQ==--990a7532748d3f189a6d18b43b98c979d24b767f/oxyd-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/oxyd"
+},
+"Leonardo (Imola)|PARALLELO": {
+"cat": "https://files.leonardoceramica.com/collections/leonardo_produzione/collection_items_file_depliant/DP%2065%20PARALLELO.pdf",
+"page": "https://leonardoceramica.com/fr/collections/65-parallelo/"
+},
+"Leonardo (Imola)|REPLAY": {
+"cat": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTQ1OCwicHVyIjoiYmxvYl9pZCJ9fQ==--403cb00fb45488da394cfd3bdb486ea5c1d1acf9/DP%20REPLAY.pdf",
+"img": "https://admin2.imolaceramica.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzI3NSwicHVyIjoiYmxvYl9pZCJ9fQ==--3fae7aa7002b1765529aff16c4e57d140e505d07/replay-social.jpg?disposition=inline",
+"page": "https://imolaceramica.com/en/collections/replay"
+},
+"Keope|ARKÈ": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/5fjfin1v/scheda_tecnica_2026_arke.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/n4eir1sp/keope_arke_042024.pdf",
+"page": "https://www.keope.com/collezioni/arke-gres-effetto-quarzite-pietra-per-ambienti-residenziali-e-commerciali"
+},
+"Keope|BRYSTONE": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/fxzm2joz/scheda_tecnica_2026_brystone.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/plbfacd1/keope-brystone-09-2021.pdf",
+"page": "https://www.keope.com/collezioni/gres-porcellanato-effetto-pietra-calcarea-brystone"
+},
+"Keope|CHORUS": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/txqphie0/scheda_tecnica_2026_chorus.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/y31d3iue/catalogo-generale-2026_chorus.pdf",
+"page": "https://www.keope.com/collezioni/piastrelle-effetto-pietra-gres-chorus"
+},
+"Keope|DISTRICT": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/tduksied/scheda_tecnica_2026_district.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/3o2ea1o2/catalogo-generale-2026_district.pdf",
+"page": "https://www.keope.com/collezioni/piastrelle-effetto-cemento-urbano-district"
+},
+"Keope|DOLMIX": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/d2yhb1n3/scheda_tecnica_2026_dolmix_072026.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/b1dpdjgz/catalogo-generale-2026_dolmix.pdf",
+"page": "https://www.keope.com/collezioni/gres-decorativo-effetto-pietra-dolmix"
+},
+"Keope|EVOKE": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/lq5ephm0/scheda_tecnica_2026_evoke.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/3x5bckg1/catalogo-generale-2026_evoke.pdf",
+"page": "https://www.keope.com/collezioni/piastrelle-effetto-legno-gres-evoke"
+},
+"Keope|GEO": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/lxyfypbd/scheda_tecnica_2026_geo_072026.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/15mdjxx2/catalogo-generale-2026_geo.pdf",
+"page": "https://www.keope.com/collezioni/gres-effetto-terra-cruda-geo"
+},
+"Keope|GRACE": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/5hllbt0c/scheda_tecnica_2026_grace.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/onffkykj/keope_grace_2026_05.pdf",
+"page": "https://www.keope.com/collezioni/gres-porcellanato-effetto-pietra-limestone-grace"
+},
+"Keope|HERITAGE": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/gtljnd3z/scheda_tecnica_2026_heritage.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/3cwacz5y/catalogo-generale-2026_heritage.pdf",
+"page": "https://www.keope.com/collezioni/piastrelle-effetto-pietra-di-portland-heritage"
+},
+"Keope|JOURNEY": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/mhmcbnme/scheda_tecnica_2026_journey.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/1syhq45h/catalogo-generale-2026_journey.pdf",
+"page": "https://www.keope.com/collezioni/journey-gres-porcellanato-effetto-legno-decorato"
+},
+"Keope|LAVICA": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/awrlj3gx/scheda_tecnica_2026_lavica.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/izefw4l4/keope_lavica_2025_07.pdf",
+"page": "https://www.keope.com/collezioni/gres-porcellanato-effetto-pietra-lavica"
+},
+"Keope|MIDLAKE": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/sdqiqj35/scheda_tecnica_2026_midlake.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/zgqplmef/catalogo-generale-2026_midlake.pdf",
+"page": "https://www.keope.com/collezioni/gres-porcellanato-effetto-pietra-outdoor-midlake"
+},
+"Keope|MOOV": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/rtnjkjbc/scheda_tecnica_2026_moov_072026.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/uf1dsred/catalogo-generale-2026_moov.pdf",
+"page": "https://www.keope.com/collezioni/gres-porcellanato-tipo-cemento-moov"
+},
+"Keope|MOOV UP": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/b1ziidz2/scheda_tecnica_2026_moov-up.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/t1hob2y3/keope_moovup_092025.pdf",
+"page": "https://www.keope.com/collezioni/moov-up-gres-porcellanato-effetto-microcemento"
+},
+"Keope|OMNIA": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/uzvhcfjd/scheda_tecnica_2026_omnia.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/jpepp00r/catalogo-generale-2026_omnia.pdf",
+"page": "https://www.keope.com/collezioni/gres-effetto-pietra-da-interno-omnia"
+},
+"Keope|PERCORSI EXTRA": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/txhalyd2/scheda_tecnica_2026_percorsi-extra.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/iztfkv5r/catalogo-generale-2026_percorsi-extra.pdf",
+"page": "https://www.keope.com/collezioni/gres-porcellanato-effetto-pietra-interni-esterni-in-out-extra"
+},
+"Keope|PERCORSI FRAME": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/vabber42/scheda_tecnica_2026_percorsi-frame.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/4f5dhhni/catalogo-generale-2026_percorsi-frame.pdf",
+"page": "https://www.keope.com/collezioni/piastrelle-gres-effetto-pietra-strutturato-percorsi-frame"
+},
+"Keope|PERCORSI SMART": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/vygnfuux/scheda_tecnica_2026_percorsi-smart.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/1widsavz/catalogo-generale-2026_percorsi-smart.pdf",
+"page": "https://www.keope.com/collezioni/gres-porcellanato-effetto-pietra-naturale-in-out-smart"
+},
+"Keope|SOUL": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/oewj511l/scheda_tecnica_2026_soul.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/cailabd2/catalogo-generale-2026_soul.pdf",
+"page": "https://www.keope.com/collezioni/pavimenti-gres-porcellanato-effetto-legno-soul"
+},
+"Keope|TREVI": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/xo3bjndx/scheda_tecnica_2026_trevi.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/hzmb22uy/keope_trevi_2026_03.pdf",
+"page": "https://www.keope.com/collezioni/trevi-gres-effetto-travertino-per-interni"
+},
+"Keope|UBIK": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/h30bjals/scheda_tecnica_2026_ubik.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/ydlic2za/catalogo-generale-2026_ubik.pdf",
+"page": "https://www.keope.com/collezioni/gres-porcellanato-effetto-ardesia-ubik"
+},
+"Keope|VERSILIA": {
+"ft": [
+[
+"Fiche technique",
+"https://cdn.keope.com/website/media/g51lcloe/scheda_tecnica_2026_versilia.pdf"
+]
+],
+"cat": "https://cdn.keope.com/website/media/i23bqu55/keope_versilia_092025.pdf",
+"page": "https://www.keope.com/collezioni/versilia-gres-porcellanato-effetto-marmo-grigio-e-bianco"
 }
 }
