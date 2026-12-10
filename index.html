@@ -3179,6 +3179,16 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN devis en mode « code magasin seul » : les produits de mise en œuvre / outillage gardent leur nom (V410, V310…) (08/12/2026) */
 (function(){
 if(typeof selLine!=='function')return;const sl0=selLine;
@@ -3626,8 +3636,8 @@ const local=async doc=>{const P=[];for(let i=0;i<doc.n;i++){const k='inf:img:'+d
 const RQ={};let WHY='';
 async function refetch(doc){const t0=+((/^td(\d{13})/.exec(doc.id)||[])[1]||0);if(!SY||!t0){WHY='document pas encore reçu';return}
   let r;try{r=await fetch(SY.u+'?t='+encodeURIComponent(SY.t)+'&since='+(t0-1000)).then(x=>x.json());if(!Array.isArray(r))throw 0}catch(e){WHY='pas de connexion internet pour récupérer le document';return}
-  const pre='inf:img:'+doc.id+':';let n=0;for(const x of r){if(!String(x.id).startsWith(pre)||+x.del)continue;try{const o=await syDec(x.c);GS.img[x.id]=o;idbPut(x.id,o);n++}catch(e){}}
-  WHY=n<doc.n?'l’autre appareil n’a pas fini d’envoyer le document ('+n+' sur '+doc.n+'). Gardez l’appli ouverte dessus, puis réessayez':''}
+  const pre='inf:img:'+doc.id+':';let n=0,bad=0;for(const x of r){if(!String(x.id).startsWith(pre)||+x.del)continue;if(String(x.c)[0]==='#'){bad++;continue}try{const o=await syDec(x.c);GS.img[x.id]=o;idbPut(x.id,o);n++}catch(e){}}
+  WHY=bad?'ce document est abîmé sur le serveur. Supprimez-le et joignez-le à nouveau':n<doc.n?'l’autre appareil n’a pas fini d’envoyer le document ('+n+' sur '+doc.n+'). Gardez l’appli ouverte dessus, puis réessayez':''}
 async function data(doc){const b=await local(doc);if(b)return b;await (RQ[doc.id]||(RQ[doc.id]=refetch(doc).finally(()=>{delete RQ[doc.id]})));return local(doc)}
 const blob=(b64,mt)=>{const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:mt})};
 let PDFJS=null;const pdfjs=()=>PDFJS||(PDFJS=new Promise((ok,ko)=>{if(window.pdfjsLib)return ok(window.pdfjsLib);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok(pdfjsLib)};sc.onerror=()=>{PDFJS=null;ko(new Error('pdf.js'))};document.head.appendChild(sc)}));
@@ -3780,11 +3790,14 @@ if(typeof syFlush==='function'&&typeof syDirty==='function'){const sf=syFlush,sd
   syFlush=function(){return run||(run=once().finally(()=>{run=null}))}}
 /* « Modifier » réécrit la livraison sans les documents : on les garde */
 const gp=gsPut;gsPut=function(id,obj){if(/^trp:/.test(id)&&obj&&obj.mail===undefined){const om=GS.trp&&GS.trp[id];if(om&&om.mail)obj.mail=om.mail}if(/^trp:/.test(id)&&obj&&!obj.docs){const old=GS.trp&&GS.trp[id];if(old&&old.docs)obj.docs=old.docs}return gp.apply(this,arguments)};
+/* réparation unique (10/12) : morceau n° 10 du BL du 09/12 perdu par Google Sheets (#ERROR!) ; l'appareil qui l'a encore le renvoie. À retirer une fois réparé. */
+const FIX='inf:img:td1796824922437-1ben:10';let fixed=false;
+async function heal(){if(fixed||!SY||LS.get('cc_fix1ben',0))return;const v=await idbGet(FIX);if(!v||!v.p)return;fixed=true;v.m=Date.now();GS.img[FIX]=v;syDirty(FIX);await syFlush();if(!LS.get('cc_sync_dirty',{})[FIX])LS.set('cc_fix1ben',1);else fixed=false}
 /* PLANNING AUTO (10/12) : le planning affiché se redessine quand une livraison a changé ailleurs ; jamais pendant une saisie, une signature ou un document ouvert */
 let SEEN='';const sigT=()=>JSON.stringify(GS.trp||{});
 function trpAuto(){if(!document.querySelector('#main .trpp')||document.getElementById('tsave')||document.getElementById('tdov')||SEEN===sigT())return;const a=document.activeElement;if(a&&a.closest('#main')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
   const y=scrollY,N=typeof NAV!=='undefined'?NAV:{};N.r=1;try{trpPage(trpPage.wk||0)}finally{N.r=0}scrollTo(0,y)}
-if(typeof syPull==='function'){const pl=syPull;syPull=function(){return Promise.resolve(pl.apply(this,arguments)).then(ch=>{try{trpAuto()}catch(e){}return ch})}}
+if(typeof syPull==='function'){const pl=syPull;syPull=function(){return Promise.resolve(pl.apply(this,arguments)).then(ch=>{try{trpAuto()}catch(e){}heal().catch(()=>{});return ch})}}
 const tp=trpPage;trpPage=function(){const r=tp.apply(this,arguments);SEEN=sigT();try{document.querySelectorAll('.trpp [data-ted]').forEach(b=>{const id=b.dataset.ted,o=GS.trp[id];if(!o)return;const it=b.closest('.sitem');if(!it||it.querySelector('.tdocs'))return;
   const D=o.docs||[],w=document.createElement('div');w.className='tdocs';w.innerHTML=D.map((d,j)=>`<span class="tdocw"><button class="tdoc" data-tdv="${j}" title="Ouvrir"${d.t==='bls'||d.t==='facs'?' style="border-color:#2e7d32;color:#2e7d32"':''}>📎 ${esc(TY[d.t]||'Document')}</button><button class="tdocx" data-tdx="${j}" title="Supprimer ce document" aria-label="Supprimer ce document">✕</button></span>`).join('');
   it.querySelector('.st').appendChild(w);w.querySelectorAll('[data-tdv]').forEach(x=>x.onclick=()=>view(id,+x.dataset.tdv));w.querySelectorAll('[data-tdx]').forEach(x=>x.onclick=()=>del(id,+x.dataset.tdx));
