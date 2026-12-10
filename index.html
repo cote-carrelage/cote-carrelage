@@ -3284,6 +3284,18 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN devis en mode « code magasin seul » : les produits de mise en œuvre / outillage gardent leur nom (V410, V310…) (08/12/2026) */
 (function(){
 if(typeof selLine!=='function')return;const sl0=selLine;
@@ -4003,7 +4015,8 @@ const tp=trpPage;trpPage=function(){const r=tp.apply(this,arguments);SEEN=sigT()
    Le PC (valoche.py) envoie l'index des factures de FACTURES EN ATTENTES (inf:_fac:AAAA-MM:n). La lecture du relevé et la recherche se font
    sur l'appareil, donc tout de suite. Relevés : inf:val:<id> {d,by,st:'att'|'ok',img:{id,n,mt},L:[{nom,mt,ech,f:[fichiers]}],fic}.
    Réglages : noms et groupements inf:_valgrp {grp,by}, modifiables par tout profil qui a l'onglet ; dossier inf:_valcfg {dossier}, Admin seul.
-   Recherche (10/12) : VALO.trouve. Factures réglées : clé FF/…, 9e colonne = 1. Voir la facture : demandée au PC (inf:_vpdf:<id> {k,by,img|err}, morceaux inf:img:vf…), réponse au passage suivant), ou lue directement sur le disque commun choisi une fois (PC, Chrome ou Edge). Affichée dans l'appli. Essai du 10/12 : une réponse en continu par la synchro prend 47 s et échoue souvent, abandonné. Noms appris : inf:_valapp {m:{nom:[usines]}}. */
+   Recherche (10/12) : VALO.trouve. Factures réglées : clé FF/…, 9e colonne = 1. Voir la facture : copie chiffrée sur le site, factures/<10e colonne>.bin (clé tirée de SY.k, valoche.py publie_factures), affichée dans l'appli.
+   Pas encore sur le site : demandée au PC (inf:_vpdf:<id> {k,by,img|err}), réponse au passage suivant. */
 const VALO=(()=>{
 const nz=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const nk=s=>nz(s).replace(/[^a-z0-9]/g,'');
 const GRP0='ATLAS CONCORDE = MARCACORONA, SUPERGRES, REFIN, CAESAR, KEOPE\nCONCORDE = MARCACORONA, SUPERGRES, REFIN, CAESAR, KEOPE\nABK = GARDENIA-ARIANA\nVICTORIA = KERABEN\nRIWAL = SAIME\nVICAT = VPI\nASCOT = CAPRI\nVILLEROY = VB\nCASALGRANDE = PADANA\nMARCA CORONA = MARCACORONA';
@@ -4102,27 +4115,23 @@ const DEM=k=>Object.entries(GS.inf||{}).filter(([i,o])=>i.startsWith('inf:_vpdf:
 async function morceaux(im){const P=[];for(let i=0;i<im.n;i++){const k='inf:img:'+im.id+':'+i,v=GS.img[k]||await idbGet(k);if(!v)return null;P.push(v.p)}const s=atob(P.join('')),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
 /* visionneuse : s'ouvre tout de suite, attend la facture, montre les pages dans l'appli */
 const MOBV=/iPhone|iPad|Android/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1);let VUE=0;
-const PCF=()=>typeof window.showDirectoryPicker==='function'&&!MOBV;
-async function surPC(key,choisir){const ff=key.startsWith('FF/'),P=(ff?key.slice(3):key).split('/'),top=ff?/^FACTURES? FOU/i:/^FACTURES EN ATTENTES$/i;let h=((await idbGet('va_commun').catch(()=>null))||{}).h;
-  if(choisir){h=await window.showDirectoryPicker({id:'commun',mode:'read'});let ok=0;for await(const [n,e] of h.entries())if(e.kind==='directory'&&/^FACTURES EN ATTENTES$/i.test(n)){ok=1;break}if(!ok)throw new Error('Ce n’est pas le disque commun : il doit contenir le dossier FACTURES EN ATTENTES.');await idbPut('va_commun',{h})}
-  if(!h)return null;if(await h.queryPermission({mode:'read'})!=='granted'&&await h.requestPermission({mode:'read'})!=='granted')return null;
-  let d=null;for await(const [n,e] of h.entries())if(e.kind==='directory'&&top.test(n)){d=e;break}if(!d)return null;for(const x of P.slice(0,-1))d=await d.getDirectoryHandle(x);const f=await (await d.getFileHandle(P[P.length-1])).getFile();
-  return {u:new Uint8Array(await f.arrayBuffer()),mt:/\.pdf$/i.test(f.name)?'application/pdf':/\.png$/i.test(f.name)?'image/png':'image/jpeg'}}
+let KF=null;const cleF=()=>KF||(KF=(async()=>{const b=Uint8Array.from(atob(SY.k),c=>c.charCodeAt(0)),h=await crypto.subtle.importKey('raw',b,{name:'HMAC',hash:'SHA-256'},false,['sign']),k=await crypto.subtle.sign('HMAC',h,new TextEncoder().encode('cote-c factures v1'));return crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt'])})().catch(e=>{KF=null;throw e}));
+async function surSite(f){if(!f[9]||!SY)return null;let q;try{q=await fetch('./factures/'+f[9]+'.bin')}catch(e){throw new Error('pas de connexion internet')}if(q.status===404)throw new Error('attente');if(!q.ok)throw new Error('le site ne répond pas, réessayez');
+  const b=new Uint8Array(await q.arrayBuffer());if(b[0]===60&&b[1]===33)throw new Error('pas de connexion internet');const p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},await cleF(),b.slice(12)));return {u:p.slice(1),mt:{49:'application/pdf',50:'image/jpeg',51:'image/png'}[p[0]]}}
 async function recue(key){const d=DEM(key);if(!d||!d[1].img)return null;const u=await morceaux(d[1].img);return u?{u,mt:d[1].img.mt}:null}
 async function facture(key){const no=++VUE,f=byF()[key]||[key,'','','',null,[],[],0],old=document.getElementById('vavue');if(old)old.remove();
   const V=document.createElement('div');V.id='vavue';V.setAttribute('role','dialog');V.setAttribute('aria-modal','true');V.setAttribute('aria-label','Facture');
   V.innerHTML=`<header><div><b>${esc(nomU(f[1])||'Facture')}</b><small>${esc([f[2]?'n° '+f[2]:'',fd(f[3]),f[4]==null?'':eur(f[4])].filter(Boolean).join(' · '))}</small></div><button class="vapl" id="vavd" hidden>${MOBV?'Partager':'Télécharger'}</button><button class="vapl" id="vavx">Fermer</button></header><div class="vavb"><div class="vawt"><i></i><p>Ouverture de la facture…</p></div></div>`;
   document.body.appendChild(V);const ov=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';let url='';const ferme=()=>{if(no===VUE)VUE++;V.remove();document.documentElement.style.overflow=ov;removeEventListener('keydown',esck);if(url)setTimeout(()=>URL.revokeObjectURL(url),6e4)},esck=e=>{if(e.key==='Escape')ferme()};addEventListener('keydown',esck);V.querySelector('#vavx').onclick=ferme;V.querySelector('#vavx').focus();
   const B=V.querySelector('.vavb');
-  const choix=m=>{const d=DEM(key),er=d&&d[1].err,en=d&&!er&&Date.now()-d[1].m<864e5;B.innerHTML=`<div class="vawt vach">${m?`<p class="vadt">${esc(m)}</p>`:''}${PCF()?'<h2>Ouvrir les factures sur ce PC</h2><p>À faire une seule fois. Ensuite, chaque facture s’ouvre tout de suite.</p><ol><li>Cliquez sur le bouton ci-dessous.</li><li>À gauche, cliquez sur <b>Ce PC</b>, puis sur le disque commun <b>(Z:)</b>.</li><li>Cliquez sur <b>Sélectionner un dossier</b>, puis autorisez l’affichage.</li></ol><button class="btn2" id="vavc">Choisir le disque commun</button>':''}
-    ${en?'<p>Facture demandée au PC du bureau. Vous serez prévenu dès qu’elle est là.</p>':`${er?`<p class="vadt">${esc(er)}</p>`:''}<p>${PCF()?'Pas de disque commun sur cet ordinateur ?':'La facture est sur le PC du bureau.'} VALOCHE peut l’envoyer à son prochain passage, dans 30 min au plus (7 h 15 à 19 h, du lundi au samedi). Vous serez prévenu.</p><button class="btn2${PCF()?' light':''}" id="vavq">Me l’envoyer</button>`}</div>`;
-    const c=B.querySelector('#vavc'),q=B.querySelector('#vavq');if(c)c.onclick=async()=>{try{const x=await surPC(key,1);if(x)await page(x);else choix('Facture introuvable sur le disque commun.')}catch(e){if(e&&e.name==='AbortError')return;choix(e&&e.name==='NotFoundError'?'Le disque est enregistré, mais cette facture a été déplacée. La liste se met à jour toutes les 30 min.':e.message||String(e))}};
+  const choix=m=>{const d=DEM(key),er=d&&d[1].err,en=d&&!er&&Date.now()-d[1].m<864e5;B.innerHTML=`<div class="vawt vach">${m?`<p class="vadt">${esc(m)}</p>`:''}${en?'<p>Facture demandée au PC du bureau. Vous serez prévenu dès qu’elle est là.</p>':`${er?`<p class="vadt">${esc(er)}</p>`:''}<p>Cette facture n’est pas encore sur le site. VALOCHE peut vous l’envoyer à son prochain passage, dans 30 min au plus (7 h 15 à 19 h, du lundi au samedi). Vous serez prévenu.</p><button class="btn2" id="vavq">Me l’envoyer</button>`}</div>`;
+    const q=B.querySelector('#vavq');
     if(q)q.onclick=()=>{gsPut('inf:_vpdf:'+Date.now()+'-'+Math.random().toString(36).slice(2,6).padEnd(4,'0'),{k:key,by:myName()||'Admin'},1);syFlush();choix('')}};
   const page=async x=>{if(!V.isConnected)return;const bl=new Blob([x.u],{type:x.mt}),nm=key.split('/').pop();url=URL.createObjectURL(bl);
     const dl=V.querySelector('#vavd');dl.hidden=false;dl.onclick=async()=>{const fi=new File([bl],x.mt==='application/pdf'?nm.replace(/\.\w+$/,'.pdf'):nm,{type:x.mt});if(MOBV&&navigator.canShare&&navigator.canShare({files:[fi]})){try{await navigator.share({files:[fi]})}catch(e){}}else{const a=document.createElement('a');a.href=url;a.download=fi.name;document.body.appendChild(a);a.click();a.remove()}};
     if(x.mt!=='application/pdf'){B.innerHTML=`<img src="${url}" alt="Facture">`;return}
     const L=await pdfL(),doc=await L.getDocument({data:x.u.slice()}).promise;B.innerHTML='';for(let i=1;i<=doc.numPages&&V.isConnected;i++){const pg=await doc.getPage(i),v=pg.getViewport({scale:1700/pg.getViewport({scale:1}).width}),c=cnv(v.width,v.height);c.setAttribute('role','img');c.setAttribute('aria-label','Page '+i);await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;B.appendChild(c)}};
-  try{let x=await recue(key),m='';if(!x&&PCF())try{x=await surPC(key)}catch(e){m=e&&e.name==='NotFoundError'?'Cette facture a été déplacée. La liste se met à jour toutes les 30 min.':''}if(x)await page(x);else choix(m)}catch(e){if(V.isConnected)B.innerHTML=`<div class="vawt"><p>Affichage impossible : ${esc(e.message||e)}</p></div>`}}
+  try{const x=await recue(key)||await surSite(f);if(x)await page(x);else choix('')}catch(e){if(V.isConnected)B.innerHTML=`<div class="vawt"><p>${e.message==='attente'?'Cette facture vient d’arriver, elle sera visible dans quelques minutes.':'Affichage impossible : '+esc(e.message||e)}</p></div>`}}
 const NU={VB:'VILLEROY & BOCH',PADANA:'CASALGRANDE PADANA',MARCACORONA:'MARCA CORONA',CERAMDECOUPE:'CERAM DECOUPE',NANDATILES:'NANDA TILES',DIFFUSION:'DIFFUSION CERAMIQUE'},nomU=u=>NU[u]||u||'';
 const badge=r=>r?'<b class="camb grn">Réglée</b>':'<b class="camb org">En attente</b>';
 const relDe=c=>REL().find(([k,o])=>(o.L||[]).some(l=>(l.f||[]).some(f=>c.includes(f))));
