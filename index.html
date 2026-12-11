@@ -3429,6 +3429,20 @@ document.addEventListener('click',async e=>{
     S.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;if(k==='chat')return chatPage();if(k[0]==='#'){const t=document.querySelector(k);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}const t=g(k);if(t)t.click()})}
 })();
 /* UX-IOS:END */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN contrôle des factures (10/12/2026) : prix, remises, frais et quantités comparés par le PC (controle_prix.py, inf:_ctf) ; inf:_ctfok = écarts déjà vus */
 (function(){
 const OKK='inf:_ctfok',rec=()=>(GS.inf||{})['inf:_ctf'],ok=()=>((GS.inf||{})[OKK]||{}).k||{},LI=()=>(rec()||{}).L||[],todo=()=>LI().filter(x=>x.ec.length&&!ok()[x.k]);
@@ -3703,6 +3717,79 @@ const sp0=selPage;window.selPage=function(...a){const r=sp0.apply(this,a);try{ho
   let t=0;new MutationObserver(()=>{if(!t)t=requestAnimationFrame(()=>{t=0;deco()})}).observe(document.body,{childList:true,subtree:true});
   const st=document.createElement('style');st.textContent='.refcol,.refcolsel{display:block;color:var(--acc,#B5532C);font-weight:600}.refcolsel{margin-top:2px}';document.head.appendChild(st);
   setTimeout(deco,0);
+})();
+/* SUIVI:END */
+/* SUIVI:BEGIN reglement */
+/* MODE DE RÈGLEMENT (11/12/2026) : le PDF « REGLEMENT PAIEMENT » du commun (Z:\REGLEMENT PAIEMENT.pdf, avec le RIB) est sur le site en copie
+   chiffrée factures/<nom>.bin (même clé que les factures VALOCHE, tirée de SY.k ; publié par app\reglement_pdf.py, à relancer si le PDF change).
+   Accès : Moi › « Mode de règlement (RIB) », et bouton « Mode de règlement » sur la sélection (mail/tél du client préremplis).
+   Envoi comme les BL : iPhone = partage (mail : PDF, SMS : image), PC = brouillon .eml avec le PDF joint. Rien ne part tout seul. */
+(function(){
+const NOM='72db8cceab601501ea14';/*RGLT-NOM*/
+const close=()=>{const o=document.getElementById('tdov');if(o)o.remove()};
+const box=h=>{close();const o=document.createElement('div');o.id='tdov';o.innerHTML=`<div class="tdbx">${h}</div>`;o.onclick=e=>{if(e.target===o)close()};document.body.appendChild(o);return o};
+const MOB=()=>/iPhone|iPad|Android/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const okMail=m=>/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(m);
+const b64u=s=>{const u=new TextEncoder().encode(s);let r='';for(let i=0;i<u.length;i++)r+=String.fromCharCode(u[i]);return btoa(r)};
+const l76=s=>s.replace(/.{1,76}/g,'$&\r\n');
+const hd=s=>{const out=[];let cur='';for(const ch of s){if(new TextEncoder().encode(cur+ch).length>42){out.push(cur);cur=''}cur+=ch}out.push(cur);return out.map(x=>'=?UTF-8?B?'+b64u(x)+'?=').join('\r\n ')};
+const b64=a=>{let r='';for(let i=0;i<a.length;i+=0x8000)r+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(r)};
+function eml(to,sub,body,f,c){const B='=_cotec_'+Date.now().toString(36),fn=f.name.normalize('NFD').replace(/[^\x20-\x7e]/g,'').replace(/["\\]/g,'');
+  return ['X-Unsent: 1','To: '+to,'Subject: '+hd(sub),'MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+B+'"','','--'+B,'Content-Type: text/html; charset=utf-8','Content-Transfer-Encoding: base64','',l76(b64u('<html><body style="font-family:Calibri,Arial,sans-serif;font-size:11pt">'+esc(body).replace(/\r?\n/g,'<br>')+'</body></html>'))+'--'+B,
+    'Content-Type: '+f.type+'; name="'+fn+'"','Content-Transfer-Encoding: base64','Content-Disposition: attachment; filename="'+fn+'"','',l76(c)+'--'+B+'--',''].join('\r\n')}
+const save=(bl,name)=>{const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+let PJ=null;const pdfjs=()=>PJ||(PJ=new Promise((ok,ko)=>{if(window.pdfjsLib)return ok(window.pdfjsLib);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok(pdfjsLib)};sc.onerror=()=>{PJ=null;ko(new Error('pdf.js'))};document.head.appendChild(sc)}));
+/* le PDF déchiffré est gardé en mémoire (jamais écrit en clair sur l'appareil) */
+let DOC=null;
+async function charge(){if(DOC)return DOC;if(!SY||!SY.k)throw new Error('profil non relié à la synchronisation');
+  let q;try{q=await fetch('./factures/'+NOM+'.bin',{cache:'no-cache'})}catch(e){throw new Error('pas de connexion internet')}
+  if(!q.ok)throw new Error(q.status===404?'document pas encore publié':'le site ne répond pas, réessayez');
+  const b=new Uint8Array(await q.arrayBuffer());if(b[0]===60)throw new Error('pas de connexion internet');
+  const kb=Uint8Array.from(atob(SY.k),c=>c.charCodeAt(0)),h=await crypto.subtle.importKey('raw',kb,{name:'HMAC',hash:'SHA-256'},false,['sign']),
+    k=await crypto.subtle.importKey('raw',await crypto.subtle.sign('HMAC',h,new TextEncoder().encode('cote-c factures v1')),'AES-GCM',false,['decrypt']);
+  const p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12)));
+  const u=p.slice(1),f=new File([u],'Mode de reglement Cote Carrelage.pdf',{type:'application/pdf'});DOC={u,f,c:b64(u),img:null};return DOC}
+async function image(){const d=await charge();if(d.img)return d.img;const L=await pdfjs(),pdf=await L.getDocument({data:d.u.slice()}).promise,pg=await pdf.getPage(1),v=pg.getViewport({scale:1400/pg.getViewport({scale:1}).width}),c=document.createElement('canvas');
+  c.width=Math.round(v.width);c.height=Math.round(v.height);await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
+  d.img={f:new File([await new Promise(ok=>c.toBlob(ok,'image/jpeg',.85))],'Mode de reglement Cote Carrelage.jpg',{type:'image/jpeg'}),src:c.toDataURL('image/jpeg',.85)};return d.img}
+/* fenêtre : aperçu + envoi. o = {cli, mail, tel} (facultatif) */
+async function ouvre(o){o=o||{};const mob=MOB();
+  const ov=box(`<h2>Mode de règlement</h2><p class="muted">Paiement 3 jours avant livraison, virement (RIB Banque Populaire), chèque ou carte en magasin.${o.cli?' · '+esc(o.cli):''}</p>
+    <div class="tdpg" id="rgpg"><p class="muted">Ouverture du document…</p></div>
+    <label class="sdl">Mail du client<input id="rgm" type="email" autocapitalize="off" autocomplete="off" value="${esc(o.mail||'')}" placeholder="adresse mail"></label>
+    ${mob?`<label class="sdl">Téléphone du client<input id="rgt" type="tel" autocomplete="off" value="${esc(o.tel||'')}" placeholder="numéro de portable"></label>`:''}
+    <label class="sdl">Message<textarea id="rgb" rows="6"></textarea></label>
+    <div class="acts"><button class="btn2" id="rgmail" disabled>${mob?'Par mail':'Brouillon avec le document joint'}</button>${mob?'<button class="btn2" id="rgsms" disabled>Par SMS</button>':'<button class="btn2 light" id="rgmt" disabled>Nouveau mail, document à glisser</button>'}<button class="btn2 light" id="rgdl" disabled>${mob?'Ouvrir / enregistrer':'Télécharger'}</button><button class="btn2 light" id="rgx">Fermer</button></div>
+    <p class="muted" id="rgi"></p>
+    <p class="muted">${mob?'Choisissez Mail ou Messages dans le menu de partage : le document est déjà joint. L’adresse ou le numéro est copié, collez-le dans « À ». Rien ne part avant que vous appuyiez sur Envoyer.':'« Brouillon » : un fichier est téléchargé, ouvrez-le avec Outlook, le document est déjà joint. Rien ne part avant que vous cliquiez sur Envoyer.'}</p>`);
+  ov.classList.add('tdview');const q=s=>ov.querySelector(s),inf=t=>{q('#rgi').textContent=t};q('#rgx').onclick=close;
+  const sg=(typeof PF!=='undefined'&&PF.sig)||('Cordialement,\n'+(myName()||'')+'\nCôté Carrelage – Douai');
+  q('#rgb').value='Bonjour,\n\nVeuillez trouver ci-joint nos modalités de règlement avec notre RIB. Le règlement est à effectuer au plus tard 3 jours avant la date de livraison ; merci d’indiquer votre nom et votre numéro de commande en référence du virement.\n\n'+sg;
+  const SUB='Modalités de règlement – Côté Carrelage';
+  let d;try{d=await charge()}catch(e){q('#rgpg').innerHTML='<p class="muted">Document indisponible : '+esc(e.message)+'.</p>';return}
+  if(!document.body.contains(ov))return;
+  q('#rgmail').disabled=false;q('#rgdl').disabled=false;if(q('#rgmt'))q('#rgmt').disabled=false;
+  image().then(im=>{if(!document.body.contains(ov))return;q('#rgpg').innerHTML=`<img src="${im.src}" alt="Mode de règlement">`;if(q('#rgsms'))q('#rgsms').disabled=false})
+    .catch(()=>{q('#rgpg').innerHTML=`<iframe src="${URL.createObjectURL(d.f)}" title="Mode de règlement"></iframe>`;if(mob)inf('SMS indisponible : connexion internet nécessaire pour convertir le PDF en image.')});
+  const share=(files,to)=>{const p={files,text:q('#rgb').value};if(!(navigator.canShare&&navigator.canShare(p))){files.forEach(f=>save(f,f.name));inf('Partage impossible sur cet appareil : document téléchargé, joignez-le à votre message.');return}
+    if(to&&navigator.clipboard)navigator.clipboard.writeText(to).catch(()=>{});
+    navigator.share(p).catch(e=>{if(e&&e.name!=='AbortError')inf('Partage refusé par l’appareil : réessayez.')})};
+  q('#rgmail').onclick=()=>{const m=q('#rgm').value.trim();if(m&&!okMail(m)){toast('Adresse mail incorrecte.');return}
+    if(mob){share([d.f],m);return}
+    save(new Blob([eml(m,SUB,q('#rgb').value,d.f,d.c)],{type:'message/rfc822'}),'Mode de reglement Cote Carrelage.eml');inf('Brouillon téléchargé : ouvrez-le pour l’envoyer depuis Outlook.')};
+  if(q('#rgmt'))q('#rgmt').onclick=()=>{const m=q('#rgm').value.trim();if(m&&!okMail(m)){toast('Adresse mail incorrecte.');return}save(d.f,d.f.name);inf('Document téléchargé : glissez-le dans le mail avant d’envoyer.');
+    const h='mailto:'+encodeURIComponent(m).replace('%40','@')+'?subject='+encodeURIComponent(SUB)+'&body='+encodeURIComponent(q('#rgb').value.replace(/\r?\n/g,'\r\n'));setTimeout(()=>{location.href=h},400)};
+  if(q('#rgsms'))q('#rgsms').onclick=()=>{if(d.img)share([d.img.f],q('#rgt').value.trim())};
+  q('#rgdl').onclick=async()=>{if(mob&&navigator.canShare&&navigator.canShare({files:[d.f]})){try{await navigator.share({files:[d.f],title:'Mode de règlement'})}catch(e){}}else save(d.f,d.f.name)}}
+window.rgltPage=ouvre;
+/* Moi : ligne juste avant « Réglages de cet appareil » */
+const mp0=window.moiPage;
+window.moiPage=function(...a){const r=mp0.apply(this,a);try{const M=document.getElementById('main'),L=M.querySelector('.moip .mlist');if(L&&!M.querySelector('#rgrow')){const b=document.createElement('button');b.className='mrow';b.id='rgrow';
+  b.innerHTML=`<span>${ic('mail')} Mode de règlement (RIB)</span><span>voir, envoyer au client ${ic('chevron')}</span>`;b.onclick=()=>ouvre();L.appendChild(b)}}catch(e){console.warn('reglement',e)}return r};
+/* Sélection : bouton à côté de « Devis client (PDF) » */
+const sp0=window.selPage;
+window.selPage=function(...a){const r=sp0.apply(this,a);try{const p=document.getElementById('spdf');if(p&&!document.getElementById('srglt')){const s=SEL(),c=s.list[s.cur]||{},b=document.createElement('button');b.className='btn2 light';b.id='srglt';b.type='button';
+  b.textContent='Mode de règlement (RIB)';b.onclick=()=>ouvre({cli:[String(c.name||'').trim(),c.soc].filter(Boolean).join(' – '),mail:c.mail||'',tel:c.tel||''});p.after(b);p.after(document.createTextNode(' '))}}catch(e){console.warn('reglement',e)}return r};
 })();
 /* SUIVI:END */
 /* SUIVI:BEGIN simple (11/12/2026) : maquettes « simplifier » validées par l'utilisateur.
