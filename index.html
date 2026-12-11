@@ -925,6 +925,74 @@ body.on{min-height:100vh;min-height:100dvh;background:radial-gradient(1100px 520
  .tabbar button[aria-current=page]{color:#F09A72!important}
 }
 /* DARK2:END */
+/* V3-GRAPHITE:BEGIN (11/12/2026 : graphite + verre, plus de bleu) */
+:root{--bg:#F4F2EE;--surface:#FFFFFF;--surface2:#FAF9F7;--card:#FFFFFF;--ink:#1D1D1F;--ink2:#6E6A64;--ink3:#8E8A84;--muted:#6E6A64;--line:rgba(60,55,50,.14);--focus:#1D1D1F;--acc:#1D1D1F;--acc2:#3A3A3C;--navy:#1D1D1F;--navy2:#2C2C2E;--glass:rgba(250,249,247,.68);--glassb:rgba(255,255,255,.85);--glassbtn:rgba(255,255,255,.72);--onacc:#FFFFFF}
+html,body{background:var(--bg)!important}
+/* en-tête en verre, va jusqu'en haut de l'écran */
+html body .bar,html body .bar.scrolled{background:var(--glass)!important;-webkit-backdrop-filter:blur(26px) saturate(180%)!important;backdrop-filter:blur(26px) saturate(180%)!important;color:var(--ink)!important;border:0!important;box-shadow:inset 0 -0.5px 0 var(--line),0 8px 24px rgba(0,0,0,.06)!important}
+html body .bar img{background:transparent!important;padding:0!important}
+html body .bar .tool,html body .bar .morebtn,html body .bar .msgq,html body .bar .pahide,html body .bar .rembtn,html body .bar .adminbtn,html body .bar .navb{background:var(--glassbtn)!important;color:var(--ink)!important;border:0!important;box-shadow:inset 0 0 0 0.5px var(--glassb),0 2px 10px rgba(0,0,0,.08)!important;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+html body.hidepa .bar .pahide{background:var(--ink)!important;color:var(--bg)!important}
+html body .bar .msgq i{background:#FF3B30!important;border-color:transparent!important}
+html body .bar .tr,html body .bar .lockbtn,html body .bar .cats button small{color:var(--ink2)!important}
+html body .bar .tr input{background:var(--glassbtn)!important;border-color:var(--line)!important;color:var(--ink)!important}
+html body .bar .search input{background:var(--surface)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 0.5px var(--line),0 2px 10px rgba(0,0,0,.05)!important}
+html body .bar .search input:focus{box-shadow:0 0 0 3px rgba(29,29,31,.18)!important}
+html body .bar .cats button{background:var(--glassbtn)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 0.5px var(--line)!important}
+html body .bar .cats button[aria-pressed=true]{background:var(--acc)!important;color:var(--onacc)!important}
+html body .bar .cats button[aria-pressed=true] small{color:inherit!important;opacity:.7}
+/* barre du bas flottante en verre (iPhone) */
+@media (max-width:999px){
+html body .tabbar,html body #tabbar{left:12px!important;right:12px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;padding:4px!important;border-radius:30px!important;border:0!important;background:var(--glass)!important;-webkit-backdrop-filter:blur(26px) saturate(180%)!important;backdrop-filter:blur(26px) saturate(180%)!important;box-shadow:inset 0 0 0 0.5px var(--glassb),0 10px 30px rgba(0,0,0,.14)!important}
+html body .tabbar button{border-radius:26px!important;color:var(--ink)!important}
+html body .tabbar button[aria-current=page],html body .tabbar button[aria-current=true]{background:rgba(0,0,0,.07)!important;color:var(--ink)!important}
+html body #v2fab{bottom:calc(82px + env(safe-area-inset-bottom))!important}
+}
+/* PC : menu latéral en verre clair */
+html body.on{background:var(--bg)!important}
+@media (min-width:1000px){
+html body.on .tabbar{background:var(--glass)!important;-webkit-backdrop-filter:blur(26px) saturate(180%)!important;backdrop-filter:blur(26px) saturate(180%)!important;box-shadow:inset 0 0 0 0.5px var(--glassb),0 10px 30px rgba(0,0,0,.08)!important}
+html body.on .tabbar button{color:var(--ink)!important}
+html body.on .tabbar button:hover{background:rgba(0,0,0,.05)!important}
+html body.on .tabbar button[aria-current=page],html body.on .tabbar button[aria-current=true]{background:var(--acc)!important;color:var(--onacc)!important;box-shadow:none!important}
+html body.on .bar,html body.on .bar.scrolled{background:var(--glass)!important}
+}
+/* couleurs codées en dur dans les modules */
+html body .tdoc{border-color:var(--ink2)!important;color:var(--ink)!important}
+html body #tdov .lvst.now{box-shadow:inset 0 0 0 2px var(--acc)!important}
+html body #ntfc .nth .ic{stroke:var(--ink)!important}
+html body #selq b{background:#FF3B30!important}
+html body .qt.blue i,html body .ht.blue .hti,html body .ht.indigo .hti,html body .ht.teal .hti,html body .qt.gray i,html body .ht .hti,html body .qt.green i{background:var(--ink)!important}
+html body .btn2.v2primary,html body #cradd{box-shadow:0 4px 14px rgba(0,0,0,.18)!important}
+/* boutons pleins : texte lisible dans les deux modes */
+html body .lock-card .go,html body .sendb,html body .btn2.v2primary,html body #cradd,html body #v2fab,html body .v2newb,html body .sqmain:not(.light){color:var(--onacc)!important}
+html body .vapl.on,html body #tdov .tdseg button.on{background:var(--acc)!important;border-color:var(--acc)!important;color:var(--onacc)!important}
+html body .v2todo .tdi{background:var(--ink)!important;color:var(--bg)!important}html body .v2todo .tdi.g,html body .v2todo .tdi.o{background:#ECE9E3!important;color:var(--ink)!important}html body .v2todo .tdv{color:var(--ink)!important}
+html body .clrow.on,html body .sg,html body .news .ic,html body .mod{background:#ECE9E3!important;border-color:var(--ink)!important;color:var(--ink)!important}
+html body .v2a.blue{background:var(--surface2)!important;color:var(--ink)!important}
+@media (prefers-color-scheme:dark){
+:root{--bg:#000000;--surface:#1C1C1E;--surface2:#2C2C2E;--card:#1C1C1E;--ink:#F5F5F7;--ink2:#A1A1A6;--ink3:#8E8E93;--muted:#A1A1A6;--line:rgba(84,84,88,.55);--focus:#F5F5F7;--acc:#F5F5F7;--acc2:#D1D1D6;--navy:#1C1C1E;--navy2:#2C2C2E;--glass:rgba(28,28,30,.66);--glassb:rgba(255,255,255,.12);--glassbtn:rgba(58,58,60,.6);--onacc:#000000}
+html body input,html body select,html body textarea{background:#1C1C1E!important;color:var(--ink)!important}
+html body .tabbar button[aria-current=page],html body .tabbar button[aria-current=true]{background:rgba(255,255,255,.14)!important}
+html body .qt.blue i,html body .ht.blue .hti,html body .ht.indigo .hti,html body .ht.teal .hti,html body .qt.gray i,html body .ht .hti,html body .qt.green i,html body .qt.gold i,html body .ht.brown .hti{background:#3A3A3C!important;color:#fff!important}
+html body .chip,html body .colc,html body .remc,html body .tool,html body .btn2.light,html body .subh,html body .seg{background:#2C2C2E!important;border-color:#3A3A3C!important;color:var(--ink)!important}
+html body .btn2:not(.light):not(.v2primary):not(#ssave){background:#3A3A3C!important;color:#fff!important}
+html body .bar .search input{background:#1C1C1E!important;border:0!important;box-shadow:inset 0 0 0 0.5px rgba(255,255,255,.14)!important}
+html body .bar #sugg,html body select option,html body #tdov .tdbx,html body #tdov.tdview .acts{background:#1C1C1E!important}
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]),html body select,html body textarea{border-color:#3A3A3C!important}
+html body input:focus,html body select:focus,html body textarea:focus{border-color:#8E8E93!important}
+html body a{color:var(--ink)}
+html body .tdoc{border-color:#636366!important;color:var(--ink)!important}
+html body .fbtn{color:var(--ink)!important}
+html body .tabbar button[aria-current=page]{color:var(--ink)!important}
+html body .v2todo .tdi{background:#3A3A3C!important;color:#fff!important}
+html body .v2todo .tdi.o,html body .v2todo .tdi.g{background:#2C2C2E!important;color:var(--ink)!important}
+html body .v2todo .tdv{color:var(--ink)!important}
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]),html body select,html body textarea,html body .bar .search input:not([type=checkbox]):not([type=radio]):not([type=range]){background:#1C1C1E!important;color:var(--ink)!important;border-color:#3A3A3C!important}
+html body .selp .sitem,html body .sitem{background:var(--surface)!important}
+html body .clrow.on,html body .sg,html body .news .ic,html body .mod{background:#3A3A3C!important;border-color:#8E8E93!important}
+}
+/* V3-GRAPHITE:END */
 /* DESIGN-V2:END */
 </style>
 </head>
@@ -3305,6 +3373,21 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) : retour par balayage du bord, bouton Retour du navigateur, suppression par balayage + Annuler, transitions */
 (function(){
   const $m=()=>document.getElementById('main');
@@ -3876,6 +3959,8 @@ function helps(){const sec=document.querySelector('#main section');if(!sec||sec.
   P.forEach(p=>p.classList.add('helpx'));const b=document.createElement('button');b.type='button';b.className='helpq';b.textContent='?';b.title='Aide';b.setAttribute('aria-label','Afficher l’aide');b.onclick=()=>P.forEach(p=>p.classList.toggle('open'));h.appendChild(b)}
 const run=()=>{try{tabs()}catch(e){}try{home()}catch(e){}try{helps()}catch(e){}};
 const M=document.getElementById('main');if(M)new MutationObserver(run).observe(M,{childList:true});run();
+/* haut d'écran iPhone de la même couleur que le fond (design graphite) */
+document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.content=/dark/.test(m.media||'')?'#000000':'#F4F2EE'});
 })();
 /* SUIVI:END */
 /* SUIVI:BEGIN Stock usine par couleur (08/12/2026)
