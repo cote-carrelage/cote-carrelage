@@ -3237,6 +3237,19 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) : retour par balayage du bord, bouton Retour du navigateur, suppression par balayage + Annuler, transitions */
 (function(){
   const $m=()=>document.getElementById('main');
@@ -3908,7 +3921,7 @@ if(typeof trpPage!=='function')return;
 const TY={bl:'BL',fac:'Facture client',bls:'BL signé',facs:'Facture signée',pho:'Photo marchandise'},PDFMAX=1.5e6,CH=30000;
 const st=document.createElement('style');st.textContent=`.tdocs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tdocw{display:inline-flex;align-items:center}.tdocx{border:0;background:transparent;color:#999;font-size:15px;padding:2px 6px;cursor:pointer}.tdoc.tdsg{border-color:#2e7d32;color:#2e7d32}.tdoc{display:inline-flex;align-items:center;gap:4px;border:1px solid #B5532C;color:#B5532C;background:transparent;border-radius:14px;padding:3px 10px;font-size:13px;font-weight:600;cursor:pointer}
 #tdov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px}#tdov .tdbx{background:var(--bg,#fff);color:inherit;border-radius:14px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:16px}
-#tdov.tdview{padding:0}#tdov.tdview .tdbx{max-width:900px;max-height:100vh;height:100%;border-radius:0;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}#tdov.tdview h2{font-size:17px;margin:4px 0}#tdov.tdview .acts{position:sticky;bottom:0;background:var(--bg,#fff);padding:8px 0;margin:0}#tdov .tdpg img{display:block;max-width:100%;max-height:calc(100vh - 210px);width:auto;height:auto;margin:6px auto;object-fit:contain;box-shadow:0 1px 4px rgba(0,0,0,.25)}#tdov .tdpg p{text-align:center;margin:0 0 8px}#tdov .sdl{display:block;font-size:14px;font-weight:600;margin:10px 0}#tdov .sdl input,#tdov .sdl select,#tdov .sdl textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px;font:inherit;font-weight:400;font-size:16px;border:1px solid rgba(128,140,160,.45);border-radius:10px;background:var(--card,#fff);color:inherit}#tdov .sdl textarea{min-height:130px}#tdov .acts button:disabled{opacity:.45}#tdov .tdseg{display:flex;gap:8px;margin:8px 0}#tdov .tdseg button{flex:1}#tdov .tdseg button.on{background:#13233F;color:#fff}#tdov img{max-width:100%;border:1px solid #ccc;border-radius:6px}#tdov iframe{width:100%;height:65vh;border:1px solid #ccc;border-radius:6px}#tdov .muted{font-size:13px}`;document.head.appendChild(st);
+#tdov.tdview{padding:0}#tdov.tdview .tdbx{max-width:900px;max-height:100vh;height:100%;border-radius:0;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}#tdov.tdview h2{font-size:17px;margin:4px 0}#tdov.tdview .acts{position:sticky;bottom:0;background:var(--bg,#fff);padding:8px 0;margin:0}#tdov .tdpg img{display:block;max-width:100%;max-height:calc(100vh - 210px);width:auto;height:auto;margin:6px auto;object-fit:contain;box-shadow:0 1px 4px rgba(0,0,0,.25)}#tdov .tdpg p{text-align:center;margin:0 0 8px}#tdov .sdl{display:block;font-size:14px;font-weight:600;margin:10px 0}#tdov .sdl input,#tdov .sdl select,#tdov .sdl textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px;font:inherit;font-weight:400;font-size:16px;border:1px solid rgba(128,140,160,.45);border-radius:10px;background:var(--card,#fff);color:inherit}#tdov .sdl textarea{min-height:130px}#tdov .acts button:disabled{opacity:.45}#tdov .tdseg{display:flex;gap:8px;margin:8px 0}#tdov .tdseg button{flex:1}#tdov .tdseg button.on{background:#13233F;color:#fff}#tdov img{max-width:100%;border:1px solid #ccc;border-radius:6px}#tdov iframe{width:100%;height:65vh;border:1px solid #ccc;border-radius:6px}#tdov .muted{font-size:13px}#tdov .tdphs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:10px 0}#tdov .tdphs h3{grid-column:1/-1;font-size:15px;margin:6px 0 0}#tdov .tdph{border:0;padding:0;background:transparent;cursor:pointer;display:block;width:100%;min-height:60px}#tdov .tdph img{width:100%;height:140px;object-fit:cover;border-radius:10px;border:0;box-shadow:none;margin:0;max-height:none}#tdov .tdphw small{font-size:12px}`;document.head.appendChild(st);
 const close=()=>{const o=document.getElementById('tdov');if(o)o.remove()};
 const box=h=>{close();const o=document.createElement('div');o.id='tdov';o.innerHTML=`<div class="tdbx">${h}</div>`;o.onclick=e=>{if(e.target===o)close()};document.body.appendChild(o);return o};
 const rd=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=()=>ko(new Error('lecture'));r.readAsDataURL(f)});
@@ -3953,7 +3966,9 @@ async function view(tid,j){const o=GS.trp[tid],doc=o&&o.docs&&o.docs[j];if(!doc)
   ov.classList.add('tdview');if(doc.mt==='application/pdf')pdfPages(b,ov.querySelector('#tdpg'),u);
   ov.querySelector('#tdsh').onclick=async()=>{const f=new File([bl],nm.replace(/[\\/:*?"<>|]/g,''),{type:doc.mt});
     if(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm})}catch(e){}}else{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.download=f.name;document.body.appendChild(a);a.click();a.remove()}};
-  ov.querySelector('#tdsend').onclick=()=>send(tid,j);ov.querySelector('#tddel').onclick=()=>del(tid,j)}
+  ov.querySelector('#tdsend').onclick=()=>send(tid,j);ov.querySelector('#tddel').onclick=()=>del(tid,j);
+  if(doc.t!=='pho'){const P=(o.docs||[]).map((d,i)=>[d,i]).filter(([d])=>d.t==='pho');if(P.length){const w=document.createElement('div');w.className='tdphs';w.innerHTML='<h3>Photos de la marchandise ('+P.length+')</h3>'+P.map(([d,i])=>'<button class="tdph" data-i="'+i+'" title="Ouvrir la photo"><span class="muted">…</span></button>').join('');ov.querySelector('#tdpg').after(w);
+    w.querySelectorAll('.tdph').forEach(async bt=>{const d=o.docs[+bt.dataset.i],c=await data(d);bt.innerHTML=c?'<img alt="Photo" src="'+URL.createObjectURL(blob(c,'image/jpeg'))+'">':'<span class="muted">photo pas encore reçue</span>';bt.onclick=()=>view(tid,+bt.dataset.i)})}}}
 /* ENVOI AU CLIENT (10/12) : rien ne part tout seul, c'est l'utilisateur qui appuie sur Envoyer.
    Téléphone : feuille de partage avec le fichier (mail = PDF, SMS = images, car un PDF passe mal en MMS). PC : brouillon .eml (Outlook) avec destinataire, texte et pièce jointe. La remarque interne n'est jamais reprise. */
 const MOB=()=>/iPhone|iPad|Android/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
@@ -3964,18 +3979,20 @@ function coord(tid,o){let c={};try{c=SEL().list[String(tid).replace(/^trp:sel/,'
 const b64u=s=>{const u=new TextEncoder().encode(s);let r='';for(let i=0;i<u.length;i++)r+=String.fromCharCode(u[i]);return btoa(r)};
 const l76=s=>s.replace(/.{1,76}/g,'$&\r\n');
 const hd=s=>{const out=[];let cur='';for(const ch of s){if(new TextEncoder().encode(cur+ch).length>42){out.push(cur);cur=''}cur+=ch}out.push(cur);return out.map(x=>'=?UTF-8?B?'+b64u(x)+'?=').join('\r\n ')};
-function eml(to,sub,body,f,b64){const B='=_cotec_'+Date.now().toString(36),fn=f.name.normalize('NFD').replace(/[^\x20-\x7e]/g,'').replace(/["\\]/g,'');
+function eml(to,sub,body,f,b64,more){const B='=_cotec_'+Date.now().toString(36),fnm=x=>x.name.normalize('NFD').replace(/[^\x20-\x7e]/g,'').replace(/["\\]/g,''),fn=fnm(f),att=(more||[]).map(([g,c])=>['--'+B,'Content-Type: '+g.type+'; name="'+fnm(g)+'"','Content-Transfer-Encoding: base64','Content-Disposition: attachment; filename="'+fnm(g)+'"','',l76(c)].join('\r\n')).join('');
   return ['X-Unsent: 1','To: '+to,'Subject: '+hd(sub),'MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+B+'"','','--'+B,'Content-Type: text/html; charset=utf-8','Content-Transfer-Encoding: base64','',l76(b64u('<html><body style="font-family:Calibri,Arial,sans-serif;font-size:11pt">'+esc(body).replace(/\r?\n/g,'<br>')+'</body></html>'))+'--'+B,
-    'Content-Type: '+f.type+'; name="'+fn+'"','Content-Transfer-Encoding: base64','Content-Disposition: attachment; filename="'+fn+'"','',l76(b64)+'--'+B+'--',''].join('\r\n')}
+    'Content-Type: '+f.type+'; name="'+fn+'"','Content-Transfer-Encoding: base64','Content-Disposition: attachment; filename="'+fn+'"','',l76(b64)+att+'--'+B+'--',''].join('\r\n')}
 const save=(bl,name)=>{const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
 async function pdfImgs(b64,nm){const L=await pdfjs(),pdf=await L.getDocument({data:Uint8Array.from(atob(b64),c=>c.charCodeAt(0))}).promise,F=[];
   for(let n=1;n<=pdf.numPages;n++){const pg=await pdf.getPage(n),v=pg.getViewport({scale:1400/pg.getViewport({scale:1}).width}),c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
     F.push(new File([await new Promise(ok=>c.toBlob(ok,'image/jpeg',.8))],nm+(pdf.numPages>1?' page '+n:'')+'.jpg',{type:'image/jpeg'}))}return F}
 async function send(tid,j){const o=GS.trp[tid],D=(o&&o.docs)||[];if(!D.length)return;
-  if(j==null){j=D.length-1;for(let i=D.length-1;i>=0;i--)if(D[i].t==='bls'||D[i].t==='facs'){j=i;break}}
+  if(j==null){j=D.length-1;while(j>0&&D[j].t==='pho')j--;for(let i=D.length-1;i>=0;i--)if(D[i].t==='bls'||D[i].t==='facs'){j=i;break}}
+  const PH=D.filter(d=>d.t==='pho');
   const co=coord(tid,o),mob=MOB();
   const ov=box(`<h2>Envoyer au client</h2><p class="muted">${esc(o.cli||'')}</p>
     <label class="sdl">Document<select id="sdd">${D.map((d,i)=>`<option value="${i}"${i===j?' selected':''}>${esc(TY[d.t]||'Document')} du ${esc(new Date(d.d).toLocaleDateString('fr-FR'))}</option>`).join('')}</select></label>
+    ${PH.length?`<label class="muted" style="display:block;margin:6px 0"><input type="checkbox" id="sdph" checked> Joindre ${PH.length>1?'les '+PH.length+' photos':'la photo'} de la marchandise</label>`:''}
     <label class="sdl">Mail du client<input id="sdm" type="email" autocapitalize="off" autocomplete="off" value="${esc(co.mail)}" placeholder="adresse mail"></label>
     ${mob?`<label class="sdl">Téléphone du client<input id="sdt" type="tel" autocomplete="off" value="${esc(co.tel)}" placeholder="numéro de portable"></label>`:''}
     <label class="sdl">Message<textarea id="sdb" rows="6"></textarea></label>
@@ -3989,22 +4006,29 @@ async function send(tid,j){const o=GS.trp[tid],D=(o&&o.docs)||[];if(!D.length)re
     q('#sdb').value='Bonjour,\n\nVeuillez trouver ci-joint '+(VOT[d.t]||'votre document')+(jour?' (livraison du '+jour+')':'')+'.\n\n'+sg;
     const b=await data(d);if(k!==run)return;if(!b){inf('Envoi impossible : '+(WHY||'document pas encore reçu')+'.');return}
     const nm=((TY[d.t]||'Document')+' '+(o.cli||'')).replace(/[\\/:*?"<>|\r\n]/g,' ').trim(),pdf=d.mt==='application/pdf',f=new File([blob(b,d.mt)],nm+(pdf?'.pdf':'.jpg'),{type:d.mt});
-    R={b,f,imgs:pdf?null:[f],sub:(TY[d.t]||'Document')+' Côté Carrelage'+(jour?' – livraison du '+jour:'')};q('#sdmail').disabled=false;if(q('#sdmt'))q('#sdmt').disabled=false;
+    const ph=[];if(d.t!=='pho')for(let i=0;i<PH.length;i++){const c=await data(PH[i]);if(k!==run)return;if(c)ph.push([new File([blob(c,'image/jpeg')],('Photo marchandise '+(o.cli||'')+(PH.length>1?' '+(i+1):'')).replace(/[\\/:*?"<>|\r\n]/g,' ').trim()+'.jpg',{type:'image/jpeg'}),c])}
+    R={b,f,ph,imgs:pdf?null:[f],sub:(TY[d.t]||'Document')+' Côté Carrelage'+(jour?' – livraison du '+jour:'')};q('#sdmail').disabled=false;if(q('#sdmt'))q('#sdmt').disabled=false;
     if(mob&&pdf){try{const F=await pdfImgs(b,nm);if(k!==run)return;R.imgs=F}catch(e){if(k!==run)return;inf('Mail prêt. SMS indisponible : connexion internet nécessaire pour convertir le PDF en image.');return}}
     if(q('#sdsms'))q('#sdsms').disabled=false;inf('Document prêt.')};
-  q('#sdd').onchange=prep;
+  q('#sdd').onchange=prep;const PHF=()=>R&&R.ph&&q('#sdph')&&q('#sdph').checked?R.ph:[];
   const memo=()=>{const r=GS.trp[tid];if(!r)return;const m=q('#sdm').value.trim(),t=q('#sdt')?q('#sdt').value.trim():null;let ch=false;if(m!==(r.mail||'')&&(!m||okMail(m))){r.mail=m;ch=true}if(t!==null&&t!==(r.tel||'')){r.tel=t;ch=true}if(ch){r.mby=myName();gsPut(tid,r,1);syFlush()}};
   const share=(files,to)=>{const p={files,text:q('#sdb').value};if(!(navigator.canShare&&navigator.canShare(p))){files.forEach(f=>save(f,f.name));inf('Partage impossible sur cet appareil : document téléchargé, joignez-le à votre message.');memo();return}
     /* copie sans attendre, puis partage dans le même appui */
     if(to&&navigator.clipboard)navigator.clipboard.writeText(to).catch(()=>{});
     navigator.share(p).catch(e=>{if(e&&e.name!=='AbortError')inf('Partage refusé par l’appareil : réessayez.')});memo()};
   q('#sdmail').onclick=()=>{if(!R)return;const m=q('#sdm').value.trim();if(m&&!okMail(m)){toast('Adresse mail incorrecte.');return}
-    if(mob){share([R.f],m);return}
-    save(new Blob([eml(m,R.sub,q('#sdb').value,R.f,R.b)],{type:'message/rfc822'}),R.f.name.replace(/\.\w+$/,'')+'.eml');memo();inf('Brouillon téléchargé : ouvrez-le pour l’envoyer depuis Outlook.')};
-  if(q('#sdmt'))q('#sdmt').onclick=()=>{if(!R)return;const m=q('#sdm').value.trim();if(m&&!okMail(m)){toast('Adresse mail incorrecte.');return}save(R.f,R.f.name);memo();inf('Document téléchargé : glissez-le dans le mail avant d’envoyer.');
+    if(mob){share([R.f,...PHF().map(x=>x[0])],m);return}
+    save(new Blob([eml(m,R.sub,q('#sdb').value,R.f,R.b,PHF())],{type:'message/rfc822'}),R.f.name.replace(/\.\w+$/,'')+'.eml');memo();inf('Brouillon téléchargé : ouvrez-le pour l’envoyer depuis Outlook.')};
+  if(q('#sdmt'))q('#sdmt').onclick=()=>{if(!R)return;const m=q('#sdm').value.trim();if(m&&!okMail(m)){toast('Adresse mail incorrecte.');return}save(R.f,R.f.name);PHF().forEach(x=>save(x[0],x[0].name));memo();inf('Document téléchargé : glissez-le dans le mail avant d’envoyer.');
     const h='mailto:'+encodeURIComponent(m).replace('%40','@')+'?subject='+encodeURIComponent(R.sub)+'&body='+encodeURIComponent(q('#sdb').value.replace(/\r?\n/g,'\r\n'));setTimeout(()=>{location.href=h},400)};
-  if(q('#sdsms'))q('#sdsms').onclick=()=>{if(R&&R.imgs)share(R.imgs,q('#sdt').value.trim())};
+  if(q('#sdsms'))q('#sdsms').onclick=()=>{if(R&&R.imgs)share([...R.imgs,...PHF().map(x=>x[0])],q('#sdt').value.trim())};
   prep()}
+/* galerie : toutes les photos de la livraison, ouvrir / supprimer chacune */
+async function gal(tid){const o=GS.trp[tid],P=(o.docs||[]).map((d,i)=>[d,i]).filter(([d])=>d.t==='pho');if(!P.length)return;
+  const ov=box(`<h2>Photos de la marchandise · ${esc(o.cli||'')}</h2><p class="muted">Elles accompagnent le BL : jointes quand vous l’envoyez et rangées avec lui sur le PC.</p><div class="tdphs">${P.map(([d,i])=>`<div class="tdphw"><button class="tdph" data-i="${i}"><span class="muted">…</span></button><small class="muted">${esc(d.by||'?')} · ${esc(new Date(d.d).toLocaleDateString('fr-FR'))}</small> <button class="tdocx" data-x="${i}" title="Supprimer cette photo">✕</button></div>`).join('')}</div><div class="acts"><button class="btn2" id="gadd">+ Photo</button><button class="btn2 light" id="tdx">Fermer</button></div>`);ov.classList.add('tdview');
+  ov.querySelector('#tdx').onclick=close;ov.querySelector('#gadd').onclick=()=>{add(tid,'pho');const c=document.querySelector('#tdov #tdcf');if(c)c.click()};
+  ov.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>del(tid,+b.dataset.x));
+  ov.querySelectorAll('.tdph').forEach(async bt=>{const c=await data(o.docs[+bt.dataset.i]);bt.innerHTML=c?'<img alt="Photo" src="'+URL.createObjectURL(blob(c,'image/jpeg'))+'">':'<span class="muted">photo pas encore reçue</span>';bt.onclick=()=>view(tid,+bt.dataset.i)})}
 function del(tid,j){const o=GS.trp[tid],doc=o&&o.docs&&o.docs[j];if(!doc||!confirm('Supprimer ce document : '+(TY[doc.t]||'document')+' ?'))return;for(let i=0;i<doc.n;i++)gsDel('inf:img:'+doc.id+':'+i);o.docs.splice(j,1);o.mby=myName();gsPut(tid,o,1);syFlush();close();toast('Document supprimé.');trpPage()}
 /* PHOTOS MARCHANDISE (11/12) : type 'pho', photo en couleur sans effet scan, plusieurs photos possibles depuis la photothèque */
 function add(tid,ty0){let ty=ty0||'bl',scan=ty!=='pho';const o=GS.trp[tid];
@@ -4124,9 +4148,9 @@ function trpAuto(){if(!document.querySelector('#main .trpp')||document.getElemen
   const y=scrollY,N=typeof NAV!=='undefined'?NAV:{};N.r=1;try{trpPage(trpPage.wk||0)}finally{N.r=0}scrollTo(0,y)}
 if(typeof syPull==='function'){const pl=syPull;syPull=function(){return Promise.resolve(pl.apply(this,arguments)).then(ch=>{try{trpAuto()}catch(e){}heal().catch(()=>{});catchUp(15);return ch})}}
 const tp=trpPage;trpPage=function(){const r=tp.apply(this,arguments);SEEN=sigT();catchUp(5);try{document.querySelectorAll('.trpp [data-ted]').forEach(b=>{const id=b.dataset.ted,o=GS.trp[id];if(!o)return;const it=b.closest('.sitem');if(!it||it.querySelector('.tdocs'))return;
-  const D=o.docs||[],w=document.createElement('div');w.className='tdocs';w.innerHTML=D.map((d,j)=>`<span class="tdocw"><button class="tdoc${d.t==='bls'||d.t==='facs'?' tdsg':''}" data-tdv="${j}" title="Ouvrir">${d.t==='pho'?'📷':'📎'} ${esc(d.t==='pho'?'Photo':(TY[d.t]||'Document'))}</button><button class="tdocx" data-tdx="${j}" title="Supprimer ce document" aria-label="Supprimer ce document">✕</button></span>`).join('');
-  it.querySelector('.st').appendChild(w);w.querySelectorAll('[data-tdv]').forEach(x=>x.onclick=()=>view(id,+x.dataset.tdv));w.querySelectorAll('[data-tdx]').forEach(x=>x.onclick=()=>del(id,+x.dataset.tdx));
-  const a=document.createElement('button');a.className='fbtn';a.textContent=D.length?'+ Doc':'Joindre BL/facture';a.onclick=()=>add(id);b.after(a);{const ph=document.createElement('button');ph.className='fbtn fpho';ph.textContent='📷 Photo';ph.title='Photo de la marchandise livrée';ph.onclick=()=>{const ov=add(id,'pho');const c=document.querySelector('#tdov #tdcf');if(c)c.click()};a.after(ph)}if(D.length){const n=document.createElement('button');n.className='fbtn';n.textContent='Envoyer';n.onclick=()=>send(id);a.after(n)}{const g=document.createElement('button');g.className='fbtn fsig';g.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5l3 3L8 16l-4 1 1-4z"/><path d="M4 21c2-2 3.5-2 5 0s3 2 5 0 3-2 6 0"/></svg><span>Faire signer</span>';g.onclick=()=>sign(id);a.after(g)}})}catch(e){}return r};
+  const D=o.docs||[],w=document.createElement('div');w.className='tdocs';const NP=D.filter(d=>d.t==='pho').length,FP=D.findIndex(d=>d.t==='pho');const PP=NP?`<span class="tdocw"><button class="tdoc" data-tdg="1" title="Voir les photos">📷 ${NP>1?NP+' photos':'Photo'}</button></span>`:'';w.innerHTML=D.map((d,j)=>d.t==='pho'?'':`<span class="tdocw"><button class="tdoc${d.t==='bls'||d.t==='facs'?' tdsg':''}" data-tdv="${j}" title="Ouvrir">${d.t==='pho'?'📷':'📎'} ${esc(d.t==='pho'?'Photo':(TY[d.t]||'Document'))}</button><button class="tdocx" data-tdx="${j}" title="Supprimer ce document" aria-label="Supprimer ce document">✕</button></span>`).join('')+PP;
+  it.querySelector('.st').appendChild(w);w.querySelectorAll('[data-tdv]').forEach(x=>x.onclick=()=>view(id,+x.dataset.tdv));w.querySelectorAll('[data-tdg]').forEach(x=>x.onclick=()=>gal(id));w.querySelectorAll('[data-tdx]').forEach(x=>x.onclick=()=>del(id,+x.dataset.tdx));
+  const a=document.createElement('button');a.className='fbtn';a.textContent=D.length?'+ Doc':'Joindre BL/facture';a.onclick=()=>add(id);b.after(a);{const ph=document.createElement('button');ph.className='fbtn fsig fpho';ph.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Photo</span>';ph.title='Photo de la marchandise livrée';ph.onclick=()=>{const ov=add(id,'pho');const c=document.querySelector('#tdov #tdcf');if(c)c.click()};a.after(ph)}if(D.length){const n=document.createElement('button');n.className='fbtn';n.textContent='Envoyer';n.onclick=()=>send(id);a.after(n)}{const g=document.createElement('button');g.className='fbtn fsig';g.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5l3 3L8 16l-4 1 1-4z"/><path d="M4 21c2-2 3.5-2 5 0s3 2 5 0 3-2 6 0"/></svg><span>Faire signer</span>';g.onclick=()=>sign(id);a.after(g)}})}catch(e){}return r};
 })();
 /* SUIVI:END */
 /* SUIVI:BEGIN valoche */
