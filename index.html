@@ -3250,6 +3250,19 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* UX-IOS:BEGIN (fluidité type iPhone, 2026-12) : retour par balayage du bord, bouton Retour du navigateur, suppression par balayage + Annuler, transitions */
 (function(){
   const $m=()=>document.getElementById('main');
@@ -4147,7 +4160,11 @@ let SEEN='';const sigT=()=>JSON.stringify(GS.trp||{});
 function trpAuto(){if(!document.querySelector('#main .trpp')||document.getElementById('tsave')||document.getElementById('tdov')||SEEN===sigT())return;const a=document.activeElement;if(a&&a.closest('#main')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
   const y=scrollY,N=typeof NAV!=='undefined'?NAV:{};N.r=1;try{trpPage(trpPage.wk||0)}finally{N.r=0}scrollTo(0,y)}
 if(typeof syPull==='function'){const pl=syPull;syPull=function(){return Promise.resolve(pl.apply(this,arguments)).then(ch=>{try{trpAuto()}catch(e){}heal().catch(()=>{});catchUp(15);return ch})}}
-const tp=trpPage;trpPage=function(){const r=tp.apply(this,arguments);SEEN=sigT();catchUp(5);try{document.querySelectorAll('.trpp [data-ted]').forEach(b=>{const id=b.dataset.ted,o=GS.trp[id];if(!o)return;const it=b.closest('.sitem');if(!it||it.querySelector('.tdocs'))return;
+/* 11/12 : la page ne remonte plus en haut quand on touche Livré, un document, Annuler/Enregistrer… (trpPage faisait scrollTo(0,0) à chaque fois).
+   On garde la position si on reste sur la même semaine ; « Modifier » ouvre le formulaire en haut puis on revient où on était. */
+let YB=null;const keepY=y=>{if(!(y>0))return;scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y));setTimeout(()=>{if(Math.abs(scrollY-y)>40)scrollTo(0,y)},60)};
+const tp=trpPage;trpPage=function(wk,edit){const on=!!document.querySelector('#main .trpp'),w0=trpPage.wk||0,same=on&&(wk==null?w0:+wk)===w0,y=scrollY;if(!same)YB=null;else if(edit&&YB==null)YB=y;
+  const r=tp.apply(this,arguments);if(same&&!edit){const t=YB!=null?YB:y;YB=null;keepY(t)}SEEN=sigT();catchUp(5);try{document.querySelectorAll('.trpp [data-ted]').forEach(b=>{const id=b.dataset.ted,o=GS.trp[id];if(!o)return;const it=b.closest('.sitem');if(!it||it.querySelector('.tdocs'))return;
   const D=o.docs||[],w=document.createElement('div');w.className='tdocs';const NP=D.filter(d=>d.t==='pho').length,FP=D.findIndex(d=>d.t==='pho');const PP=NP?`<span class="tdocw"><button class="tdoc" data-tdg="1" title="Voir les photos">📷 ${NP>1?NP+' photos':'Photo'}</button></span>`:'';w.innerHTML=D.map((d,j)=>d.t==='pho'?'':`<span class="tdocw"><button class="tdoc${d.t==='bls'||d.t==='facs'?' tdsg':''}" data-tdv="${j}" title="Ouvrir">${d.t==='pho'?'📷':'📎'} ${esc(d.t==='pho'?'Photo':(TY[d.t]||'Document'))}</button><button class="tdocx" data-tdx="${j}" title="Supprimer ce document" aria-label="Supprimer ce document">✕</button></span>`).join('')+PP;
   it.querySelector('.st').appendChild(w);w.querySelectorAll('[data-tdv]').forEach(x=>x.onclick=()=>view(id,+x.dataset.tdv));w.querySelectorAll('[data-tdg]').forEach(x=>x.onclick=()=>gal(id));w.querySelectorAll('[data-tdx]').forEach(x=>x.onclick=()=>del(id,+x.dataset.tdx));
   const a=document.createElement('button');a.className='fbtn';a.textContent=D.length?'+ Doc':'Joindre BL/facture';a.onclick=()=>add(id);b.after(a);{const ph=document.createElement('button');ph.className='fbtn fsig fpho';ph.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Photo</span>';ph.title='Photo de la marchandise livrée';ph.onclick=()=>{const ov=add(id,'pho');const c=document.querySelector('#tdov #tdcf');if(c)c.click()};a.after(ph)}if(D.length){const n=document.createElement('button');n.className='fbtn';n.textContent='Envoyer';n.onclick=()=>send(id);a.after(n)}{const g=document.createElement('button');g.className='fbtn fsig';g.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5l3 3L8 16l-4 1 1-4z"/><path d="M4 21c2-2 3.5-2 5 0s3 2 5 0 3-2 6 0"/></svg><span>Faire signer</span>';g.onclick=()=>sign(id);a.after(g)}})}catch(e){}return r};
