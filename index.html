@@ -5362,7 +5362,7 @@ html body.on .adm2 .check.warn{border-radius:10px!important}
 html body.on nav#tabbar.tabbar{background:rgba(20,20,20,.75)!important;border-color:rgba(255,255,255,.1)!important}
 }
 
-@media (max-width:999px){html body.on #main section.hello .v2kpi .v2t .v2tl{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;font-size:12px!important;max-width:none!important;width:auto!important}html body.on #main section.hello .v2kpi .v2t{overflow:visible!important}}
+@media (max-width:999px){html body.on #main section.hello .v2kpi,html body.on #main section.adm2 .atiles{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(70px,1fr))!important;row-gap:12px!important}html body.on #main section.hello .v2kpi .v2t,html body.on #main section.adm2 .atiles .at{min-width:0!important;overflow:hidden!important;padding:0 3px!important;grid-column:auto!important}html body.on #main section.hello .v2kpi .v2t .v2tl,html body.on #main section.adm2 .atiles .at span{white-space:normal!important;overflow-wrap:normal;hyphens:manual;text-overflow:clip!important;font-size:11.5px!important;line-height:1.2!important;max-width:100%!important;width:auto!important;display:block}}
 @media (max-width:999px){html body.on #main .icg .hgrid .ht span.htop{padding:0!important;justify-content:center!important;align-content:center!important;box-sizing:border-box}html body.on #main .icg .hgrid .ht span.htop i.hti{display:grid!important;place-items:center!important;margin:0!important;width:auto!important;height:auto!important}html body.on .icpins{padding:6px 6px 8px!important;margin:4px -6px 10px!important}}
 .icbrand{display:none}@media (max-width:999px){html body.on .icbrand{display:flex}}
 </style>
@@ -5402,7 +5402,7 @@ function team(){const S=document.querySelector('#main section.hubp');if(!S||S.da
       b.innerHTML=`<span class="q" style="background:${col}">${fn==='ceramPage'?'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="17" r="2.5"/><circle cx="6" cy="7" r="2.5"/><path d="M8 8.5 20 18M8 15.5 20 6"/></svg>':i?i.innerHTML:''}</span><span class="x"><b>${t}</b><small>${esc(sub(n))}</small></span><span class="n${n?'':' z'}">${n}</span><span class="c">${typeof ic==='function'?ic('chevron'):''}</span>`;
       b.onclick=tl.onclick;tl.remove();box.appendChild(b)});
     if(box.children.length)S.querySelector('.hhead').after(box)}
-  {const fb=S.querySelector('.icfeat')||S.querySelector('.hhead');fb.after(pins)}
+  {const hh=S.querySelector('.hhead');if(hh)hh.after(pins);else S.prepend(pins)}
   const C=Object.keys(by).map(c=>[c,last(c)]).filter(x=>x[1]).sort((a,b)=>b[1].d-a[1].d).slice(0,3);
   /* 14/12 après-midi : les ronds suffisent → pas de tuile Messagerie ni de liste des messages */
   {const m=g&&g.querySelector('.ht[onclick^="chatPage"]');if(m)m.remove()}
