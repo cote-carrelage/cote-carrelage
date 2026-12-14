@@ -3591,6 +3591,40 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN calep */
 /* CALEPINAGES MULTIFORMAT (14/12/2026) : plans de pose avec % par format publiés par l'usine, copiés en image dans calepinages/ du site
    (pages du catalogue de la série). Bouton « Calepinage (% par format) » sur la fiche série (en-tête du groupe) et sur l'article.
@@ -3875,6 +3909,32 @@ try{const og=openGoto;openGoto=function(h){if(String(h).split(':')[0]==='sel'){c
 const sp0=selPage;window.selPage=function(...a){const r=sp0.apply(this,a);try{hook();dmBan()}catch(e){console.warn('dm',e)}return r};
 })();
 /* SUIVI:END */
+/* SUIVI:BEGIN photoserie */
+/* PHOTOS SÉRIE (14/12/2026) : une photo d'ambiance par série en haut de la fiche article (images du site ceramichecapri.it,
+   compressées ~40-80 Ko, dans photos/ du site). Exception test : YORK = aussi une vignette par coloris (surface du carreau).
+   Ajouter une série : une ligne dans PH (clé = « Usine|SÉRIE » comme dans le tarif) + l'image dans photos/. */
+(function(){
+const P='photos/';
+const PH={
+ 'Capri|BETON':['capri_beton.jpg'],'Capri|BOTTEGA':['capri_bottega.jpg'],'Capri|BOWERY':['capri_bowery.jpg'],'Capri|BRERA':['capri_brera.jpg'],
+ 'Capri|BRERA WALL 2.0':['capri_brerawall20.jpg'],'Capri|ETHOS':['capri_ethos.jpg'],'Capri|KANSAS':['capri_kansas.jpg'],'Capri|KENSINGTON':['capri_kensington.jpg'],
+ 'Capri|KONG':['capri_kong.jpg'],'Capri|MAISON':['capri_maison.jpg'],'Capri|MARMOREA':['capri_marmorea.jpg'],'Capri|MODICA 2.0':['capri_modica20.jpg'],
+ 'Capri|PIETRA DI MARAIS':['capri_pietradimarais.jpg'],'Capri|STORICA':['capri_storica.jpg'],'Capri|TRIBECA':['capri_tribeca.jpg'],'Capri|WOODLIKE':['capri_woodlike.jpg'],
+ 'Capri|PENTRA':['capri_pentra.jpg'],
+ 'Capri|YORK':['capri_york.jpg',{Beige:'capri_york_beige.jpg',Greige:'capri_york_greige.jpg',Grey:'capri_york_grey.jpg',White:'capri_york_white.jpg'}]
+};
+const st=document.createElement('style');st.textContent=`.phs{margin:0 0 10px}.phs .amb{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:12px;background:#eee}
+.phs .cols{display:flex;gap:8px;margin-top:8px;overflow-x:auto}.phs .cols a{flex:1 1 0;min-width:0;max-width:96px;text-align:center;font-size:12px;color:inherit;text-decoration:none}
+.phs .cols img{display:block;width:100%;aspect-ratio:1;height:auto;object-fit:cover;border-radius:8px;border:2px solid transparent}.phs .cols a.on img{border-color:#0a84ff}
+.phs small{display:block;color:#888;font-size:11px;margin-top:3px}`;document.head.appendChild(st);
+function html(r){const e=PH[String(r[0])+'|'+String(r[1]||'').toUpperCase()];if(!e)return '';
+  const cl=String(r[17]||'').toLowerCase();
+  const cols=e[1]?`<div class="cols">${Object.entries(e[1]).map(([c,f])=>`<a href="${P+f}" target="_blank" rel="noopener" class="${cl.includes(c.toLowerCase())?'on':''}"><img src="${P+f}" alt="${esc(r[1])} ${c}" loading="lazy">${c}</a>`).join('')}</div>`:'';
+  return `<div class="phs"><a href="${P+e[0]}" target="_blank" rel="noopener"><img class="amb" src="${P+e[0]}" alt="${esc(r[1])}" loading="lazy"></a>${cols}<small>Photo : catalogue ${esc(r[0])}</small></div>`}
+if(typeof detailHtml==='function'){const _d=detailHtml;detailHtml=function(i){const h=_d(i);let p='';try{p=html(R[i])}catch(e){}
+  return p&&h.startsWith('<div>')?'<div>'+p+h.slice(5):p+h}}
+})();
+/* SUIVI:END photoserie */
 /* SUIVI:BEGIN Code article -> coloris (09/12/2026, refait le 10/12/2026)
    r[26] = "WAAMB107=beige clair;WAAMB108=beige…" (refs_extra.json, rempli par export_data.py) ; autres usines : r[23] "REF (coloris) · REF2 (coloris2)".
    - recherche par code : le coloris du code est affiché sur la ligne et présélectionné dans « Couleur choisie » ;
