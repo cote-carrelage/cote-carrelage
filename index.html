@@ -3557,6 +3557,73 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* SUIVI:BEGIN calep */
+/* CALEPINAGES MULTIFORMAT (14/12/2026) : plans de pose avec % par format publiés par l'usine, copiés en image dans calepinages/ du site
+   (pages du catalogue de la série). Bouton « Calepinage (% par format) » sur la fiche série (en-tête du groupe) et sur l'article.
+   Ajouter une série : une ligne dans CAL (clé = « Usine|SÉRIE » exactement comme dans le tarif) + l'image dans calepinages/. */
+(function(){
+const CAL={
+ 'Herberia|TRANI':[['Schémas de pose Trani (1, 2 ou 3 formats, % par format)','calepinages/herberia-trani-schemas-pose.jpg','Catalogue Trani Herberia, p. 20-21']],
+ 'Settecento|AZTECA':[['Schémas de pose Azteca (% par format)','calepinages/settecento-azteca.jpg','Catalogue Azteca Settecento'],['Schémas multiformat Settecento','calepinages/settecento-schemas-multiformat.jpg','Handbook Settecento 2025'],['Tous les schémas Settecento (PDF, 109 pages)','calepinages/settecento-schemi-di-posa.pdf','settecento.com']],
+ 'Settecento|PROXI':[['Schémas de pose Proxi (% par format)','calepinages/settecento-proxi.jpg','Catalogue Proxi Settecento'],['Schémas multiformat Settecento','calepinages/settecento-schemas-multiformat.jpg','Handbook Settecento 2025'],['Tous les schémas Settecento (PDF, 109 pages)','calepinages/settecento-schemi-di-posa.pdf','settecento.com']],
+ 'Settecento|EVOQUE':[['Schémas 3ZC / 3ZD : 30x60 · 60x60 · 60x120 (% par format)','calepinages/settecento-schemas-multiformat.jpg','Handbook Settecento 2025, p. 190']],
+ 'Settecento|BLENDSTONE':[['Schémas de pose Blendstone (% par format)','calepinages/settecento-blendstone.jpg','Catalogue Blendstone Settecento']],
+ 'Settecento|REVERSE':[['Schémas de pose Reverse (% par format)','calepinages/settecento-reverse.jpg','Catalogue Reverse Settecento']],
+ 'Settecento|TERRE DEL SOLE':[['Schémas de pose Terre del Sole (% par format)','calepinages/settecento-terre-del-sole.jpg','Catalogue Terre del Sole Settecento']]};
+window.CALEP=CAL;
+const nk=s=>String(s||'').trim().toUpperCase();
+const of=(u,s)=>CAL[u+'|'+nk(s)]||null;
+const close=()=>{const o=document.getElementById('calov');if(o)o.remove()};
+window.calOpen=function(u,s,i){const L=of(u,s);if(!L)return;const d=L[i||0];
+  if(/\.pdf$/i.test(d[1])){window.open(d[1],'_blank','noopener');return}
+  close();const o=document.createElement('div');o.id='calov';
+  o.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))';
+  o.innerHTML=`<div style="display:flex;gap:8px;align-items:center;color:#fff;margin-bottom:8px"><b style="flex:1;font-size:15px">${esc(s)} · ${esc(d[0])}</b><button type="button" data-cz style="border:0;border-radius:10px;padding:8px 12px;font-size:14px;background:#fff;color:#1d1d1f;font-weight:600">Zoom</button><a href="${esc(d[1])}" target="_blank" rel="noopener" style="background:#fff;color:#1d1d1f;border-radius:10px;padding:8px 12px;font-size:14px;text-decoration:none">Ouvrir</a><button type="button" data-cx style="border:0;border-radius:10px;padding:8px 12px;font-size:14px;background:#fff;color:#1d1d1f;font-weight:600">Fermer</button></div><div data-cs style="flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:10px"><img src="${esc(d[1])}" alt="Calepinage ${esc(s)}" style="display:block;width:100%;height:auto"></div><div style="color:#ccc;font-size:12px;margin-top:6px">Source : ${esc(d[2]||'usine')}. Les % sont donnés par l’usine pour 1 m² posé : ajouter la chute habituelle.</div>`;
+  o.querySelector('[data-cx]').onclick=close;
+  o.querySelector('[data-cz]').onclick=()=>{const im=o.querySelector('img');im.style.width=im.style.width==='100%'?'260%':'100%'};
+  o.onclick=e=>{if(e.target===o)close()};document.body.appendChild(o)};
+const btns=(u,s,cls)=>{const L=of(u,s);if(!L)return '';return L.map((d,i)=>`<a href="${esc(d[1])}" class="${cls}" onclick="event.preventDefault();event.stopPropagation();calOpen(${esc(JSON.stringify(u))},${esc(JSON.stringify(s))},${i})" target="_blank" rel="noopener">${i?esc(d[0]):'Calepinage (% par format)'}</a>`).join(cls?' ':'')};
+if(typeof docRow==='function'){const _r=docRow;docRow=function(u,s){const h=_r(u,s),c=btns(u,s,'');if(!c)return h;
+  if(h&&h.includes('<div class="docl">'))return h.replace('<div class="docl">','<div class="docl">'+c);
+  return `<div class="docrow"><div class="docl">${c}</div></div>`+h}}
+if(typeof docBtns==='function'){const _b=docBtns;docBtns=function(u,s){const c=btns(u,s,'btn2 light copyl');return (_b(u,s)||'')+(c?' '+c:'')}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+})();
+/* SUIVI:END calep */
 /* SUIVI:BEGIN chatimg */
 /* Messagerie (11/12/2026) : une photo part en plusieurs morceaux. Si le téléphone se ferme avant la fin de l'envoi, les morceaux restants
    attendaient sur le téléphone et la photo restait « en cours de chargement » pour toujours chez les autres (vu : photo de Judicaël,
