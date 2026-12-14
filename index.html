@@ -3659,6 +3659,23 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN calep */
 /* CALEPINAGES MULTIFORMAT (14/12/2026) : plans de pose avec % par format publiés par l'usine, copiés en image dans calepinages/ du site
    (pages du catalogue de la série). Bouton « Calepinage (% par format) » sur la fiche série (en-tête du groupe) et sur l'article.
@@ -3982,7 +3999,7 @@ const sp0=selPage;window.selPage=function(...a){const r=sp0.apply(this,a);try{ho
 /* SUIVI:END */
 /* SUIVI:BEGIN photoserie */
 /* PHOTOS SÉRIE (14/12/2026) : une photo d'ambiance par série en haut de la fiche article (images du site ceramichecapri.it,
-   compressées ~40-80 Ko, dans photos/ du site). Exception test : YORK = aussi une vignette par coloris (surface du carreau).
+   compressées ~40-80 Ko, dans photos/ du site). Vignettes par coloris (surface du carreau) : York puis toutes les séries Capri trouvées sur le site (PHC).
    Ajouter une série : une ligne dans PH (clé = « Usine|SÉRIE » comme dans le tarif) + l'image dans photos/. */
 (function(){
 const P='photos/';
@@ -3994,6 +4011,9 @@ const PH={
  'Capri|PENTRA':['capri_pentra.jpg'],
  'Capri|YORK':['capri_york.jpg',{Beige:'capri_york_beige.jpg',Greige:'capri_york_greige.jpg',Grey:'capri_york_grey.jpg',White:'capri_york_white.jpg'}]
 };
+/* Vignettes par coloris (surface du carreau, site Capri) pour les autres séries */
+const PHC={"Capri|BETON":{"Clay":"capri_beton_c_clay.jpg","Grit":"capri_beton_c_grit.jpg","Land":"capri_beton_c_land.jpg","Lime":"capri_beton_c_lime.jpg","Rust":"capri_beton_c_rust.jpg"},"Capri|BOTTEGA":{"Abete":"capri_bottega_c_abete.jpg","Frassino":"capri_bottega_c_frassino.jpg","Noce":"capri_bottega_c_noce.jpg","Rovere":"capri_bottega_c_rovere.jpg"},"Capri|BOWERY":{"Arrow cold":"capri_bowery_c_arrowcold.jpg","Arrow warm":"capri_bowery_c_arrowwarm.jpg","Beige":"capri_bowery_c_beige.jpg","Grey":"capri_bowery_c_grey.jpg","Silver":"capri_bowery_c_silver.jpg","Taupe":"capri_bowery_c_taupe.jpg","White":"capri_bowery_c_white.jpg"},"Capri|BRERA":{"Antracite":"capri_brera_c_antracite.jpg","Beige":"capri_brera_c_beige.jpg","Bianco":"capri_brera_c_bianco.jpg","Grigio":"capri_brera_c_grigio.jpg"},"Capri|BRERA WALL 2.0":{"Beige":"capri_brerawall20_c_beige.jpg","Bianco":"capri_brerawall20_c_bianco.jpg","Grigio":"capri_brerawall20_c_grigio.jpg"},"Capri|ETHOS":{"Astra":"capri_ethos_c_astra.jpg","Crono":"capri_ethos_c_crono.jpg","Geo":"capri_ethos_c_geo.jpg","Leucos":"capri_ethos_c_leucos.jpg","Litos":"capri_ethos_c_litos.jpg"},"Capri|KANSAS":{"Beige":"capri_kansas_c_beige.jpg","Bianco":"capri_kansas_c_bianco.jpg","Miele":"capri_kansas_c_miele.jpg"},"Capri|KENSINGTON":{"Beige":"capri_kensington_c_beige.jpg","Grey":"capri_kensington_c_grey.jpg","Stripes beige":"capri_kensington_c_stripesbeige.jpg","Stripes grey":"capri_kensington_c_stripesgrey.jpg","Stripes white":"capri_kensington_c_stripeswhite.jpg","White":"capri_kensington_c_white.jpg"},"Capri|KONG":{"Antracite":"capri_kong_c_antracite.jpg","Beige":"capri_kong_c_beige.jpg","Bianco":"capri_kong_c_bianco.jpg","Grigio":"capri_kong_c_grigio.jpg"},"Capri|MAISON":{"Beige":"capri_maison_c_beige.jpg","Belleville":"capri_maison_c_belleville.jpg","Blanc":"capri_maison_c_blanc.jpg","Blue":"capri_maison_c_blue.jpg","Marais":"capri_maison_c_marais.jpg","Olive":"capri_maison_c_olive.jpg","Pigalle":"capri_maison_c_pigalle.jpg"},"Capri|MARMOREA":{"Amani":"capri_marmorea_c_amani.jpg","Calacatta Gold":"capri_marmorea_c_calacattagold.jpg","Marfil":"capri_marmorea_c_marfil.jpg","Pulpis Grey":"capri_marmorea_c_pulpisgrey.jpg","Statuario":"capri_marmorea_c_statuario.jpg"},"Capri|MODICA 2.0":{"Beige":"capri_modica20_c_beige.jpg","Botanica":"capri_modica20_c_botanica.jpg"},"Capri|PIETRA DI MARAIS":{"Bianco":"capri_pietradimarais_c_bianco.jpg","Greige":"capri_pietradimarais_c_greige.jpg","Grigio":"capri_pietradimarais_c_grigio.jpg","Nero":"capri_pietradimarais_c_nero.jpg"},"Capri|STORICA":{"Cream":"capri_storica_c_cream.jpg","Silver":"capri_storica_c_silver.jpg","White":"capri_storica_c_white.jpg"},"Capri|TRIBECA":{"Beige":"capri_tribeca_c_beige.jpg","Bianco":"capri_tribeca_c_bianco.jpg","Grigio":"capri_tribeca_c_grigio.jpg","Tortora":"capri_tribeca_c_tortora.jpg"},"Capri|WOODLIKE":{"Cherry":"capri_woodlike_c_cherry.jpg","Pino":"capri_woodlike_c_pino.jpg","Sandalo":"capri_woodlike_c_sandalo.jpg","Tiglio":"capri_woodlike_c_tiglio.jpg"}};
+for(const k in PHC)if(PH[k]&&!PH[k][1])PH[k][1]=PHC[k];
 /* Photo propre au format quand le site Capri en publie une (sinon photo de la série) */
 const PHF={"Capri|BETON":{"90x90":"capri_beton_90x90.jpg"},"Capri|BOTTEGA":{"20x120":"capri_bottega_20x120.jpg"},"Capri|BRERA":{"60x120":"capri_brera_60x120.jpg"},"Capri|BRERA WALL 2.0":{"25x75":"capri_brerawall20_25x75.jpg"},"Capri|ETHOS":{"60x120":"capri_ethos_60x120.jpg"},"Capri|MODICA 2.0":{"25x75":"capri_modica20_25x75.jpg"},"Capri|PIETRA DI MARAIS":{"60x120":"capri_pietradimarais_60x120.jpg"},"Capri|STORICA":{"60x120":"capri_storica_60x120.jpg"},"Capri|TRIBECA":{"60x120":"capri_tribeca_60x120.jpg"},"Capri|WOODLIKE":{"20x120":"capri_woodlike_20x120.jpg"},"Capri|YORK":{"90x90":"capri_york_90x90.jpg","60x120":"capri_york_60x120.jpg"}};
 /* Visionneuse plein écran : pincer pour zoomer, double-tap = x2,5 / retour, boutons + − */
@@ -4016,7 +4036,7 @@ function zoomOpen(src,cap){let o=document.getElementById('phzoom');if(o)o.remove
 window.phZoom=zoomOpen;
 document.addEventListener('click',e=>{const a=e.target.closest('.phs a[data-zoom]');if(!a)return;e.preventDefault();e.stopPropagation();zoomOpen(a.getAttribute('href'),a.dataset.zoom)},true);
 const st=document.createElement('style');st.textContent=`.phs{margin:0 0 10px}.phs .amb{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:12px;background:#eee}
-.phs .cols{display:flex;gap:8px;margin-top:8px;overflow-x:auto}.phs .cols a{flex:1 1 0;min-width:0;max-width:96px;text-align:center;font-size:12px;color:inherit;text-decoration:none}
+.phs .cols{display:flex;gap:8px;margin-top:8px;overflow-x:auto}.phs .cols a{flex:1 1 0;min-width:64px;max-width:96px;text-align:center;font-size:12px;color:inherit;text-decoration:none}
 .phs .cols img{display:block;width:100%;aspect-ratio:1;height:auto;object-fit:cover;border-radius:8px;border:2px solid transparent}.phs .cols a.on img{border-color:#0a84ff}
 .phs small{display:block;color:#888;font-size:11px;margin-top:3px}
 #phzoom{position:fixed;inset:0;z-index:10000;background:#000;display:flex;flex-direction:column}
@@ -4027,7 +4047,7 @@ const st=document.createElement('style');st.textContent=`.phs{margin:0 0 10px}.p
 #phzoom .zs img{display:block;width:100%;height:auto;margin:auto;flex:0 0 auto}`;document.head.appendChild(st);
 function html(r){const key=String(r[0])+'|'+String(r[1]||'').toUpperCase(),e=PH[key];if(!e)return '';
   const fm=String(r[2]||'').toLowerCase().replace(/\s/g,'').replace(',','.'),pf=(PHF[key]||{})[fm],main=pf||e[0],cap=esc(r[1])+(pf?' '+esc(r[2]):'');
-  const cl=String(r[17]||'').toLowerCase();
+  const cl=String(r[17]||'').toLowerCase().split(/\s*[,;]\s*/);
   const cols=e[1]?`<div class="cols">${Object.entries(e[1]).map(([c,f])=>`<a href="${P+f}" data-zoom="${esc(r[1])} ${c}" target="_blank" rel="noopener" class="${cl.includes(c.toLowerCase())?'on':''}"><img src="${P+f}" alt="${esc(r[1])} ${c}" loading="lazy">${c}</a>`).join('')}</div>`:'';
   return `<div class="phs"><a href="${P+main}" data-zoom="${cap}" target="_blank" rel="noopener"><img class="amb" src="${P+main}" alt="${cap}" loading="lazy"></a>${cols}<small>Photo${pf?' du format '+esc(r[2]):' de la série'} : catalogue ${esc(r[0])} · touchez pour zoomer</small></div>`}
 if(typeof detailHtml==='function'){const _d=detailHtml;detailHtml=function(i){const h=_d(i);let p='';try{p=html(R[i])}catch(e){}
