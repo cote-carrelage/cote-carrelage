@@ -3625,6 +3625,23 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN calep */
 /* CALEPINAGES MULTIFORMAT (14/12/2026) : plans de pose avec % par format publiés par l'usine, copiés en image dans calepinages/ du site
    (pages du catalogue de la série). Bouton « Calepinage (% par format) » sur la fiche série (en-tête du groupe) et sur l'article.
@@ -3923,14 +3940,42 @@ const PH={
  'Capri|PENTRA':['capri_pentra.jpg'],
  'Capri|YORK':['capri_york.jpg',{Beige:'capri_york_beige.jpg',Greige:'capri_york_greige.jpg',Grey:'capri_york_grey.jpg',White:'capri_york_white.jpg'}]
 };
+/* Photo propre au format quand le site Capri en publie une (sinon photo de la série) */
+const PHF={"Capri|BETON":{"90x90":"capri_beton_90x90.jpg"},"Capri|BOTTEGA":{"20x120":"capri_bottega_20x120.jpg"},"Capri|BRERA":{"60x120":"capri_brera_60x120.jpg"},"Capri|BRERA WALL 2.0":{"25x75":"capri_brerawall20_25x75.jpg"},"Capri|ETHOS":{"60x120":"capri_ethos_60x120.jpg"},"Capri|MODICA 2.0":{"25x75":"capri_modica20_25x75.jpg"},"Capri|PIETRA DI MARAIS":{"60x120":"capri_pietradimarais_60x120.jpg"},"Capri|STORICA":{"60x120":"capri_storica_60x120.jpg"},"Capri|TRIBECA":{"60x120":"capri_tribeca_60x120.jpg"},"Capri|WOODLIKE":{"20x120":"capri_woodlike_20x120.jpg"},"Capri|YORK":{"90x90":"capri_york_90x90.jpg","60x120":"capri_york_60x120.jpg"}};
+/* Visionneuse plein écran : pincer pour zoomer, double-tap = x2,5 / retour, boutons + − */
+function zoomOpen(src,cap){let o=document.getElementById('phzoom');if(o)o.remove();o=document.createElement('div');o.id='phzoom';
+  o.innerHTML=`<div class="zb"><button data-z="-1">−</button><button data-z="1">+</button><span>${esc(cap||'')}</span><button data-x>Fermer</button></div><div class="zs"><img src="${src}" alt=""></div>`;
+  document.body.appendChild(o);const sc=o.querySelector('.zs'),im=o.querySelector('img');let z=1;
+  const set=(nz,cx,cy)=>{nz=Math.max(1,Math.min(6,nz));const r=sc.getBoundingClientRect(),px=(sc.scrollLeft+(cx??r.width/2))/ (im.offsetWidth||1),py=(sc.scrollTop+(cy??r.height/2))/(im.offsetHeight||1);
+    z=nz;im.style.width=(z*100)+'%';sc.scrollLeft=px*im.offsetWidth-(cx??r.width/2);sc.scrollTop=py*im.offsetHeight-(cy??r.height/2)};
+  o.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>set(z*(b.dataset.z>0?1.6:1/1.6)));
+  const close=()=>o.remove();o.querySelector('[data-x]').onclick=close;
+  let d0=0,z0=1,lt=0;
+  sc.addEventListener('touchstart',e=>{if(e.touches.length===2){d0=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);z0=z}
+    else{const t=Date.now();if(t-lt<300){const r=sc.getBoundingClientRect();set(z>1.2?1:2.5,e.touches[0].clientX-r.left,e.touches[0].clientY-r.top);e.preventDefault()}lt=t}},{passive:false});
+  sc.addEventListener('touchmove',e=>{if(e.touches.length===2&&d0){e.preventDefault();const r=sc.getBoundingClientRect(),d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    set(z0*d/d0,(e.touches[0].clientX+e.touches[1].clientX)/2-r.left,(e.touches[0].clientY+e.touches[1].clientY)/2-r.top)}},{passive:false});
+  sc.addEventListener('touchend',e=>{if(e.touches.length<2)d0=0});
+  sc.addEventListener('dblclick',e=>{const r=sc.getBoundingClientRect();set(z>1.2?1:2.5,e.clientX-r.left,e.clientY-r.top)});
+  sc.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();const r=sc.getBoundingClientRect();set(z*(e.deltaY<0?1.15:1/1.15),e.clientX-r.left,e.clientY-r.top)}},{passive:false});
+  document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k)}})}
+window.phZoom=zoomOpen;
+document.addEventListener('click',e=>{const a=e.target.closest('.phs a[data-zoom]');if(!a)return;e.preventDefault();e.stopPropagation();zoomOpen(a.getAttribute('href'),a.dataset.zoom)},true);
 const st=document.createElement('style');st.textContent=`.phs{margin:0 0 10px}.phs .amb{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:12px;background:#eee}
 .phs .cols{display:flex;gap:8px;margin-top:8px;overflow-x:auto}.phs .cols a{flex:1 1 0;min-width:0;max-width:96px;text-align:center;font-size:12px;color:inherit;text-decoration:none}
 .phs .cols img{display:block;width:100%;aspect-ratio:1;height:auto;object-fit:cover;border-radius:8px;border:2px solid transparent}.phs .cols a.on img{border-color:#0a84ff}
-.phs small{display:block;color:#888;font-size:11px;margin-top:3px}`;document.head.appendChild(st);
-function html(r){const e=PH[String(r[0])+'|'+String(r[1]||'').toUpperCase()];if(!e)return '';
+.phs small{display:block;color:#888;font-size:11px;margin-top:3px}
+#phzoom{position:fixed;inset:0;z-index:10000;background:#000;display:flex;flex-direction:column}
+#phzoom .zb{display:flex;gap:8px;align-items:center;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;color:#ddd;font-size:13px}
+#phzoom .zb span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#phzoom button{border:0;border-radius:10px;padding:8px 13px;font-size:16px;background:#fff;color:#1d1d1f;font-weight:600}
+#phzoom .zs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;display:flex}
+#phzoom .zs img{display:block;width:100%;height:auto;margin:auto;flex:0 0 auto}`;document.head.appendChild(st);
+function html(r){const key=String(r[0])+'|'+String(r[1]||'').toUpperCase(),e=PH[key];if(!e)return '';
+  const fm=String(r[2]||'').toLowerCase().replace(/\s/g,'').replace(',','.'),pf=(PHF[key]||{})[fm],main=pf||e[0],cap=esc(r[1])+(pf?' '+esc(r[2]):'');
   const cl=String(r[17]||'').toLowerCase();
-  const cols=e[1]?`<div class="cols">${Object.entries(e[1]).map(([c,f])=>`<a href="${P+f}" target="_blank" rel="noopener" class="${cl.includes(c.toLowerCase())?'on':''}"><img src="${P+f}" alt="${esc(r[1])} ${c}" loading="lazy">${c}</a>`).join('')}</div>`:'';
-  return `<div class="phs"><a href="${P+e[0]}" target="_blank" rel="noopener"><img class="amb" src="${P+e[0]}" alt="${esc(r[1])}" loading="lazy"></a>${cols}<small>Photo : catalogue ${esc(r[0])}</small></div>`}
+  const cols=e[1]?`<div class="cols">${Object.entries(e[1]).map(([c,f])=>`<a href="${P+f}" data-zoom="${esc(r[1])} ${c}" target="_blank" rel="noopener" class="${cl.includes(c.toLowerCase())?'on':''}"><img src="${P+f}" alt="${esc(r[1])} ${c}" loading="lazy">${c}</a>`).join('')}</div>`:'';
+  return `<div class="phs"><a href="${P+main}" data-zoom="${cap}" target="_blank" rel="noopener"><img class="amb" src="${P+main}" alt="${cap}" loading="lazy"></a>${cols}<small>Photo${pf?' du format '+esc(r[2]):' de la série'} : catalogue ${esc(r[0])} · touchez pour zoomer</small></div>`}
 if(typeof detailHtml==='function'){const _d=detailHtml;detailHtml=function(i){const h=_d(i);let p='';try{p=html(R[i])}catch(e){}
   return p&&h.startsWith('<div>')?'<div>'+p+h.slice(5):p+h}}
 })();
