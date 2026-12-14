@@ -5363,6 +5363,7 @@ html body.on nav#tabbar.tabbar{background:rgba(20,20,20,.75)!important;border-co
 }
 
 @media (max-width:999px){html body.on #main section.hello .v2kpi .v2t .v2tl{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;font-size:12px!important;max-width:none!important;width:auto!important}html body.on #main section.hello .v2kpi .v2t{overflow:visible!important}}
+@media (max-width:999px){html body.on #main .icg .hgrid .ht span.htop{padding:0!important;justify-content:center!important;align-content:center!important;box-sizing:border-box}html body.on #main .icg .hgrid .ht span.htop i.hti{display:grid!important;place-items:center!important;margin:0!important;width:auto!important;height:auto!important}html body.on .icpins{padding:6px 6px 8px!important;margin:4px -6px 10px!important}}
 .icbrand{display:none}@media (max-width:999px){html body.on .icbrand{display:flex}}
 </style>
 <script id="ios-c-js">
@@ -5403,7 +5404,9 @@ function team(){const S=document.querySelector('#main section.hubp');if(!S||S.da
     if(box.children.length)S.querySelector('.hhead').after(box)}
   {const fb=S.querySelector('.icfeat')||S.querySelector('.hhead');fb.after(pins)}
   const C=Object.keys(by).map(c=>[c,last(c)]).filter(x=>x[1]).sort((a,b)=>b[1].d-a[1].d).slice(0,3);
-  if(C.length){const nm=c=>c==='*'?'Toute l’équipe':c.split('|').find(x=>x!==ccAl(me))||c;
+  /* 14/12 après-midi : les ronds suffisent → pas de tuile Messagerie ni de liste des messages */
+  {const m=g&&g.querySelector('.ht[onclick^="chatPage"]');if(m)m.remove()}
+  if(false&&C.length){const nm=c=>c==='*'?'Toute l’équipe':c.split('|').find(x=>x!==ccAl(me))||c;
     const w=document.createElement('div');w.innerHTML=`<div class="icmsg"><h4>Messages</h4><button type="button">Tout voir</button></div><div class="iclst">${C.map(([c,o])=>`<button type="button" class="${un(c)?'un':''}" data-c="${esc(c)}">${av(c==='*'?'*':nm(c))}<span class="t"><time>${whenS(o.d)}</time><b>${esc(nm(c))}</b><p>${o.from===me?'Vous : ':c==='*'?esc(o.from)+' : ':''}${esc(String(o.txt||'').slice(0,120))||'Photo'}</p></span></button>`).join('')}</div>`;
     w.querySelector('.icmsg button').onclick=()=>chatPage();w.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>chatPage(b.dataset.c));
     (g||pins).after(...w.children)}
