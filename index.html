@@ -1812,7 +1812,7 @@ const iso=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffse
 let GOTO=location.hash.length>1?decodeURIComponent(location.hash.slice(1)):null;if(GOTO)history.replaceState(null,'',location.pathname);
 function openGoto(h){const [k,a]=[h.split(':')[0],h.slice(h.indexOf(':')+1)];const has=h.includes(':');
   if(k==='chat')chatPage(has?a:undefined);else if(k==='trp'){if(has){const m=new Date();m.setHours(12,0,0,0);m.setDate(m.getDate()-((m.getDay()+6)%7));trpPage(Math.floor((new Date(a+'T12:00')-m)/(7*864e5)))}else trpPage()}
-  else if(k==='cal'){if(has){calPage.sel=a;const d=new Date(a+'T12:00'),n=new Date();calPage.m=(d.getFullYear()-n.getFullYear())*12+d.getMonth()-n.getMonth()}calPage()}else if(k==='msg')msgPage();else if(k==='rel')relPage();else if(k==='ceram')ceramPage();else if(k==='adm'){if(ISADM)admPage()}}
+  else if(k==='cal'){if(has){calPage.sel=a;const d=new Date(a+'T12:00'),n=new Date();calPage.m=(d.getFullYear()-n.getFullYear())*12+d.getMonth()-n.getMonth()}calPage()}else if(k==='msg')msgPage();else if(k==='rel')relPage();else if(k==='ceram')ceramPage();else if(k==='vpi')vpiPage();else if(k==='adm'){if(ISADM)admPage()}}
 function goHash(){if(!GOTO||GATED||!R.length)return;const h=GOTO;GOTO=null;openGoto(h);if(SY)syPull().then(()=>{if(!GATED)openGoto(h)})}
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.nav&&!window.NTF_ON){const hh=new URL(e.data.nav).hash.slice(1);if(hh){GOTO=decodeURIComponent(hh);goHash()}}});
 /* ---------- Onglet Équipe : messagerie, agenda, transport ---------- */
@@ -3924,7 +3924,7 @@ const hashOf=u=>{try{const h=new URL(u||'./',location.href).hash.slice(1);try{re
 function remOf(x){const T=x.title||'';let b=null;for(const [id,m] of msgs()){if(m.k!=='rem'&&m.k!=='req')continue;if(m.d>x.t+12e4||m.d<x.t-2592e5)continue;
   if((m.type&&(T===m.type||(m.prod&&T===m.type+' : '+m.prod)))||(m.prod&&T===m.prod)||(m.from&&T.endsWith('– '+m.from)&&(x.body||'').includes((m.txt||'').slice(0,40)))){if(!b||m.d>b[1].d)b=[id,m]}}return b}
 const full=x=>{const r=ISADM&&hashOf(x.url)==='adm'?remOf(x):null;return r&&r[1].txt&&r[1].txt.length>(x.body||'').length?r[1].txt:(x.body||'')};
-const LB={adm:'Admin',msg:'Messages',chat:'Messagerie',cal:'Agenda',trp:'Planning transport',val:'VALOCHE',ceram:'CERAM DECOUPE',sel:'Sélections',rel:'Relances',facm:'Factures manquantes',ctf:'Contrôle des factures'};
+const LB={adm:'Admin',msg:'Messages',chat:'Messagerie',cal:'Agenda',trp:'Planning transport',val:'VALOCHE',ceram:'CERAM DECOUPE',vpi:'VPI',sel:'Sélections',rel:'Relances',facm:'Factures manquantes',ctf:'Contrôle des factures'};
 const lab=x=>LB[hashOf(x.url).split(':')[0]]||'';
 const when=d=>new Date(d).toLocaleString('fr-FR',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 let touch=0;['pointerdown','keydown'].forEach(e=>document.addEventListener(e,()=>{touch=Date.now()},true));
