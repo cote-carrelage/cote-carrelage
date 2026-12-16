@@ -1980,17 +1980,22 @@ function vpiEnt(id,liv,e,t,fd,q){const A=vpiRestE(e),part=!e.rec&&(e.ph||[]).len
     <ul class="vpia">${A.map(li).join('')}</ul>${hist}${form}
     <div class="acts">${e.rec?`<span class="muted">Récupérée${e.rby&&e.rby!=='BL VPI'?' par '+esc(e.rby):''}${e.rd?' le '+new Date(e.rd).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'}):''}</span>${e.bl?` <b class="vbl">${ic('check')} BL VPI reçu</b>`:''} <button class="fbtn" data-vun="${id}|${esc(liv)}">Annuler</button>`:
       ed?'':`<button class="btn2" data-vrec="${id}|${esc(liv)}">${part?'Reste récupéré':'Tout récupéré'}</button>${A.some(a=>a.q!=null)?`<button class="btn2 light" data-vpar="${id}|${esc(liv)}">Récupération partielle</button>`:''}${part?` <button class="fbtn" data-vun="${id}|${esc(liv)}">Annuler la dernière</button>`:''}${part&&e.bl?` <b class="vbl">${ic('check')} BL VPI reçu</b>`:''}`}</div></div>`}
+/* 16/12/2026 : notre commande comparée aux confirmations VPI (o.man, calculé par le PC) ; o.sol = « ne plus attendre » */
+const vpiMan=o=>o.sol?[]:(o.man||[]),vpiAtt=o=>vpiMan(o).some(a=>a.c<a.q);
+function vpiManH(id,o,q){const M=vpiMan(o);if(!M.length)return '';
+  return `<div class="vpie wait"><div class="vpit"><span>⚠️ <b>${vpiAtt(o)?'Pas disponible ou quantité incomplète':'Quantité différente de notre commande'}</b></span></div><ul class="vpia">${M.map(a=>`<li><b>${q(a.q)}</b> ${esc(a.l||'')} <b class="vrest">${a.c<=0?'non disponible':a.c<a.q?`${q(a.c)} confirmé${a.c>1?'s':''}, manque ${q(a.q-a.c)}`:`${q(a.c)} confirmés au lieu de ${q(a.q)}`}</b></li>`).join('')}</ul>${o.note?`<small class="muted">Message VPI : ${esc(o.note)}</small>`:''}
+    <div class="acts"><button class="fbtn" data-vsol="${id}">Ne plus attendre</button></div></div>`}
 function vpiPage(){if(!vpiOK())return;setTab('hub');scrollTo(0,0);const M=document.getElementById('main'),t=iso(new Date());
   const fd=d=>d?new Date(d.slice(0,10)+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'2-digit',month:'2-digit'}):'',
     q=x=>(+x||0).toLocaleString('fr-FR'),
     arts=A=>`<ul class="vpia">${(A||[]).map(a=>`<li><b>${q(a.q)} ${esc(a.u||'')}</b> ${esc(a.l||'')}${a.g?' <small class="muted">(gratuit)</small>':''}</li>`).join('')}</ul>`;
   const L=vpiL().map(([id,o])=>{const E=Object.entries(o.liv||{}).sort((a,b)=>(a[1].dispo||'')<(b[1].dispo||'')?-1:1),R=vpiReste(o);
-    return {id,o,E,R,todo:E.some(([k,e])=>!e.rec),fini:E.length&&E.every(([k,e])=>e.rec)&&!R.length}});
+    return {id,o,E,R,todo:E.some(([k,e])=>!e.rec),att:vpiAtt(o),fini:E.length&&E.every(([k,e])=>e.rec)&&!R.length&&!vpiAtt(o)}});
   const card=x=>{const o=x.o;return `<div class="vpic${x.fini?' done':''}"><div class="vpih"><b>Cde ${esc(o.n||x.id.slice(8))}${o.ref?' · '+esc(o.ref):''}</b><small class="muted">${o.d?'reçue le '+fd(o.d):''}</small></div>
     ${x.E.map(([liv,e])=>vpiEnt(x.id,liv,e,t,fd,q)).join('')}
-    ${x.R.length?`<div class="vpie wait"><div class="vpit"><span>⏳ <b>${x.E.length?'Reste en attente chez VPI':'Pas encore disponible'}</b> <small class="muted">· en cours de traitement${o.recap&&o.recap.bdc?' (articles de notre bon de commande)':''}</small></span></div>${arts(x.R)}</div>`:''}</div>`};
+    ${x.R.length?`<div class="vpie wait"><div class="vpit"><span>⏳ <b>${x.E.length?'Reste en attente chez VPI':'Pas encore disponible'}</b> <small class="muted">· en cours de traitement${o.recap&&o.recap.bdc?' (articles de notre bon de commande)':''}</small></span></div>${arts(x.R)}</div>`:''}${vpiManH(x.id,o,q)}</div>`};
   const A=L.filter(x=>x.todo).sort((a,b)=>((a.E.find(([k,e])=>!e.rec)||[,{}])[1].dispo||'')<((b.E.find(([k,e])=>!e.rec)||[,{}])[1].dispo||'')?-1:1),
-    W=L.filter(x=>!x.todo&&x.R.length),DA=L.filter(x=>x.fini).sort((a,b)=>(b.o.m||0)-(a.o.m||0)),D=DA.slice(0,vpiPage.more||2);
+    W=L.filter(x=>!x.todo&&(x.R.length||x.att)),DA=L.filter(x=>x.fini).sort((a,b)=>(b.o.m||0)-(a.o.m||0)),D=DA.slice(0,vpiPage.more||2);
   M.innerHTML=`<section class="rem-page plin sel"><h1>VPI</h1><p class="muted">Confirmations VPI reçues par mail (le mail reste dans la boîte). Cochez « récupérée » quand la marchandise a été enlevée à Noyelles-Godault : à la réception du BL VPI par mail, c’est fait automatiquement (BL VPI reçu).</p>
   <h2 class="cur">À récupérer (${A.length})</h2>${A.length?A.map(card).join(''):'<p class="muted">Rien à récupérer.</p>'}
   ${W.length?`<h2 class="cur">En attente chez VPI (${W.length})</h2>${W.map(card).join('')}`:''}
@@ -2003,6 +2008,7 @@ function vpiPage(){if(!vpiOK())return;setTab('hub');scrollTo(0,0);const M=docume
   M.querySelectorAll('[data-vrec]').forEach(b=>b.onclick=()=>{const x=get(b.dataset.vrec);if(!x)return;const Q={};vpiRestE(x.e).forEach(a=>{if(a.r>0)Q[vpiK(a)]=a.r});
     if(Object.keys(Q).length)add(x,Q);x.e.rec=1;x.e.rby=myName()||'';x.e.rd=Date.now();save(x,'Enlèvement marqué récupéré.')});
   M.querySelectorAll('[data-vpar]').forEach(b=>b.onclick=()=>{vpiEnt.ed=b.dataset.vpar;vpiPage();const f=M.querySelector('[data-vq]');if(f){f.scrollIntoView({block:'center'});f.focus()}});
+  M.querySelectorAll('[data-vsol]').forEach(b=>b.onclick=()=>{const id=b.dataset.vsol,o=GS.inf[id];if(!o||!confirm('Ne plus attendre ces produits sur cette commande ?'))return;o.sol=1;save({id,o},'Produits manquants retirés de la commande.')});
   M.querySelectorAll('[data-vpno]').forEach(b=>b.onclick=()=>{vpiEnt.ed=null;vpiPage()});
   M.querySelectorAll('[data-vpok]').forEach(b=>b.onclick=()=>{const x=get(b.dataset.vpok);if(!x)return;const Q={};M.querySelectorAll('[data-vq]').forEach(i=>{const v=Math.floor(+i.value||0);if(v>0)Q[i.dataset.vq]=Math.min(v,+i.max||v)});
     if(!Object.keys(Q).length){toast('Indiquez au moins une quantité récupérée.');return}add(x,Q);save(x,x.e.rec?'Tout est récupéré : enlèvement terminé.':'Récupération partielle enregistrée : la commande reste en cours.')});
