@@ -5527,5 +5527,69 @@ const tp=window.trpPage;if(typeof tp==='function')window.trpPage=trpPage=functio
 })();
 </script>
 <!-- IOS-C:END -->
+<script>
+/* REFRESH:BEGIN (17/12/2026) actualisation automatique + « tirer pour actualiser » + nouvelle version de l'appli */
+(function(){
+  if(typeof syPull!=='function'||window.__ccRefresh)return;window.__ccRefresh=1;
+  const H={t:0,hid:0,busy:0};let BOOTV='';
+  /* une page se redessine seule seulement si personne n'est en train d'y écrire */
+  const typing=()=>{const a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.id!=='q')};
+  const dirty=()=>{const m=document.getElementById('main');if(!m)return false;
+    for(const e of m.querySelectorAll('input,textarea,select')){if(e.type==='checkbox'||e.type==='radio'){if(e.checked!==e.defaultChecked)return true}
+      else if(e.tagName==='SELECT'){for(const o of e.options)if(o.selected!==o.defaultSelected)return true}
+      else if(e.type!=='file'&&e.type!=='search'&&e.value!==e.defaultValue)return true}return false};
+  const overlay=()=>{if(document.getElementById('tdov')||document.getElementById('sdsh')||document.getElementById('tsave')||document.body.classList.contains('present'))return true;
+    for(const e of document.body.children){if(e.id==='main'||e.id==='ccptr'||e.hidden||/tabbar|bar/.test(e.className||''))continue;const c=getComputedStyle(e);
+      if(c.position==='fixed'&&c.display!=='none'&&c.visibility!=='hidden'&&e.offsetWidth>innerWidth*.6&&e.offsetHeight>innerHeight*.4)return true}return false};
+  const calm=()=>!(typeof GATED!=='undefined'&&GATED)&&!typing()&&!dirty()&&!overlay()&&Date.now()-H.t>2500;
+  const EDIT={calPage:0,ceramPage:0,trpPage:1};          /* position de l'argument « en modification » */
+  const SKIP=['chatPage','msgPage','hubPage','selPage','calcPage','trpPage'];   /* déjà gérées ailleurs (messagerie, planning auto, sélection) */
+  function redraw(force){if(!calm())return;const top=(NAV.s[NAV.s.length-1])||{},n=top.n,a=top.a||[];
+    if(!n){if(force&&document.body.classList.contains('home')&&!((window.qi&&qi.value)||'').trim()){try{render()}catch(x){}}return}
+    if(n in EDIT&&a[EDIT[n]])return;
+    if(n==='selPage'){if(force)try{selKeep()}catch(x){}return}
+    if(n==='chatPage'||(!force&&SKIP.includes(n)))return;
+    if(typeof window[n]!=='function')return;const y=scrollY;NAV.r=1;try{window[n](...a)}catch(x){}finally{NAV.r=0}scrollTo(0,y)}
+  const pl=syPull;syPull=function(){return Promise.resolve(pl.apply(this,arguments)).then(ch=>{if(ch)try{redraw(false)}catch(x){}return ch})};
+  /* nouvelle version publiée ? (en-têtes de index.html, sans le télécharger) */
+  async function ver(){try{const r=await fetch('./index.html',{method:'HEAD',cache:'no-store'});return r.headers.get('etag')||r.headers.get('last-modified')||''}catch(x){return ''}}
+  ver().then(v=>{BOOTV=v});
+  async function newer(){if(!BOOTV)return false;const v=await ver();return !!v&&v!==BOOTV}
+  function pill(){if(document.getElementById('ccnv'))return;const b=document.createElement('button');b.id='ccnv';b.textContent='Nouvelle version · Mettre à jour';b.onclick=()=>location.reload();document.body.appendChild(b)}
+  /* tirer pour actualiser */
+  async function now(user){if(H.busy)return;H.busy=1;const el=ind();if(user)el.classList.add('on','spin');
+    try{if(user&&await newer()&&!dirty()){location.reload();return}
+      const t0=+LS.get('cc_sync_t',0)||0;if(user&&t0)LS.set('cc_sync_t',Math.max(0,t0-36e5));   /* relit la dernière heure */
+      await syPull();if(user){H.t=0;redraw(true);try{toast('Actualisé')}catch(x){}}}
+    finally{H.busy=0;if(user)setTimeout(()=>{el.classList.remove('on','spin','go');el.style.transform=''},250)}}
+  function ind(){let e=document.getElementById('ccptr');if(!e){e=document.createElement('div');e.id='ccptr';e.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg>';document.body.appendChild(e)}return e}
+  {let y0=null,x0=0,d=0;const scrolled=t=>{for(let e=t;e&&e!==document.body;e=e.parentElement){if(e.scrollTop>0&&e.scrollHeight>e.clientHeight+4)return true}return false};
+    document.addEventListener('touchstart',e=>{H.t=Date.now();y0=null;if(e.touches.length>1||scrollY>0||H.busy||(typeof GATED!=='undefined'&&GATED)||overlay())return;const t=e.target;
+      if(t.closest&&t.closest('input,textarea,select,#side,.tabbar,.mact'))return;if(scrolled(t))return;y0=e.touches[0].clientY;x0=e.touches[0].clientX;d=0},{passive:true});
+    document.addEventListener('touchmove',e=>{H.t=Date.now();if(y0==null)return;const p=e.touches[0];d=p.clientY-y0;if(Math.abs(p.clientX-x0)>Math.abs(d)||scrollY>0){y0=null;ind().classList.remove('on');return}
+      if(d>10){const el=ind(),k=Math.min(d,110);el.classList.add('on');el.style.transform='translate(-50%,'+(k*.55)+'px) rotate('+(k*3)+'deg)';el.classList.toggle('go',d>75)}},{passive:true});
+    document.addEventListener('touchend',()=>{H.t=Date.now();if(y0==null)return;y0=null;const el=ind();if(d>75){el.style.transform='translate(-50%,40px)';now(true)}else{el.classList.remove('on','go');el.style.transform=''}},{passive:true});}
+  /* automatique : toutes les 20 s quand l'appli est à l'écran, et dès qu'on y revient */
+  setInterval(()=>{if(!document.hidden&&navigator.onLine!==false)now(false)},20000);
+  async function back(){const away=H.hid?Date.now()-H.hid:0;H.hid=0;now(false);
+    if(await newer()){if(away>3e5&&!dirty()&&!overlay()&&!typing())location.reload();else pill()}}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)H.hid=Date.now();else back()});
+  addEventListener('pageshow',e=>{if(e.persisted)back()});addEventListener('online',()=>now(false));
+  setInterval(()=>{if(!document.hidden)newer().then(n=>{if(n)pill()})},6e5);
+  window.ccRefresh=()=>now(true);
+})();
+/* REFRESH:END */
+</script>
+<style>
+/* REFRESH:BEGIN */
+#ccptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:9999;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:#fff;color:#111;border:.5px solid rgba(0,0,0,.12);box-shadow:0 2px 10px rgba(0,0,0,.08);transform:translate(-50%,-60px);opacity:0;transition:opacity .15s;pointer-events:none}
+#ccptr.on{opacity:1}#ccptr.go{color:#000}#ccptr.spin svg{animation:ccspin .8s linear infinite}
+@keyframes ccspin{to{transform:rotate(360deg)}}
+#ccnv{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);z-index:9998;border:.5px solid rgba(0,0,0,.15);background:#fff;color:#111;
+  border-radius:999px;padding:8px 14px;font:500 13px -apple-system,system-ui,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.1)}
+@media (prefers-color-scheme:dark){#ccptr,#ccnv{background:#1c1c1e;color:#f2f2f2;border-color:rgba(255,255,255,.15)}}
+/* REFRESH:END */
+</style>
 </body>
 </html>
