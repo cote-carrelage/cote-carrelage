@@ -5610,182 +5610,6 @@ const tp=window.trpPage;if(typeof tp==='function')window.trpPage=trpPage=functio
 @media (prefers-color-scheme:dark){#ccptr,#ccnv{background:#1c1c1e;color:#f2f2f2;border-color:rgba(255,255,255,.15)}}
 /* REFRESH:END */
 </style>
-<style id="amelio-css">
-/* AMELIO:BEGIN (17/12/2026) améliorations validées : formule de prix cachée, statut des commandes, hausses, Sélection allégée, PC épuré */
-/* 1. formule de prix : plus jamais à l'écran (elle est dans Admin > Formule de prix) */
-html body #foot{display:none!important}
-.amformule{margin:14px 0;border:1px solid var(--line,#e5e5ea);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--ink2,#6b6b70)}
-.amformule summary{cursor:pointer;font-weight:600;color:var(--ink,#1c1c1e)}
-.amformule p{margin:8px 0 0;line-height:1.45}
-/* 5. statut de commande */
-.amst{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:18px;white-space:nowrap;vertical-align:middle;background:rgba(118,118,128,.12);color:#3a3a3c}
-.amst::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
-.amst.s1{background:#F3E9DF;color:#8A4A22}.amst.s2{background:#E6EEF8;color:#2B5C9E}.amst.s3{background:#E7F1EA;color:#2F6B45}.amst.s4{background:#E7F1EA;color:#1F5A36}.amst.lost{background:rgba(118,118,128,.1);color:#8e8e93}
-.amup{display:inline-flex;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:18px;background:#FBE9E2;color:#A2401B;white-space:nowrap;vertical-align:middle}
-.clrow .cln .svtag,.clrow .cln .cmdtag{display:none!important}
-.amstep{display:flex;gap:0;margin:10px 0 14px;padding:12px 14px;border:1px solid var(--line,#e5e5ea);border-radius:14px;background:var(--surface,#fff)}
-.amstep>div{flex:1 1 0;min-width:0;position:relative;text-align:center;font-size:12px;color:#8e8e93}
-.amstep>div::before{content:"";display:block;width:12px;height:12px;margin:0 auto 6px;border-radius:50%;border:1.5px solid #c7c7cc;background:var(--surface,#fff);position:relative;z-index:1}
-.amstep>div::after{content:"";position:absolute;top:6px;left:calc(-50% + 8px);right:calc(50% + 8px);height:1.5px;background:#d1d1d6}
-.amstep>div:first-child::after{display:none}
-.amstep>div.ok{color:var(--ink,#1c1c1e)}.amstep>div.ok::before{background:#1c1c1e;border-color:#1c1c1e}.amstep>div.ok::after{background:#1c1c1e}
-.amstep>div.cur{color:var(--ink,#1c1c1e);font-weight:600}.amstep>div.cur::before{background:#B5532C;border-color:#B5532C}
-.amstep small{display:block;font-size:11px;color:#8e8e93;font-weight:400;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:999px){.amstep{padding:10px 4px}.amstep>div{font-size:10.5px;letter-spacing:-.1px}.amstep small{font-size:10px}}
-.amstep.lost{justify-content:center;color:#8e8e93;font-size:13px}
-.amhz{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:11px 14px;border:1px solid #F0D3C6;border-radius:12px;background:#FDF5F1;color:#8A3A18;font:inherit;font-size:14px;text-align:left;cursor:pointer}
-.amhz b{font-weight:600}.amhz u{margin-left:auto;white-space:nowrap}
-/* 9. actualisation (tirer vers le bas, synchro auto) : la page se redessine sans rejouer les animations d'entrée (effet de clignotement) */
-body.ccquiet #main,body.ccquiet #main *{animation:none!important;transition:none!important}
-/* 3. Sélection : case « tarifs pro » en interrupteur */
-.selp label.chute{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap}
-.selp label.chute>input#spro{-webkit-appearance:none!important;appearance:none!important;position:relative!important;flex:0 0 auto!important;width:40px!important;min-width:40px!important;height:24px!important;margin:0!important;padding:0!important;border:0!important;border-radius:999px!important;background:#d1d1d6!important;box-shadow:none!important;cursor:pointer;transition:background .2s}
-.selp label.chute>input#spro::after{content:""!important;display:block!important;position:absolute!important;top:2px!important;left:2px!important;width:20px!important;height:20px!important;border:0!important;border-radius:50%!important;background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
-.selp label.chute>input#spro:checked{background:#1c1c1e!important}.selp label.chute>input#spro:checked::after{transform:translateX(16px)!important}
-.amempty{display:none!important}
-@media (prefers-color-scheme:dark){
- .amst{background:rgba(255,255,255,.1);color:#d1d1d6}.amst.s1{background:#3a2a20;color:#F0B58F}.amst.s2{background:#1d2a3c;color:#9DB8F5}.amst.s3,.amst.s4{background:#1d3326;color:#8FD3A8}
- .amup{background:#3a2420;color:#F2A387}.amhz{background:#2a1d18;border-color:#4a2e22;color:#F2B49A}
- .amstep>div.ok::before,.amstep>div.ok::after{background:#f2f2f7;border-color:#f2f2f7}
- .selp label.chute>input#spro{background:#48484a!important}.selp label.chute>input#spro:checked{background:#f2f2f7!important}.selp label.chute>input#spro:checked::after{background:#1c1c1e!important}
-}
-/* 2. PC au style épuré de l'iPhone : fond blanc, menu et en-tête à plat, lignes fines, plus d'ombres ni de pavés noirs */
-@media (min-width:1000px){
- :root{--am-bg:#FFFFFF;--am-sf:#FFFFFF;--am-tx:#1C1C1E;--am-t2:#8E8E93;--am-ln:rgba(60,60,67,.14);--am-hv:rgba(118,118,128,.10)}
- html body.on{background:var(--am-bg)!important}
- html body.on nav#tabbar.tabbar{top:0!important;left:0!important;bottom:0!important;height:100vh!important;border-radius:0!important;background:var(--am-bg)!important;border:0!important;border-right:1px solid var(--am-ln)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
- html body.on nav#tabbar.tabbar button{background:transparent!important;color:var(--am-tx)!important;box-shadow:none!important;font-weight:500!important}
- html body.on nav#tabbar.tabbar button:hover{background:var(--am-hv)!important}
- html body.on nav#tabbar.tabbar button[aria-current=page]{background:var(--am-hv)!important;color:var(--am-tx)!important;font-weight:650!important}
- html body.on nav#tabbar.tabbar button[aria-current=page] svg{stroke-width:2.1}
- html body.on header#bar.bar,html body.on header#bar.bar.scrolled{top:0!important;margin-top:0!important;border-radius:0!important;background:rgba(255,255,255,.92)!important;border:0!important;border-bottom:1px solid var(--am-ln)!important;box-shadow:none!important}
- html body.on #bar .search{border:0!important;box-shadow:none!important;background:rgba(118,118,128,.10)!important;border-radius:11px!important}
- html body.on #bar .search input{background:transparent!important;border:0!important;box-shadow:none!important}
- html body.on #bar .navb,html body.on #bar .msgq,html body.on #bar .tool{background:transparent!important;box-shadow:none!important;border:0!important;color:var(--am-tx)!important}
- html body.on #bar .pahide{background:transparent!important;box-shadow:none!important;border:1px solid var(--am-ln)!important;color:var(--am-tx)!important}
- html body.on.hidepa #bar .pahide{color:#B5532C!important}
- /* cartes : blanches à filet fin, sans ombre */
- html body.on #main .v2t,html body.on #main .v2todo,html body.on #main .v2recent,html body.on #main .v2agl,html body.on #main .qt,html body.on #main .ht,html body.on #main .clist,html body.on #main .v2cli,html body.on #main .calcmenu>*,html body.on #main .cmdb,html body.on #main .sitem,html body.on #main .selp>.acts,html body.on #main .selp>.acts::before,html body.on .v2side,html body.on #main .tc2{background:var(--am-sf)!important;box-shadow:none!important;border:1px solid var(--am-ln)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
- html body.on #main .v2recent .v2rr{border:0!important}
- html body.on #main .v2recent .v2rr+.v2rr{border-top:1px solid var(--am-ln)!important}
- html body.on #main .v2rr:hover,html body.on #main .clrow:hover{background:var(--am-hv)!important}
- html body.on #main .clrow.on{background:var(--am-hv)!important}
- /* raccourcis : icônes au trait dans un rond, comme sur l'iPhone */
- html body.on #main .qt .ic,html body.on #main .qt>svg,html body.on #main .qt i,html body.on #main .ht .hti{background:transparent!important;color:var(--am-tx)!important;border:1px solid var(--am-ln)!important;border-radius:50%!important;box-shadow:none!important}
- html body.on #main .qt .ic svg,html body.on #main .qt i svg,html body.on #main .ht .hti svg{color:var(--am-tx)!important;stroke:currentColor}
- html body.on #main .btn2.light{background:rgba(118,118,128,.10)!important;border:0!important;box-shadow:none!important}
- html body.on #main .v2newb,html body.on #v2fab{box-shadow:none!important;background:#1C1C1E!important}
- /* Équipe : en liste, comme sur l'iPhone */
- html body.on #main .hub2 .hgrid{display:flex!important;flex-direction:column!important;gap:0!important;max-width:760px;border:1px solid var(--am-ln);border-radius:14px;overflow:hidden}
- html body.on #main .hub2 .hgrid>.ht{display:grid!important;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;min-height:0!important;height:auto!important;padding:12px 16px!important;border:0!important;border-radius:0!important;background:transparent!important}
- html body.on #main .hub2 .hgrid>.ht+.ht{border-top:1px solid var(--am-ln)!important}
- html body.on #main .hub2 .hgrid>.ht:hover{background:var(--am-hv)!important}
- html body.on #main .hub2 .hgrid>.ht .htop{grid-row:1/3;grid-column:1;margin:0!important}
- html body.on #main .hub2 .hgrid>.ht .hti{width:40px!important;height:40px!important;display:flex!important;align-items:center;justify-content:center}
- html body.on #main .hub2 .hgrid>.ht .htt{grid-column:2;margin:0!important;font-size:15px}
- html body.on #main .hub2 .hgrid>.ht .hts{grid-column:2;margin:0!important}
-}
-@media (min-width:1000px) and (prefers-color-scheme:dark){
- :root{--am-bg:#000000;--am-sf:#1C1C1E;--am-tx:#F2F2F7;--am-t2:#8E8E93;--am-ln:rgba(255,255,255,.14);--am-hv:rgba(255,255,255,.08)}
- html body.on header#bar.bar,html body.on header#bar.bar.scrolled{background:rgba(0,0,0,.9)!important}
- html body.on #main .v2newb,html body.on #v2fab{background:#F2F2F7!important;color:#000!important}
-}
-/* AMELIO:END */
-</style>
-<script id="amelio-js">
-/* AMELIO:BEGIN (17/12/2026) */
-(function(){
-  if(window.__ccAmelio)return;window.__ccAmelio=1;
-  const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const td=()=>new Date().toISOString().slice(0,10);
-  const dm=d=>{const x=new Date(String(d).slice(0,10)+'T12:00');return isNaN(x)?'':String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')};
-  const S=()=>{try{return SEL()}catch(e){return {list:{}}}};
-  /* ---------- 5. statut de commande d'une sélection ---------- */
-  const STEPS=['Devis','Commandé','En camion','Reçu','Livré'];
-  function stage(id,x){
-    if(!x)return null;
-    if(x.res==='ref')return {k:-1,t:'Perdu'};
-    let L=[];try{L=(typeof cmdFor==='function'?cmdFor(x):[]).filter(o=>String(o.st||'').toLowerCase()!=='annulé')}catch(e){}
-    let done=false;try{const T=(GS.trp||{})['trp:sel'+id];done=!!(T&&T.done)}catch(e){}
-    if(done)return {k:4,t:'Livré',d:((GS.trp||{})['trp:sel'+id]||{}).dt};
-    const st=o=>String(o.st||'').toLowerCase();
-    if(L.length&&L.every(o=>st(o)==='reçu'))return {k:3,t:'Reçu'+(x.livd?' · livraison '+dm(x.livd):'')};
-    const go=L.filter(o=>st(o)==='chargé');
-    if(go.length)return {k:2,t:'En camion'+(go[0].s?' du '+dm(go[0].s):'')};
-    const wk=L.filter(o=>st(o)!=='reçu'&&o.s).sort((a,b)=>a.s<b.s?-1:1)[0];
-    if(L.length||x.res==='acc'||x.cmd)return {k:1,t:wk?'Camion du '+dm(wk.s):'Commandé'};
-    if(!(x.items||[]).length)return null;
-    return {k:0,t:x.dv?'Devis envoyé':'Devis à faire'};
-  }
-  const hz=x=>{try{return (x&&x.res!=='ref'&&x.res!=='acc'&&window.SUIVI&&SUIVI.hausseOf)?SUIVI.hausseOf(x):[]}catch(e){return []}};
-  const pill=g=>g?`<span class="amst ${g.k<0?'lost':'s'+g.k}">${E(g.t)}</span>`:'';
-  function decoSel(M){
-    const s=S();
-    M.querySelectorAll('.clrow[data-open]').forEach(b=>{if(b.dataset.am)return;b.dataset.am=1;const id=b.dataset.open,x=s.list[id];if(!x)return;
-      const n=b.querySelector('.cln');if(!n)return;n.insertAdjacentHTML('beforeend',pill(stage(id,x)));
-      const H=hz(x);if(H.length)n.insertAdjacentHTML('beforeend','<span class="amup">hausse usine</span>');
-      /* 3. sélections vides et sans nom : on ne les liste plus (sauf celle ouverte) */
-      if(id!==s.cur&&!String(x.name||'').trim()&&!(x.items||[]).length)(b.closest('.sdw')||b).classList.add('amempty')});
-    const id=s.cur,x=s.list[id];
-    if(x&&!M.querySelector('.amstep')){const g=stage(id,x),h=M.querySelector('.curh');
-      if(g&&h){let html;if(g.k<0)html='<div class="amstep lost">Devis refusé / perdu</div>';
-        else html='<div class="amstep">'+STEPS.map((t,i)=>`<div class="${i<g.k||g.k===4?'ok':i===g.k?'cur':''}">${t}${i===g.k&&/\d{2}\/\d{2}/.test(g.t)?'<small>'+E((g.t.match(/(livraison )?\d{2}\/\d{2}/)||[''])[0])+'</small>':''}</div>`).join('')+'</div>';
-        h.insertAdjacentHTML('afterend',html)}}
-    /* 3. coordonnées repliées tant que la sélection est vide et sans nom */
-    if(x&&!String(x.name||'').trim()&&!(x.items||[]).length){const f=M.querySelector('details.v2cli');if(f&&!f.dataset.am){f.dataset.am=1;f.open=false}}
-  }
-  /* ---------- 6. hausses usine sur les devis en attente ---------- */
-  function hzList(){const s=S(),lim=new Date(Date.now()-120*864e5).toISOString().slice(0,10);let me='';try{me=(ME_U&&ME_U.n)||''}catch(e){}
-    return Object.entries(s.list).filter(([id,x])=>(x.dv||'')>=lim&&(!x.by||x.by===me||(typeof ISADM!=='undefined'&&ISADM))&&hz(x).length)}
-  function decoHome(M){const sec=M.querySelector('section.hello')||M.querySelector('section');if(!sec)return;
-    if(!sec.querySelector('.amhz')){const L=hzList();if(L.length){const b=document.createElement('button');b.type='button';b.className='amhz';
-      b.innerHTML=`<b>Hausse usine</b><span>${L.length} devis en attente ${L.length>1?'sont touchés':'est touché'} : ${E(L.slice(0,3).map(([i,x])=>x.name||'sans nom').join(', '))}${L.length>3?'…':''}</span><u>Voir</u>`;
-      b.onclick=()=>{if(L.length===1){const s=S();s.cur=L[0][0];try{LS.set('cc_sel',s)}catch(e){}try{selPage()}catch(e){}}else{try{dbPage()}catch(e){try{selPage()}catch(x){}}}};
-      const h=sec.querySelector('.hhead,.v2hero,h1');if(h&&h.parentNode===sec)h.insertAdjacentElement('afterend',b);else sec.prepend(b)}}
-    /* statut dans « Dernières sélections » */
-    const box=M.querySelector('.v2recent');if(box&&!box.dataset.am){box.dataset.am=1;const s=S(),by={};
-      Object.entries(s.list).forEach(([id,x])=>{by[(x.name||'Sans nom')+(x.chant?' · '+x.chant:'')]=[id,x]});
-      box.querySelectorAll('.v2rr').forEach(r=>{const b=r.querySelector('.v2rn b');if(!b)return;const e=by[b.textContent];if(!e)return;const g=stage(e[0],e[1]),sm=r.querySelector('.v2rn small')||b;if(g)sm.insertAdjacentHTML('beforeend',pill(g))})}
-  }
-  /* ---------- 1. formule de prix : dans Admin seulement ---------- */
-  function decoAdmin(M){const sec=M.querySelector('section');if(!sec||sec.querySelector('.amformule'))return;const f=document.getElementById('foot');if(!f||!f.textContent.trim())return;
-    const d=document.createElement('details');d.className='amformule';d.innerHTML='<summary>Formule de prix</summary><p></p>';d.querySelector('p').textContent=f.textContent;sec.appendChild(d)}
-  function deco(){const M=document.getElementById('main');if(!M)return;
-    try{if(M.querySelector('.selp'))decoSel(M)}catch(e){console.warn('AMELIO sel',e)}
-    try{if(document.body.classList.contains('home')||M.querySelector('section.hello'))decoHome(M)}catch(e){console.warn('AMELIO home',e)}
-    try{const a=document.querySelector('#admtab[aria-current=page]');if(a&&M.querySelector('section h1')&&/^Admin/.test(M.querySelector('section h1').textContent))decoAdmin(M)}catch(e){console.warn('AMELIO adm',e)}}
-  let q=0;const run=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;deco()})};
-  const start=()=>{const M=document.getElementById('main');if(!M)return setTimeout(start,300);new MutationObserver(run).observe(M,{childList:true,subtree:true});run()};
-  start();
-  /* ---------- 9. actualisation sans clignotement ---------- */
-  {let tq=0;const quiet=ms=>{document.body.classList.add('ccquiet');clearTimeout(tq);tq=setTimeout(()=>document.body.classList.remove('ccquiet'),ms)};
-   /* 10. une seule synchro à la fois (les appels rapprochés partagent la même) */
-   let inflight=null;window.__amLastPull=0;
-   const wrap=()=>{if(typeof syPull!=='function'||syPull.__amq)return;const p0=syPull;syPull=function(){if(inflight)return inflight;quiet(4000);window.__amLastPull=Date.now();
-     inflight=Promise.resolve(p0.apply(this,arguments)).finally(()=>{inflight=null;quiet(600)});return inflight};syPull.__amq=1};
-   wrap();setTimeout(wrap,3000);
-   const watch=()=>{const e=document.getElementById('ccptr');if(!e)return false;new MutationObserver(()=>{if(e.classList.contains('on')||e.classList.contains('spin'))quiet(1500)}).observe(e,{attributes:true,attributeFilter:['class']});return true};
-   if(!watch()){const mo=new MutationObserver(()=>{if(watch())mo.disconnect()});mo.observe(document.body,{childList:true})}
-   /* un vrai changement de page (menu, bouton) garde son animation */
-   document.addEventListener('click',()=>{document.body.classList.remove('ccquiet')},true);}
-  /* ---------- 10. rapidité entre profils (17/12) ---------- */
-  {const pull=()=>{try{if(typeof SY!=='undefined'&&SY&&typeof syPull==='function'&&navigator.onLine!==false)syPull()}catch(e){}};
-   /* a) une notification arrive (planning, message, agenda…) : on synchronise tout de suite */
-   if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&(e.data.ntf||e.data.nav))setTimeout(pull,200)});
-   /* b) toutes les 5 s sur Planning, Agenda, Messagerie, Équipe (20 s ailleurs, déjà en place) */
-   const LIVE=/^(trpPage|calPage|chatPage|msgPage|hubPage|ceramPage)$/;
-   setInterval(()=>{if(document.hidden)return;let n='';try{n=((NAV.s[NAV.s.length-1])||{}).n||''}catch(e){}
-     const live=LIVE.test(n)||!!document.querySelector('#main .trpp,#main .hubp,#main .chatp,#main .calp');if(!live)return;
-     if(Date.now()-(window.__amLastPull||0)<4500)return;pull()},5000);
-   /* c) planning, agenda, messages : envoyés tout de suite (au lieu d'attendre 1,5 s) */
-   const fast=id=>/^(trp|cal|msg|cht|psh):/.test(String(id));
-   const wrapD=()=>{if(typeof syDirty!=='function'||syDirty.__amf)return;const d0=syDirty;syDirty=function(id,del){const r=d0.apply(this,arguments);if(fast(id)&&typeof syFlush==='function'){clearTimeout(syDirty.t);syDirty.t=setTimeout(syFlush,120)}return r};syDirty.__amf=1};
-   wrapD();setTimeout(wrapD,3000);}
-  /* ---------- 8. une version plus récente a été servie par le cache : proposer la mise à jour ---------- */
-  if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.stale&&!document.getElementById('ccnv')){const b=document.createElement('button');b.id='ccnv';b.textContent='Nouvelle version · Mettre à jour';b.onclick=()=>location.reload();document.body.appendChild(b)}});
-})();
-/* AMELIO:END */
-</script>
 <!-- CERAMS:BEGIN (17/12/2026) CERAM découpe simplifié : onglets par statut, une ligne courte par découpe, détails au toucher.
      Ne touche ni aux données ni à GINO : enveloppe ceramPage() et réorganise l'affichage. Posé par Desktop\ux-ios\ceram_simple\apply_ceram_simple.py -->
 <style id="ceram-simple-css">
@@ -5933,5 +5757,180 @@ body.ccquiet #main,body.ccquiet #main *{animation:none!important;transition:none
 /* CERAMS-JS:END */
 </script>
 <!-- CERAMS:END -->
+<style id="amelio-css">
+/* AMELIO:BEGIN (17/12/2026) améliorations validées : formule de prix cachée, statut des commandes, hausses, Sélection allégée, PC épuré */
+/* 1. formule de prix : plus jamais à l'écran (elle est dans Admin > Formule de prix) */
+html body #foot{display:none!important}
+.amformule{margin:14px 0;border:1px solid var(--line,#e5e5ea);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--ink2,#6b6b70)}
+.amformule summary{cursor:pointer;font-weight:600;color:var(--ink,#1c1c1e)}
+.amformule p{margin:8px 0 0;line-height:1.45}
+/* 5. statut de commande */
+.amst{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:18px;white-space:nowrap;vertical-align:middle;background:rgba(118,118,128,.12);color:#3a3a3c}
+.amst::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
+.amst.s1{background:#F3E9DF;color:#8A4A22}.amst.s2{background:#E6EEF8;color:#2B5C9E}.amst.s3{background:#E7F1EA;color:#2F6B45}.amst.s4{background:#E7F1EA;color:#1F5A36}.amst.lost{background:rgba(118,118,128,.1);color:#8e8e93}
+.amup{display:inline-flex;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:18px;background:#FBE9E2;color:#A2401B;white-space:nowrap;vertical-align:middle}
+.clrow .cln .svtag,.clrow .cln .cmdtag{display:none!important}
+.amstep{display:flex;gap:0;margin:10px 0 14px;padding:12px 14px;border:1px solid var(--line,#e5e5ea);border-radius:14px;background:var(--surface,#fff)}
+.amstep>div{flex:1 1 0;min-width:0;position:relative;text-align:center;font-size:12px;color:#8e8e93}
+.amstep>div::before{content:"";display:block;width:12px;height:12px;margin:0 auto 6px;border-radius:50%;border:1.5px solid #c7c7cc;background:var(--surface,#fff);position:relative;z-index:1}
+.amstep>div::after{content:"";position:absolute;top:6px;left:calc(-50% + 8px);right:calc(50% + 8px);height:1.5px;background:#d1d1d6}
+.amstep>div:first-child::after{display:none}
+.amstep>div.ok{color:var(--ink,#1c1c1e)}.amstep>div.ok::before{background:#1c1c1e;border-color:#1c1c1e}.amstep>div.ok::after{background:#1c1c1e}
+.amstep>div.cur{color:var(--ink,#1c1c1e);font-weight:600}.amstep>div.cur::before{background:#B5532C;border-color:#B5532C}
+.amstep small{display:block;font-size:11px;color:#8e8e93;font-weight:400;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:999px){.amstep{padding:10px 4px}.amstep>div{font-size:10.5px;letter-spacing:-.1px}.amstep small{font-size:10px}}
+.amstep.lost{justify-content:center;color:#8e8e93;font-size:13px}
+.amhz{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:11px 14px;border:1px solid #F0D3C6;border-radius:12px;background:#FDF5F1;color:#8A3A18;font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.amhz b{font-weight:600}.amhz u{margin-left:auto;white-space:nowrap}
+/* 9. actualisation (tirer vers le bas, synchro auto) : la page se redessine sans rejouer les animations d'entrée (effet de clignotement) */
+body.ccquiet #main,body.ccquiet #main *{animation:none!important;transition:none!important}
+/* 3. Sélection : case « tarifs pro » en interrupteur */
+.selp label.chute{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap}
+.selp label.chute>input#spro{-webkit-appearance:none!important;appearance:none!important;position:relative!important;flex:0 0 auto!important;width:40px!important;min-width:40px!important;height:24px!important;margin:0!important;padding:0!important;border:0!important;border-radius:999px!important;background:#d1d1d6!important;box-shadow:none!important;cursor:pointer;transition:background .2s}
+.selp label.chute>input#spro::after{content:""!important;display:block!important;position:absolute!important;top:2px!important;left:2px!important;width:20px!important;height:20px!important;border:0!important;border-radius:50%!important;background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.selp label.chute>input#spro:checked{background:#1c1c1e!important}.selp label.chute>input#spro:checked::after{transform:translateX(16px)!important}
+.amempty{display:none!important}
+@media (prefers-color-scheme:dark){
+ .amst{background:rgba(255,255,255,.1);color:#d1d1d6}.amst.s1{background:#3a2a20;color:#F0B58F}.amst.s2{background:#1d2a3c;color:#9DB8F5}.amst.s3,.amst.s4{background:#1d3326;color:#8FD3A8}
+ .amup{background:#3a2420;color:#F2A387}.amhz{background:#2a1d18;border-color:#4a2e22;color:#F2B49A}
+ .amstep>div.ok::before,.amstep>div.ok::after{background:#f2f2f7;border-color:#f2f2f7}
+ .selp label.chute>input#spro{background:#48484a!important}.selp label.chute>input#spro:checked{background:#f2f2f7!important}.selp label.chute>input#spro:checked::after{background:#1c1c1e!important}
+}
+/* 2. PC au style épuré de l'iPhone : fond blanc, menu et en-tête à plat, lignes fines, plus d'ombres ni de pavés noirs */
+@media (min-width:1000px){
+ :root{--am-bg:#FFFFFF;--am-sf:#FFFFFF;--am-tx:#1C1C1E;--am-t2:#8E8E93;--am-ln:rgba(60,60,67,.14);--am-hv:rgba(118,118,128,.10)}
+ html body.on{background:var(--am-bg)!important}
+ html body.on nav#tabbar.tabbar{top:0!important;left:0!important;bottom:0!important;height:100vh!important;border-radius:0!important;background:var(--am-bg)!important;border:0!important;border-right:1px solid var(--am-ln)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ html body.on nav#tabbar.tabbar button{background:transparent!important;color:var(--am-tx)!important;box-shadow:none!important;font-weight:500!important}
+ html body.on nav#tabbar.tabbar button:hover{background:var(--am-hv)!important}
+ html body.on nav#tabbar.tabbar button[aria-current=page]{background:var(--am-hv)!important;color:var(--am-tx)!important;font-weight:650!important}
+ html body.on nav#tabbar.tabbar button[aria-current=page] svg{stroke-width:2.1}
+ html body.on header#bar.bar,html body.on header#bar.bar.scrolled{top:0!important;margin-top:0!important;border-radius:0!important;background:rgba(255,255,255,.92)!important;border:0!important;border-bottom:1px solid var(--am-ln)!important;box-shadow:none!important}
+ html body.on #bar .search{border:0!important;box-shadow:none!important;background:rgba(118,118,128,.10)!important;border-radius:11px!important}
+ html body.on #bar .search input{background:transparent!important;border:0!important;box-shadow:none!important}
+ html body.on #bar .navb,html body.on #bar .msgq,html body.on #bar .tool{background:transparent!important;box-shadow:none!important;border:0!important;color:var(--am-tx)!important}
+ html body.on #bar .pahide{background:transparent!important;box-shadow:none!important;border:1px solid var(--am-ln)!important;color:var(--am-tx)!important}
+ html body.on.hidepa #bar .pahide{color:#B5532C!important}
+ /* cartes : blanches à filet fin, sans ombre */
+ html body.on #main .v2t,html body.on #main .v2todo,html body.on #main .v2recent,html body.on #main .v2agl,html body.on #main .qt,html body.on #main .ht,html body.on #main .clist,html body.on #main .v2cli,html body.on #main .calcmenu>*,html body.on #main .cmdb,html body.on #main .sitem,html body.on #main .selp>.acts,html body.on #main .selp>.acts::before,html body.on .v2side,html body.on #main .tc2{background:var(--am-sf)!important;box-shadow:none!important;border:1px solid var(--am-ln)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ html body.on #main .v2recent .v2rr{border:0!important}
+ html body.on #main .v2recent .v2rr+.v2rr{border-top:1px solid var(--am-ln)!important}
+ html body.on #main .v2rr:hover,html body.on #main .clrow:hover{background:var(--am-hv)!important}
+ html body.on #main .clrow.on{background:var(--am-hv)!important}
+ /* raccourcis : icônes au trait dans un rond, comme sur l'iPhone */
+ html body.on #main .qt .ic,html body.on #main .qt>svg,html body.on #main .qt i,html body.on #main .ht .hti{background:transparent!important;color:var(--am-tx)!important;border:1px solid var(--am-ln)!important;border-radius:50%!important;box-shadow:none!important}
+ html body.on #main .qt .ic svg,html body.on #main .qt i svg,html body.on #main .ht .hti svg{color:var(--am-tx)!important;stroke:currentColor}
+ html body.on #main .btn2.light{background:rgba(118,118,128,.10)!important;border:0!important;box-shadow:none!important}
+ html body.on #main .v2newb,html body.on #v2fab{box-shadow:none!important;background:#1C1C1E!important}
+ /* Équipe : grille de tuiles épurées (3 par ligne), icône au trait, titre et détail alignés à gauche */
+ html body.on #main .hub2 .hgrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;max-width:1100px}
+ html body.on #main .hub2 .hgrid>.ht{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;gap:4px!important;min-height:132px!important;height:auto!important;padding:18px 20px!important;border:1px solid var(--am-ln)!important;border-radius:16px!important;background:var(--am-sf)!important;box-shadow:none!important;cursor:pointer}
+ html body.on #main .hub2 .hgrid>.ht:hover{background:var(--am-hv)!important}
+ html body.on #main .hub2 .hgrid>.ht .htop{margin:0 0 10px!important}
+ html body.on #main .hub2 .hgrid>.ht .hti{width:42px!important;height:42px!important;display:flex!important;align-items:center;justify-content:center}
+ html body.on #main .hub2 .hgrid>.ht .htt{margin:0!important;font-size:16px!important;font-weight:650!important}
+ html body.on #main .hub2 .hgrid>.ht .hts{margin:0!important;font-size:13px!important;color:var(--am-t2)!important}
+}
+@media (min-width:1000px) and (prefers-color-scheme:dark){
+ :root{--am-bg:#000000;--am-sf:#1C1C1E;--am-tx:#F2F2F7;--am-t2:#8E8E93;--am-ln:rgba(255,255,255,.14);--am-hv:rgba(255,255,255,.08)}
+ html body.on header#bar.bar,html body.on header#bar.bar.scrolled{background:rgba(0,0,0,.9)!important}
+ html body.on #main .v2newb,html body.on #v2fab{background:#F2F2F7!important;color:#000!important}
+}
+/* AMELIO:END */
+</style>
+<script id="amelio-js">
+/* AMELIO:BEGIN (17/12/2026) */
+(function(){
+  if(window.__ccAmelio)return;window.__ccAmelio=1;
+  const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const td=()=>new Date().toISOString().slice(0,10);
+  const dm=d=>{const x=new Date(String(d).slice(0,10)+'T12:00');return isNaN(x)?'':String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')};
+  const S=()=>{try{return SEL()}catch(e){return {list:{}}}};
+  /* ---------- 5. statut de commande d'une sélection ---------- */
+  const STEPS=['Devis','Commandé','En camion','Reçu','Livré'];
+  function stage(id,x){
+    if(!x)return null;
+    if(x.res==='ref')return {k:-1,t:'Perdu'};
+    let L=[];try{L=(typeof cmdFor==='function'?cmdFor(x):[]).filter(o=>String(o.st||'').toLowerCase()!=='annulé')}catch(e){}
+    let done=false;try{const T=(GS.trp||{})['trp:sel'+id];done=!!(T&&T.done)}catch(e){}
+    if(done)return {k:4,t:'Livré',d:((GS.trp||{})['trp:sel'+id]||{}).dt};
+    const st=o=>String(o.st||'').toLowerCase();
+    if(L.length&&L.every(o=>st(o)==='reçu'))return {k:3,t:'Reçu'+(x.livd?' · livraison '+dm(x.livd):'')};
+    const go=L.filter(o=>st(o)==='chargé');
+    if(go.length)return {k:2,t:'En camion'+(go[0].s?' du '+dm(go[0].s):'')};
+    const wk=L.filter(o=>st(o)!=='reçu'&&o.s).sort((a,b)=>a.s<b.s?-1:1)[0];
+    if(L.length||x.res==='acc'||x.cmd)return {k:1,t:wk?'Camion du '+dm(wk.s):'Commandé'};
+    if(!(x.items||[]).length)return null;
+    return {k:0,t:x.dv?'Devis envoyé':'Devis à faire'};
+  }
+  const hz=x=>{try{return (x&&x.res!=='ref'&&x.res!=='acc'&&window.SUIVI&&SUIVI.hausseOf)?SUIVI.hausseOf(x):[]}catch(e){return []}};
+  const pill=g=>g?`<span class="amst ${g.k<0?'lost':'s'+g.k}">${E(g.t)}</span>`:'';
+  function decoSel(M){
+    const s=S();
+    M.querySelectorAll('.clrow[data-open]').forEach(b=>{if(b.dataset.am)return;b.dataset.am=1;const id=b.dataset.open,x=s.list[id];if(!x)return;
+      const n=b.querySelector('.cln');if(!n)return;n.insertAdjacentHTML('beforeend',pill(stage(id,x)));
+      const H=hz(x);if(H.length)n.insertAdjacentHTML('beforeend','<span class="amup">hausse usine</span>');
+      /* 3. sélections vides et sans nom : on ne les liste plus (sauf celle ouverte) */
+      if(id!==s.cur&&!String(x.name||'').trim()&&!(x.items||[]).length)(b.closest('.sdw')||b).classList.add('amempty')});
+    const id=s.cur,x=s.list[id];
+    if(x&&!M.querySelector('.amstep')){const g=stage(id,x),h=M.querySelector('.curh');
+      if(g&&h){let html;if(g.k<0)html='<div class="amstep lost">Devis refusé / perdu</div>';
+        else html='<div class="amstep">'+STEPS.map((t,i)=>`<div class="${i<g.k||g.k===4?'ok':i===g.k?'cur':''}">${t}${i===g.k&&/\d{2}\/\d{2}/.test(g.t)?'<small>'+E((g.t.match(/(livraison )?\d{2}\/\d{2}/)||[''])[0])+'</small>':''}</div>`).join('')+'</div>';
+        h.insertAdjacentHTML('afterend',html)}}
+    /* 3. coordonnées repliées tant que la sélection est vide et sans nom */
+    if(x&&!String(x.name||'').trim()&&!(x.items||[]).length){const f=M.querySelector('details.v2cli');if(f&&!f.dataset.am){f.dataset.am=1;f.open=false}}
+  }
+  /* ---------- 6. hausses usine sur les devis en attente ---------- */
+  function hzList(){const s=S(),lim=new Date(Date.now()-120*864e5).toISOString().slice(0,10);let me='';try{me=(ME_U&&ME_U.n)||''}catch(e){}
+    return Object.entries(s.list).filter(([id,x])=>(x.dv||'')>=lim&&(!x.by||x.by===me||(typeof ISADM!=='undefined'&&ISADM))&&hz(x).length)}
+  function decoHome(M){const sec=M.querySelector('section.hello')||M.querySelector('section');if(!sec)return;
+    if(!sec.querySelector('.amhz')){const L=hzList();if(L.length){const b=document.createElement('button');b.type='button';b.className='amhz';
+      b.innerHTML=`<b>Hausse usine</b><span>${L.length} devis en attente ${L.length>1?'sont touchés':'est touché'} : ${E(L.slice(0,3).map(([i,x])=>x.name||'sans nom').join(', '))}${L.length>3?'…':''}</span><u>Voir</u>`;
+      b.onclick=()=>{if(L.length===1){const s=S();s.cur=L[0][0];try{LS.set('cc_sel',s)}catch(e){}try{selPage()}catch(e){}}else{try{dbPage()}catch(e){try{selPage()}catch(x){}}}};
+      const h=sec.querySelector('.hhead,.v2hero,h1');if(h&&h.parentNode===sec)h.insertAdjacentElement('afterend',b);else sec.prepend(b)}}
+    /* statut dans « Dernières sélections » */
+    const box=M.querySelector('.v2recent');if(box&&!box.dataset.am){box.dataset.am=1;const s=S(),by={};
+      Object.entries(s.list).forEach(([id,x])=>{by[(x.name||'Sans nom')+(x.chant?' · '+x.chant:'')]=[id,x]});
+      box.querySelectorAll('.v2rr').forEach(r=>{const b=r.querySelector('.v2rn b');if(!b)return;const e=by[b.textContent];if(!e)return;const g=stage(e[0],e[1]),sm=r.querySelector('.v2rn small')||b;if(g)sm.insertAdjacentHTML('beforeend',pill(g))})}
+  }
+  /* ---------- 1. formule de prix : dans Admin seulement ---------- */
+  function decoAdmin(M){const sec=M.querySelector('section');if(!sec||sec.querySelector('.amformule'))return;const f=document.getElementById('foot');if(!f||!f.textContent.trim())return;
+    const d=document.createElement('details');d.className='amformule';d.innerHTML='<summary>Formule de prix</summary><p></p>';d.querySelector('p').textContent=f.textContent;sec.appendChild(d)}
+  function deco(){const M=document.getElementById('main');if(!M)return;
+    try{if(M.querySelector('.selp'))decoSel(M)}catch(e){console.warn('AMELIO sel',e)}
+    try{if(document.body.classList.contains('home')||M.querySelector('section.hello'))decoHome(M)}catch(e){console.warn('AMELIO home',e)}
+    try{const a=document.querySelector('#admtab[aria-current=page]');if(a&&M.querySelector('section h1')&&/^Admin/.test(M.querySelector('section h1').textContent))decoAdmin(M)}catch(e){console.warn('AMELIO adm',e)}}
+  let q=0;const run=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;deco()})};
+  const start=()=>{const M=document.getElementById('main');if(!M)return setTimeout(start,300);new MutationObserver(run).observe(M,{childList:true,subtree:true});run()};
+  start();
+  /* ---------- 9. actualisation sans clignotement ---------- */
+  {let tq=0;const quiet=ms=>{document.body.classList.add('ccquiet');clearTimeout(tq);tq=setTimeout(()=>document.body.classList.remove('ccquiet'),ms)};
+   /* 10. une seule synchro à la fois (les appels rapprochés partagent la même) */
+   let inflight=null;window.__amLastPull=0;
+   const wrap=()=>{if(typeof syPull!=='function'||syPull.__amq)return;const p0=syPull;syPull=function(){if(inflight)return inflight;quiet(4000);window.__amLastPull=Date.now();
+     inflight=Promise.resolve(p0.apply(this,arguments)).finally(()=>{inflight=null;quiet(600)});return inflight};syPull.__amq=1};
+   wrap();setTimeout(wrap,3000);
+   const watch=()=>{const e=document.getElementById('ccptr');if(!e)return false;new MutationObserver(()=>{if(e.classList.contains('on')||e.classList.contains('spin'))quiet(1500)}).observe(e,{attributes:true,attributeFilter:['class']});return true};
+   if(!watch()){const mo=new MutationObserver(()=>{if(watch())mo.disconnect()});mo.observe(document.body,{childList:true})}
+   /* un vrai changement de page (menu, bouton) garde son animation */
+   document.addEventListener('click',()=>{document.body.classList.remove('ccquiet')},true);}
+  /* ---------- 10. rapidité entre profils (17/12) ---------- */
+  {const pull=()=>{try{if(typeof SY!=='undefined'&&SY&&typeof syPull==='function'&&navigator.onLine!==false)syPull()}catch(e){}};
+   /* a) une notification arrive (planning, message, agenda…) : on synchronise tout de suite */
+   if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&(e.data.ntf||e.data.nav))setTimeout(pull,200)});
+   /* b) toutes les 5 s sur Planning, Agenda, Messagerie, Équipe (20 s ailleurs, déjà en place) */
+   const LIVE=/^(trpPage|calPage|chatPage|msgPage|hubPage|ceramPage)$/;
+   setInterval(()=>{if(document.hidden)return;let n='';try{n=((NAV.s[NAV.s.length-1])||{}).n||''}catch(e){}
+     const live=LIVE.test(n)||!!document.querySelector('#main .trpp,#main .hubp,#main .chatp,#main .calp');if(!live)return;
+     if(Date.now()-(window.__amLastPull||0)<4500)return;pull()},5000);
+   /* c) planning, agenda, messages : envoyés tout de suite (au lieu d'attendre 1,5 s) */
+   const fast=id=>/^(trp|cal|msg|cht|psh):/.test(String(id));
+   const wrapD=()=>{if(typeof syDirty!=='function'||syDirty.__amf)return;const d0=syDirty;syDirty=function(id,del){const r=d0.apply(this,arguments);if(fast(id)&&typeof syFlush==='function'){clearTimeout(syDirty.t);syDirty.t=setTimeout(syFlush,120)}return r};syDirty.__amf=1};
+   wrapD();setTimeout(wrapD,3000);}
+  /* ---------- 8. une version plus récente a été servie par le cache : proposer la mise à jour ---------- */
+  if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.stale&&!document.getElementById('ccnv')){const b=document.createElement('button');b.id='ccnv';b.textContent='Nouvelle version · Mettre à jour';b.onclick=()=>location.reload();document.body.appendChild(b)}});
+})();
+/* AMELIO:END */
+</script>
 </body>
 </html>
