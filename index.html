@@ -5635,6 +5635,8 @@ html body #foot{display:none!important}
 .amstep.lost{justify-content:center;color:#8e8e93;font-size:13px}
 .amhz{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:11px 14px;border:1px solid #F0D3C6;border-radius:12px;background:#FDF5F1;color:#8A3A18;font:inherit;font-size:14px;text-align:left;cursor:pointer}
 .amhz b{font-weight:600}.amhz u{margin-left:auto;white-space:nowrap}
+/* 9. actualisation (tirer vers le bas, synchro auto) : la page se redessine sans rejouer les animations d'entrée (effet de clignotement) */
+body.ccquiet #main,body.ccquiet #main *{animation:none!important;transition:none!important}
 /* 3. Sélection : case « tarifs pro » en interrupteur */
 .selp label.chute{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap}
 .selp label.chute>input#spro{-webkit-appearance:none!important;appearance:none!important;position:relative!important;flex:0 0 auto!important;width:40px!important;min-width:40px!important;height:24px!important;margin:0!important;padding:0!important;border:0!important;border-radius:999px!important;background:#d1d1d6!important;box-shadow:none!important;cursor:pointer;transition:background .2s}
@@ -5755,6 +5757,30 @@ html body #foot{display:none!important}
   let q=0;const run=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;deco()})};
   const start=()=>{const M=document.getElementById('main');if(!M)return setTimeout(start,300);new MutationObserver(run).observe(M,{childList:true,subtree:true});run()};
   start();
+  /* ---------- 9. actualisation sans clignotement ---------- */
+  {let tq=0;const quiet=ms=>{document.body.classList.add('ccquiet');clearTimeout(tq);tq=setTimeout(()=>document.body.classList.remove('ccquiet'),ms)};
+   /* 10. une seule synchro à la fois (les appels rapprochés partagent la même) */
+   let inflight=null;window.__amLastPull=0;
+   const wrap=()=>{if(typeof syPull!=='function'||syPull.__amq)return;const p0=syPull;syPull=function(){if(inflight)return inflight;quiet(4000);window.__amLastPull=Date.now();
+     inflight=Promise.resolve(p0.apply(this,arguments)).finally(()=>{inflight=null;quiet(600)});return inflight};syPull.__amq=1};
+   wrap();setTimeout(wrap,3000);
+   const watch=()=>{const e=document.getElementById('ccptr');if(!e)return false;new MutationObserver(()=>{if(e.classList.contains('on')||e.classList.contains('spin'))quiet(1500)}).observe(e,{attributes:true,attributeFilter:['class']});return true};
+   if(!watch()){const mo=new MutationObserver(()=>{if(watch())mo.disconnect()});mo.observe(document.body,{childList:true})}
+   /* un vrai changement de page (menu, bouton) garde son animation */
+   document.addEventListener('click',()=>{document.body.classList.remove('ccquiet')},true);}
+  /* ---------- 10. rapidité entre profils (17/12) ---------- */
+  {const pull=()=>{try{if(typeof SY!=='undefined'&&SY&&typeof syPull==='function'&&navigator.onLine!==false)syPull()}catch(e){}};
+   /* a) une notification arrive (planning, message, agenda…) : on synchronise tout de suite */
+   if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&(e.data.ntf||e.data.nav))setTimeout(pull,200)});
+   /* b) toutes les 5 s sur Planning, Agenda, Messagerie, Équipe (20 s ailleurs, déjà en place) */
+   const LIVE=/^(trpPage|calPage|chatPage|msgPage|hubPage|ceramPage)$/;
+   setInterval(()=>{if(document.hidden)return;let n='';try{n=((NAV.s[NAV.s.length-1])||{}).n||''}catch(e){}
+     const live=LIVE.test(n)||!!document.querySelector('#main .trpp,#main .hubp,#main .chatp,#main .calp');if(!live)return;
+     if(Date.now()-(window.__amLastPull||0)<4500)return;pull()},5000);
+   /* c) planning, agenda, messages : envoyés tout de suite (au lieu d'attendre 1,5 s) */
+   const fast=id=>/^(trp|cal|msg|cht|psh):/.test(String(id));
+   const wrapD=()=>{if(typeof syDirty!=='function'||syDirty.__amf)return;const d0=syDirty;syDirty=function(id,del){const r=d0.apply(this,arguments);if(fast(id)&&typeof syFlush==='function'){clearTimeout(syDirty.t);syDirty.t=setTimeout(syFlush,120)}return r};syDirty.__amf=1};
+   wrapD();setTimeout(wrapD,3000);}
   /* ---------- 8. une version plus récente a été servie par le cache : proposer la mise à jour ---------- */
   if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.stale&&!document.getElementById('ccnv')){const b=document.createElement('button');b.id='ccnv';b.textContent='Nouvelle version · Mettre à jour';b.onclick=()=>location.reload();document.body.appendChild(b)}});
 })();
