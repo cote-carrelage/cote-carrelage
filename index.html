@@ -5786,5 +5786,152 @@ body.ccquiet #main,body.ccquiet #main *{animation:none!important;transition:none
 })();
 /* AMELIO:END */
 </script>
+<!-- CERAMS:BEGIN (17/12/2026) CERAM découpe simplifié : onglets par statut, une ligne courte par découpe, détails au toucher.
+     Ne touche ni aux données ni à GINO : enveloppe ceramPage() et réorganise l'affichage. Posé par Desktop\ux-ios\ceram_simple\apply_ceram_simple.py -->
+<style id="ceram-simple-css">
+.crp.crsx>.kpi,.crp.crsx>.crflt,.crp.crsx>.crtw,.crp.crsx>.crbar{display:none!important}
+.crp.crsx .crsh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.crp.crsx .crsh h1{margin:0}
+.crp.crsx .crsa{display:flex;gap:6px;align-items:center}
+.crp.crsx .crsa button{font:inherit;font-size:13px;background:none;border:1px solid var(--line,rgba(0,0,0,.12));color:var(--ink,#1D1D1F);border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.crp.crsx .crsa button.crsm{padding:6px 10px;letter-spacing:1px}
+.crp.crsx .crsmn{display:none;gap:6px;justify-content:flex-end;margin:-4px 0 10px}
+.crp.crsx .crsmn.open{display:flex}
+.crp.crsx .crsmn button{font:inherit;font-size:13px;background:none;border:1px solid var(--line,rgba(0,0,0,.12));color:var(--ink,#1D1D1F);border-radius:999px;padding:6px 12px;cursor:pointer}
+.crp.crsx .crseg{display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-bottom:1px solid var(--line,rgba(0,0,0,.1));margin:6px 0 4px}
+.crp.crsx .crseg::-webkit-scrollbar{display:none}
+.crp.crsx .crseg button{flex:0 0 auto;font:inherit;font-size:14px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--ink2,#6E6E73);padding:10px 9px;cursor:pointer;white-space:nowrap}
+.crp.crsx .crseg button i{font-style:normal;font-variant-numeric:tabular-nums;margin-left:6px;font-size:12px;color:var(--ink3,#8E8E93)}
+.crp.crsx .crseg button.on{color:var(--ink,#1D1D1F);font-weight:600;border-bottom-color:#B5532C}
+.crp.crsx .crseg button.on i{color:#B5532C}
+.crp.crsx .crseg.off{opacity:.4;pointer-events:none}
+.crp.crsx .crsh h1{font-size:30px;line-height:1.1;display:flex;align-items:center;gap:8px;white-space:nowrap;min-width:0}
+.crp.crsx .crsh h1 .helpq{flex:0 0 auto;margin:0}
+@media (max-width:999px){.crp.crsx .crsh h1{font-size:24px}}
+.crp.crsx .crqb{display:flex;gap:8px;align-items:center;margin:10px 0 2px}
+.crp.crsx .crqb label{font-size:0;margin:0}
+.crp.crsx .crqb label input{font-size:15px;margin:0}
+.crp.crsx .crqb .crqt{flex:1 1 auto;min-width:0}.crp.crsx .crqb .crqt input{width:100%}
+.crp.crsx .crqb .crqj{flex:0 0 140px}.crp.crsx .crqb .crqj input{width:100%}
+.crp.crsx .crsl{list-style:none;margin:0;padding:0}
+.crp.crsx .crsl>li{border-bottom:1px solid var(--line,rgba(0,0,0,.08))}
+.crp.crsx .crsr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'c n' 'a p';gap:3px 12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:12px 2px;cursor:pointer}
+.crp.crsx .crsr b{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crp.crsx .crsr small{color:var(--ink2,#6E6E73);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crp.crsx .crsr .crsn{text-align:right;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.crp.crsx .crsr .crsm2{display:contents}
+.crp.crsx .crsr .crsm2>b{grid-area:c}.crp.crsx .crsr .crsm2>small{grid-area:a}.crp.crsx .crsr .crsn{grid-area:n}.crp.crsx .crsr .crpi{grid-area:p;justify-self:end}
+.crp.crsx .crsr .crsn small{display:inline;margin-left:8px}
+.crp.crsx .crsr .nv{display:inline-block;width:7px;height:7px;border-radius:50%;background:#B5532C;margin-left:6px;vertical-align:middle}
+.crp.crsx .crpi{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2,#6E6E73)}
+.crp.crsx .crpi:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55}
+.crp.crsx .crpi.p-env:before{opacity:1;background:var(--ink,#1D1D1F)}
+.crp.crsx .crpi.p-ok{color:#3F6B4A}.crp.crsx .crpi.p-ok:before{opacity:1}
+.crp.crsx .crpi.p-man{color:#B42318}.crp.crsx .crpi.p-man:before{opacity:1}
+.crp.crsx .crpi.p-sur{color:#8A5A12}.crp.crsx .crpi.p-sur:before{opacity:1}
+.crp.crsx .crsd{display:none;padding:0 2px 14px}
+.crp.crsx li.open .crsd{display:block}
+.crp.crsx li.open .crsr b{white-space:normal}
+.crp.crsx .crsd dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0 0 10px;font-size:14px}
+.crp.crsx .crsd dt{color:var(--ink2,#6E6E73)}
+.crp.crsx .crsd dd{margin:0}
+.crp.crsx .crsd .cracts{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.crp.crsx .crsd .cracts .fbtn{margin:0;font:inherit;font-size:13px;background:none;border:1px solid var(--line,rgba(0,0,0,.14));color:var(--ink,#1D1D1F);border-radius:999px;padding:7px 12px;min-height:0;width:auto;flex:0 0 auto}
+.crp.crsx .crsv{padding:28px 2px;color:var(--ink2,#6E6E73);font-size:14px}
+.crp.crsx .crsx2{margin-top:18px}
+.crp.crsx details.crsx2>summary{cursor:pointer;font-size:14px;color:var(--ink2,#6E6E73);padding:10px 2px;border-top:1px solid var(--line,rgba(0,0,0,.08));list-style:none}
+.crp.crsx details.crsx2>summary::-webkit-details-marker{display:none}
+.crp.crsx details.crsx2>summary:after{content:"+";float:right}
+.crp.crsx details.crsx2[open]>summary:after{content:"–"}
+.crp.crsx details.crsx2>summary b{color:var(--ink,#1D1D1F);font-weight:600}
+@media (min-width:1000px){
+ .crp.crsx .crsr{grid-template-columns:90px minmax(0,1.1fr) minmax(0,2fr) 90px 120px;grid-template-areas:none;padding:11px 6px}
+ .crp.crsx .crsr>*,.crp.crsx .crsr .crsm2>*{grid-area:auto!important}
+ .crp.crsx .crsr .crpi{justify-self:start}
+ .crp.crsx .crsr .crsdt2{display:none!important}
+ .crp.crsx .crsr:hover{background:rgba(0,0,0,.025)}
+ .crp.crsx .crsd{padding:2px 6px 16px 122px}
+ .crp.crsx .crsd dl{grid-template-columns:max-content 1fr max-content 1fr}
+}
+@media (max-width:999px){.crp.crsx .crsr .crsdt{display:none}}
+@media (prefers-color-scheme:dark){
+ .crp.crsx .crsa button,.crp.crsx .crsmn button,.crp.crsx .crsd .cracts .fbtn{color:#F5F5F7;border-color:rgba(255,255,255,.18)}
+ .crp.crsx .crseg{border-color:rgba(255,255,255,.12)}
+ .crp.crsx .crseg button{color:#A1A1A6}.crp.crsx .crseg button.on{color:#F5F5F7}
+ .crp.crsx .crsl>li,.crp.crsx details.crsx2>summary{border-color:rgba(255,255,255,.1)}
+ .crp.crsx .crsr small,.crp.crsx .crsd dt,.crp.crsx .crpi{color:#A1A1A6}
+ .crp.crsx .crpi.p-env:before{background:#F5F5F7}
+ .crp.crsx .crpi.p-ok{color:#8DBB98}.crp.crsx .crpi.p-man{color:#F07A6E}.crp.crsx .crpi.p-sur{color:#D9A85B}
+ .crp.crsx details.crsx2>summary b{color:#F5F5F7}
+ .crp.crsx .crsr:hover{background:rgba(255,255,255,.04)}
+}
+</style>
+<script id="ceram-simple-js">
+/* CERAMS-JS (17/12/2026) */
+(function(){
+  if(window.__ccCerS)return;window.__ccCerS=1;
+  const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const S=window.__crS={seg:null,open:null};
+  /* statut affiché : à envoyer / envoyé / réceptionné / manque / surplus / clôturé */
+  const st=o=>{const s=crSt(o);return s==='att'?(o.env?'env':'aenv'):s};
+  const LBL={aenv:'À envoyer',env:'Envoyé',ok:'Réceptionné',man:'Manque',sur:'Surplus',clos:'Clôturé'};
+  const SEG=[['aenv','À envoyer',x=>x==='aenv'],['env','Envoyé',x=>x==='env'],['rec','Réceptionné',x=>x==='ok'],['ecart','Écart',x=>x==='man'||x==='sur'],['tous','Tout',()=>1]];
+  const N=x=>(typeof crN==='function'?crN(x):String(x||0));
+  const D=d=>typeof crD==='function'?crD(d):String(d||'');
+  function line(k,o){const s=st(o),r=crRec(o),has=(o.rec||[]).length,ec=has?r-(+o.ml||0):null;
+    const art=[o.ref,o.fmt].filter(Boolean).join(' · ');
+    const det=[['Date',D(o.dt||o.d)],['N° fiche',o.n],['Commande client',o.cde],['Format carreaux',o.fc],['Nombre de carreaux',o.nc?N(o.nc):''],
+      ['Finition',[o.ba?'bord arrondi':'',o.bd?'bord droit':'',o.nez?'nez '+o.nez:''].filter(Boolean).join(', ')],['Remarque',o.rem],
+      ['ML commandés',N(o.ml)],['ML reçus',has?N(r)+(ec?' (écart '+(ec>0?'+':'')+N(ec)+')':''):''],
+      ['Envoyé',o.env?D(o.env)+(o.envBy?' par '+o.envBy:''):''],
+      ['Notes d’envoi',(o.rec||[]).map(x=>'n° '+(x.note||'?')+(x.dt?' du '+D(x.dt):'')+' : '+N(x.ml)+' ML'+(x.src==='photo'?' (photo)':x.src==='manuel'?' (à la main)':'')).join(' · ')],
+      ['Réceptionné le',has?D(crLe(o)):''],['Saisi par',o.by],['Clôturé',o.st==='clos'&&o.cl?(o.cl.by||''):'']].filter(x=>x[1]);
+    return `<li data-crsk="${E(k)}"${S.open===k?' class="open"':''}><button type="button" class="crsr" aria-expanded="${S.open===k}">
+      <span class="crsdt crsm1"><small>${E(D(o.dt||o.d))}</small></span>
+      <span class="crsm2"><b>${E(o.cli||'Sans client')}${o.nv?'<span class="nv" title="nouveau"></span>':''}</b><small>${E(art)}</small></span>
+      <span class="crsn">${E(N(o.ml))} ML<small class="crsdt2">${E(D(o.dt||o.d))}</small></span>
+      <span class="crpi p-${s}">${LBL[s]}</span></button>
+      <div class="crsd"><dl>${det.map(([a,b])=>`<dt>${E(a)}</dt><dd>${E(b)}</dd>`).join('')}</dl><div class="crsslot"></div></div></li>`}
+  function build(C){
+    const ALL=crL().sort((a,b)=>(b[1].d||0)-(a[1].d||0)),cnt={};
+    ALL.forEach(([k,o])=>{const s=st(o);SEG.forEach(([id,,f])=>{if(f(s))cnt[id]=(cnt[id]||0)+1})});
+    if(!S.seg)S.seg=cnt.aenv?'aenv':cnt.env?'env':'rec';
+    if(S.seg==='ecart'&&!cnt.ecart)S.seg='tous';
+    const qi=C.querySelector('#crq'),qd=C.querySelector('#crqd'),qv=((qi&&qi.value)||'').trim(),dv=(qd&&qd.value)||'',on=!!(qv||dv);
+    let L;if(on){const q=crQ(qv+' '+dv);L=ALL.filter(([k,o])=>crHit(o,q))}else{const f=(SEG.find(x=>x[0]===S.seg)||SEG[4])[2];L=ALL.filter(([k,o])=>f(st(o)))}
+    let seg=C.querySelector('.crseg');if(!seg){seg=document.createElement('div');seg.className='crseg';seg.setAttribute('role','tablist');const qb=C.querySelector('.crqb');C.insertBefore(seg,qb||null)}
+    seg.classList.toggle('off',on);
+    seg.innerHTML=SEG.filter(([id])=>id!=='ecart'||cnt.ecart).map(([id,l])=>`<button type="button" role="tab" data-crsg="${id}" class="${S.seg===id?'on':''}" aria-selected="${S.seg===id}">${l}<i>${cnt[id]||0}</i></button>`).join('');
+    {const a=seg.querySelector('.on');if(a&&a.offsetLeft+a.offsetWidth>seg.scrollLeft+seg.clientWidth)seg.scrollLeft=a.offsetLeft+a.offsetWidth-seg.clientWidth}
+    seg.querySelectorAll('[data-crsg]').forEach(b=>b.onclick=()=>{S.seg=b.dataset.crsg;S.open=null;build(C)});
+    let ul=C.querySelector('.crsl');if(!ul){ul=document.createElement('ul');ul.className='crsl';const qi2=C.querySelector('.crqi');(qi2||seg).after(ul)}
+    ul.innerHTML=L.length?L.map(([k,o])=>line(k,o)).join(''):`<li class="crsv">${on?'Aucune découpe trouvée pour cette recherche.':'Rien ici pour le moment.'}</li>`;
+    /* boutons d'action d'origine (Modifier, Dupliquer, Marquer envoyée, Réception, Clôturer) déplacés dans la ligne ouverte : leurs actions restent celles de l'appli */
+    const AC=C.__crA||(C.__crA=new Map([...C.querySelectorAll('tr[data-crk]')].map(tr=>[tr.dataset.crk,tr.querySelector('.cracts')])));
+    ul.querySelectorAll('li[data-crsk]').forEach(li=>{const k=li.dataset.crsk,a=AC.get(k);if(a)li.querySelector('.crsslot').appendChild(a);
+      li.querySelector('.crsr').onclick=()=>{const o=li.classList.toggle('open');S.open=o?k:null;ul.querySelectorAll('li.open').forEach(x=>{if(x!==li){x.classList.remove('open');x.querySelector('.crsr').setAttribute('aria-expanded','false')}});li.querySelector('.crsr').setAttribute('aria-expanded',String(o))}})}
+  function tidy(C){if(C.dataset.crs)return;C.dataset.crs='1';C.classList.add('crsx');
+    /* en-tête : titre + Ajouter (discret) + ··· (photo de note d'envoi, fiche de travail) */
+    const h=C.querySelector('h1');if(h&&/^CERAM DECOUPE/i.test(h.firstChild&&h.firstChild.textContent||''))h.firstChild.textContent='CERAM découpe ';const bar=C.querySelector('.crbar');if(h&&bar){const hd=document.createElement('div');hd.className='crsh';h.before(hd);hd.appendChild(h);
+      const a=document.createElement('div');a.className='crsa';const mn=document.createElement('div');mn.className='crsmn';
+      const add=bar.querySelector('#cradd'),ph=bar.querySelector('#crph'),pr=bar.querySelector('#crpr'),pf=bar.querySelector('#crphf');
+      const bt=(t,el,cl)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(cl)b.className=cl;b.onclick=()=>el&&el.click();return b};
+      if(ph)mn.appendChild(bt('Photo note d’envoi',ph));if(pr)mn.appendChild(bt('Imprimer la fiche de travail',pr));
+      const more=document.createElement('button');more.type='button';more.className='crsm';more.textContent='···';more.title='Plus';more.setAttribute('aria-label','Plus d’actions');more.onclick=()=>mn.classList.toggle('open');
+      if(add)a.appendChild(bt('+ Ajouter',add));a.appendChild(more);hd.appendChild(a);hd.after(mn);if(pf)C.appendChild(pf)}
+    /* notes non rapprochées et photos : repliées sous une ligne */
+    [...C.querySelectorAll(':scope>h2.cur')].forEach(h2=>{const d=document.createElement('details');d.className='crsx2';const s=document.createElement('summary');
+      const nr=/non rapproch/i.test(h2.textContent);s.innerHTML=nr?'<b>'+E(h2.textContent)+'</b>':E(h2.textContent);d.appendChild(s);h2.before(d);
+      let n=h2.nextElementSibling;h2.remove();while(n&&!(n.tagName==='H2'&&n.classList.contains('cur'))&&!(n.classList.contains('acts')&&!n.closest('.agti'))){const x=n.nextElementSibling;d.appendChild(n);n=x}
+      if(S.det&&S.det[nr?1:0])d.open=true;d.ontoggle=()=>{(S.det=S.det||[])[nr?1:0]=d.open}});
+    const qi=C.querySelector('#crq'),qd=C.querySelector('#crqd'),qx=C.querySelector('#crqx'),re=()=>build(C);
+    if(qi)qi.addEventListener('input',re);if(qd){qd.addEventListener('input',re);qd.addEventListener('change',re)}if(qx)qx.addEventListener('click',()=>setTimeout(re,0));
+    build(C)}
+  const run=()=>{const C=document.querySelector('#main .crp');if(C&&!C.dataset.crs&&typeof crL==='function')try{tidy(C)}catch(e){console.warn('ceram simple',e)}};
+  const M=document.getElementById('main');if(M)new MutationObserver(run).observe(M,{childList:true,subtree:false});run();
+})();
+/* CERAMS-JS:END */
+</script>
+<!-- CERAMS:END -->
 </body>
 </html>
