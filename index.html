@@ -3768,6 +3768,23 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN calep */
 /* CALEPINAGES MULTIFORMAT (14/12/2026) : plans de pose avec % par format publiés par l'usine, copiés en image dans calepinages/ du site
    (pages du catalogue de la série). Bouton « Calepinage (% par format) » sur la fiche série (en-tête du groupe) et sur l'article.
@@ -4117,10 +4134,12 @@ function zoomOpen(src,cap,items,idx){let o=document.getElementById('phzoom');if(
   items=items&&items.length?items:[[src,cap]];idx=idx||0;const many=items.length>1;
   o.innerHTML=`<div class="zb"><button data-z="-1">−</button><button data-z="1">+</button><span></span><button data-x>Fermer</button></div><div class="zs"><img src="${src}" alt=""></div>${many?'<button class="zn zp" data-n="-1" aria-label="Photo précédente">‹</button><button class="zn zf" data-n="1" aria-label="Photo suivante">›</button>':''}`;
   document.body.appendChild(o);const sc=o.querySelector('.zs'),im=o.querySelector('img'),lab=o.querySelector('.zb span');let z=1;
-  const show=k=>{idx=(k+items.length)%items.length;z=1;im.style.width='100%';im.src=items[idx][0];lab.textContent=(items[idx][1]||'')+(many?'  ('+(idx+1)+'/'+items.length+')':'');sc.scrollTop=sc.scrollLeft=0};
+  const show=k=>{idx=(k+items.length)%items.length;z=1;im.style.width='';const sm=items[idx][0];im.onerror=()=>{if(im.src.includes('/hd/')){im.onerror=null;im.src=sm}};im.onload=()=>fit();im.src=sm.replace(P,P+'hd/');lab.textContent=(items[idx][1]||'')+(many?'  ('+(idx+1)+'/'+items.length+')':'');sc.scrollTop=sc.scrollLeft=0};
   o.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>show(idx+ +b.dataset.n));
+  const bw=()=>{const nw=im.naturalWidth||1,nh=im.naturalHeight||1;return Math.max(50,Math.min(sc.clientWidth,sc.clientHeight*nw/nh,nw))};
+  const fit=()=>{im.style.width=(bw()*z)+'px'};
   const set=(nz,cx,cy)=>{nz=Math.max(1,Math.min(6,nz));const r=sc.getBoundingClientRect(),px=(sc.scrollLeft+(cx??r.width/2))/ (im.offsetWidth||1),py=(sc.scrollTop+(cy??r.height/2))/(im.offsetHeight||1);
-    z=nz;im.style.width=(z*100)+'%';sc.scrollLeft=px*im.offsetWidth-(cx??r.width/2);sc.scrollTop=py*im.offsetHeight-(cy??r.height/2)};
+    z=nz;im.style.width=(bw()*z)+'px';sc.scrollLeft=px*im.offsetWidth-(cx??r.width/2);sc.scrollTop=py*im.offsetHeight-(cy??r.height/2)};
   o.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>set(z*(b.dataset.z>0?1.6:1/1.6)));
   const close=()=>o.remove();o.querySelector('[data-x]').onclick=close;
   let d0=0,z0=1,lt=0,sx=null,sy=0;
@@ -4136,7 +4155,7 @@ function zoomOpen(src,cap,items,idx){let o=document.getElementById('phzoom');if(
   show(idx)}
 window.phZoom=zoomOpen;
 document.addEventListener('click',e=>{const a=e.target.closest('.phs a[data-zoom]');if(!a)return;e.preventDefault();e.stopPropagation();const L=[...a.closest('.phs').querySelectorAll('a[data-zoom]')];zoomOpen(a.getAttribute('href'),a.dataset.zoom,L.map(x=>[x.getAttribute('href'),x.dataset.zoom]),L.indexOf(a))},true);
-const st=document.createElement('style');st.textContent=`.phs{margin:0 0 10px}.phs .amb{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:12px;background:#eee}
+const st=document.createElement('style');st.textContent=`.phs{margin:0 0 10px}.phs .amb{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;border-radius:12px;background:transparent}
 .phs .cols{display:flex;gap:8px;margin-top:8px;overflow-x:auto}.phs .cols a{flex:1 1 0;min-width:64px;max-width:96px;text-align:center;font-size:12px;color:inherit;text-decoration:none}
 .phs .cols img{display:block;width:100%;aspect-ratio:1;height:auto;object-fit:cover;border-radius:8px;border:2px solid transparent}.phs .cols a.on img{border-color:#0a84ff}
 .phs small{display:block;color:#888;font-size:11px;margin-top:3px}
@@ -4146,12 +4165,12 @@ const st=document.createElement('style');st.textContent=`.phs{margin:0 0 10px}.p
 #phzoom button{border:0;border-radius:10px;padding:8px 13px;font-size:16px;background:#fff;color:#1d1d1f;font-weight:600}
 #phzoom .zs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;display:flex}
 #phzoom .zn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;padding:0;font-size:34px;line-height:1;background:rgba(255,255,255,.8)}#phzoom .zp{left:6px}#phzoom .zf{right:6px}
-#phzoom .zs img{display:block;width:100%;height:auto;margin:auto;flex:0 0 auto}`;document.head.appendChild(st);
+#phzoom .zs img{display:block;height:auto;max-width:none;margin:auto;flex:0 0 auto}`;document.head.appendChild(st);
 function html(r){const key=String(r[0])+'|'+String(r[1]||'').toUpperCase(),e=PH[key];if(!e)return '';
   const fm=String(r[2]||'').toLowerCase().replace(/\s/g,'').replace(',','.'),pf=(PHF[key]||{})[fm],main=pf||e[0],cap=esc(r[1])+(pf?' '+esc(r[2]):'');
   const cl=String(r[17]||'').toLowerCase().split(/\s*[,;]\s*/);
   const cols=e[1]?`<div class="cols">${Object.entries(e[1]).map(([c,f])=>`<a href="${P+f}" data-zoom="${esc(r[1])} ${c}" target="_blank" rel="noopener" class="${cl.includes(c.toLowerCase())?'on':''}"><img src="${P+f}" alt="${esc(r[1])} ${c}" loading="lazy">${c}</a>`).join('')}</div>`:'';
-  return `<div class="phs"><a href="${P+main}" data-zoom="${cap}" target="_blank" rel="noopener"><img class="amb" src="${P+main}" alt="${cap}" loading="lazy"></a>${cols}<small>Photo${pf?' du format '+esc(r[2]):' de la série'} : catalogue ${esc(r[0])} · touchez pour zoomer</small></div>`}
+  return `<div class="phs"><a href="${P+main}" data-zoom="${cap}" target="_blank" rel="noopener"><img class="amb" src="${P+main}" srcset="${P+main} 900w, ${P+'hd/'+main} 1800w" sizes="(max-width:700px) 100vw, 640px" alt="${cap}" loading="lazy"></a>${cols}<small>Photo${pf?' du format '+esc(r[2]):' de la série'} : catalogue ${esc(r[0])} · touchez pour zoomer</small></div>`}
 if(typeof detailHtml==='function'){const _d=detailHtml;detailHtml=function(i){const h=_d(i);let p='';try{p=html(R[i])}catch(e){}
   return p&&h.startsWith('<div>')?'<div>'+p+h.slice(5):p+h}}
 })();
