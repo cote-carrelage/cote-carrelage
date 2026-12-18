@@ -5796,45 +5796,86 @@ body.ccquiet #main,body.ccquiet #main *{animation:none!important;transition:none
  .amstep>div.ok::before,.amstep>div.ok::after{background:#f2f2f7;border-color:#f2f2f7}
  .selp label.chute>input#spro{background:#48484a!important}.selp label.chute>input#spro:checked{background:#f2f2f7!important}.selp label.chute>input#spro:checked::after{background:#1c1c1e!important}
 }
-/* 2. PC au style épuré de l'iPhone : fond blanc, menu et en-tête à plat, lignes fines, plus d'ombres ni de pavés noirs */
-@media (min-width:1000px){
- :root{--am-bg:#FFFFFF;--am-sf:#FFFFFF;--am-tx:#1C1C1E;--am-t2:#8E8E93;--am-ln:rgba(60,60,67,.14);--am-hv:rgba(118,118,128,.10)}
- html body.on{background:var(--am-bg)!important}
- html body.on nav#tabbar.tabbar{top:0!important;left:0!important;bottom:0!important;height:100vh!important;border-radius:0!important;background:var(--am-bg)!important;border:0!important;border-right:1px solid var(--am-ln)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
- html body.on nav#tabbar.tabbar button{background:transparent!important;color:var(--am-tx)!important;box-shadow:none!important;font-weight:500!important}
- html body.on nav#tabbar.tabbar button:hover{background:var(--am-hv)!important}
- html body.on nav#tabbar.tabbar button[aria-current=page]{background:var(--am-hv)!important;color:var(--am-tx)!important;font-weight:650!important}
- html body.on nav#tabbar.tabbar button[aria-current=page] svg{stroke-width:2.1}
- html body.on header#bar.bar,html body.on header#bar.bar.scrolled{top:0!important;margin-top:0!important;border-radius:0!important;background:rgba(255,255,255,.92)!important;border:0!important;border-bottom:1px solid var(--am-ln)!important;box-shadow:none!important}
- html body.on #bar .search{border:0!important;box-shadow:none!important;background:rgba(118,118,128,.10)!important;border-radius:11px!important}
- html body.on #bar .search input{background:transparent!important;border:0!important;box-shadow:none!important}
- html body.on #bar .navb,html body.on #bar .msgq,html body.on #bar .tool{background:transparent!important;box-shadow:none!important;border:0!important;color:var(--am-tx)!important}
- html body.on #bar .pahide{background:transparent!important;box-shadow:none!important;border:1px solid var(--am-ln)!important;color:var(--am-tx)!important}
- html body.on.hidepa #bar .pahide{color:#B5532C!important}
- /* cartes : blanches à filet fin, sans ombre */
- html body.on #main .v2t,html body.on #main .v2todo,html body.on #main .v2recent,html body.on #main .v2agl,html body.on #main .qt,html body.on #main .ht,html body.on #main .clist,html body.on #main .v2cli,html body.on #main .calcmenu>*,html body.on #main .cmdb,html body.on #main .sitem,html body.on #main .selp>.acts,html body.on #main .selp>.acts::before,html body.on .v2side,html body.on #main .tc2{background:var(--am-sf)!important;box-shadow:none!important;border:1px solid var(--am-ln)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
- html body.on #main .v2recent .v2rr{border:0!important}
- html body.on #main .v2recent .v2rr+.v2rr{border-top:1px solid var(--am-ln)!important}
- html body.on #main .v2rr:hover,html body.on #main .clrow:hover{background:var(--am-hv)!important}
- html body.on #main .clrow.on{background:var(--am-hv)!important}
- /* raccourcis : icônes au trait dans un rond, comme sur l'iPhone */
- html body.on #main .qt .ic,html body.on #main .qt>svg,html body.on #main .qt i,html body.on #main .ht .hti{background:transparent!important;color:var(--am-tx)!important;border:1px solid var(--am-ln)!important;border-radius:50%!important;box-shadow:none!important}
- html body.on #main .qt .ic svg,html body.on #main .qt i svg,html body.on #main .ht .hti svg{color:var(--am-tx)!important;stroke:currentColor}
- html body.on #main .btn2.light{background:rgba(118,118,128,.10)!important;border:0!important;box-shadow:none!important}
- html body.on #main .v2newb,html body.on #v2fab{box-shadow:none!important;background:#1C1C1E!important}
- /* Équipe : grille de tuiles épurées (3 par ligne), icône au trait, titre et détail alignés à gauche */
- html body.on #main .hub2 .hgrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;max-width:1100px}
- html body.on #main .hub2 .hgrid>.ht{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;gap:4px!important;min-height:132px!important;height:auto!important;padding:18px 20px!important;border:1px solid var(--am-ln)!important;border-radius:16px!important;background:var(--am-sf)!important;box-shadow:none!important;cursor:pointer}
- html body.on #main .hub2 .hgrid>.ht:hover{background:var(--am-hv)!important}
- html body.on #main .hub2 .hgrid>.ht .htop{margin:0 0 10px!important}
- html body.on #main .hub2 .hgrid>.ht .hti{width:42px!important;height:42px!important;display:flex!important;align-items:center;justify-content:center}
- html body.on #main .hub2 .hgrid>.ht .htt{margin:0!important;font-size:16px!important;font-weight:650!important}
- html body.on #main .hub2 .hgrid>.ht .hts{margin:0!important;font-size:13px!important;color:var(--am-t2)!important}
+/* 11. DESIGN A · Verre clair (validé 18/12) : fond pierre clair, cartes en verre, barre du bas en capsule flottante (iPhone), menu et en-tête flottants (PC), accent terre cuite */
+:root{--da-bg:#EEEAE4;--da-ink:#1B1D21;--da-sub:#5E636B;--da-line:rgba(27,29,33,.09);--da-acc:#A4482A;--da-soft:rgba(255,255,255,.55);--da-glass:rgba(255,255,255,.58);--da-glassB:rgba(255,255,255,.75);--da-blur:saturate(1.6) blur(22px);--da-r:22px}
+html:not(#_) body.on{background:var(--da-bg)!important;color:var(--da-ink)}
+html:not(#_) body.on::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(900px 500px at 12% 8%,rgba(255,255,255,.75),transparent 60%),
+ radial-gradient(700px 420px at 88% 30%,rgba(214,205,194,.55),transparent 65%),
+ radial-gradient(800px 520px at 30% 85%,rgba(255,255,255,.6),transparent 62%),
+ linear-gradient(115deg,transparent 40%,rgba(200,190,178,.18) 48%,transparent 56%),var(--da-bg)}
+html:not(#_) body.on #main{background:transparent!important}
+/* cartes en verre */
+html:not(#_) body.on #main .v2t,html:not(#_) body.on #main .v2todo,html:not(#_) body.on #main .v2recent,html:not(#_) body.on #main .v2agl,html:not(#_) body.on #main .qt,html:not(#_) body.on #main .ht,html:not(#_) body.on #main .clist,html:not(#_) body.on #main details.v2cli,html:not(#_) body.on #main .cmdb,html:not(#_) body.on #main .amstep,html:not(#_) body.on #main .calcmenu>button,html:not(#_) body.on #main .selp>.acts,html:not(#_) body.on #main .sitem,html:not(#_) body.on #main .notice{background:var(--da-glass)!important;-webkit-backdrop-filter:var(--da-blur)!important;backdrop-filter:var(--da-blur)!important;border:1px solid var(--da-glassB)!important;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 8px 30px rgba(40,30,20,.06)!important;border-radius:var(--da-r)!important}
+html:not(#_) body.on #main .v2recent .v2rr{background:transparent!important}
+html:not(#_) body.on #main .v2recent .v2rr+.v2rr{border-top:1px solid var(--da-line)!important}
+html:not(#_) body.on #main .clrow{background:rgba(255,255,255,.45)!important;border:1px solid var(--da-glassB)!important;border-radius:14px!important;box-shadow:none!important}
+html:not(#_) body.on #main .clrow.on{background:rgba(255,255,255,.85)!important}
+html:not(#_) body.on #main .v2tn{font-weight:650!important;letter-spacing:-.03em}
+html:not(#_) body.on #main .v2ts,html:not(#_) body.on #main .hts,html:not(#_) body.on #main .v2rn small,html:not(#_) body.on #main .muted{color:var(--da-sub)!important}
+html:not(#_) body.on #main .qt .ic,html:not(#_) body.on #main .qt>svg,html:not(#_) body.on #main .qt i,html:not(#_) body.on #main .ht .hti{background:rgba(255,255,255,.7)!important;color:var(--da-ink)!important;border:1px solid var(--da-glassB)!important;box-shadow:none!important}
+/* accent terre cuite : action principale et liens de section */
+html:not(#_) body.on #main .v2newb,html:not(#_) body.on #v2fab,html:not(#_) body.on #main #spdf,html:not(#_) body.on #main .btn2.v2primary{background:var(--da-acc)!important;color:#fff!important;border:0!important;box-shadow:0 6px 18px rgba(164,72,42,.25)!important}
+html:not(#_) body.on #main .v2all,html:not(#_) body.on #main .v2lh .v2all{color:var(--da-acc)!important;font-weight:550!important}
+html:not(#_) body.on #main .btn2.light{background:var(--da-soft)!important;border:1px solid var(--da-glassB)!important;box-shadow:none!important}
+html:not(#_) body.on #main input:not([type=checkbox]):not([type=radio]),html:not(#_) body.on #main select,html:not(#_) body.on #main textarea{background:rgba(255,255,255,.6)!important;border:1px solid var(--da-glassB)!important}
+/* Équipe : tuiles en verre (3 par ligne sur PC) */
+html:not(#_) body.on #main .hub2 .hgrid>.ht:hover{background:rgba(255,255,255,.75)!important}
+/* ---------- iPhone ---------- */
+@media (max-width:999px){
+ html:not(#_) body.on{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+ html:not(#_) body.on header#bar.bar,html:not(#_) body.on header#bar.bar.scrolled{background:rgba(238,234,228,.72)!important;-webkit-backdrop-filter:var(--da-blur)!important;backdrop-filter:var(--da-blur)!important;border:0!important;box-shadow:none!important}
+ html:not(#_) body.on #bar .search{background:var(--da-glass)!important;-webkit-backdrop-filter:var(--da-blur)!important;backdrop-filter:var(--da-blur)!important;border:1px solid var(--da-glassB)!important;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 8px 30px rgba(40,30,20,.06)!important;border-radius:16px!important}
+ html:not(#_) body.on nav#tabbar.tabbar{left:16px!important;right:16px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;border-radius:30px!important;padding:7px 6px!important;background:var(--da-glass)!important;-webkit-backdrop-filter:var(--da-blur)!important;backdrop-filter:var(--da-blur)!important;border:1px solid var(--da-glassB)!important;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 8px 30px rgba(40,30,20,.06)!important;border-top:1px solid var(--da-glassB)!important}
+ html:not(#_) body.on nav#tabbar.tabbar button{border-radius:25px!important;padding:5px 0 4px!important;color:var(--da-sub)!important;transition:background .25s,color .25s}
+ html:not(#_) body.on nav#tabbar.tabbar button[aria-current=page]{background:rgba(255,255,255,.92)!important;color:var(--da-ink)!important;box-shadow:0 2px 10px rgba(0,0,0,.08)!important}
+ html:not(#_) body.on #main .v2kpi{gap:10px!important}
+ html:not(#_) body.on #main .v2kpi .v2t{padding:12px!important}
+ html:not(#_) body.on #main .hello>.v2kpi,html:not(#_) body.on #main .v2recent{border-radius:var(--da-r)!important}
 }
-@media (min-width:1000px) and (prefers-color-scheme:dark){
- :root{--am-bg:#000000;--am-sf:#1C1C1E;--am-tx:#F2F2F7;--am-t2:#8E8E93;--am-ln:rgba(255,255,255,.14);--am-hv:rgba(255,255,255,.08)}
- html body.on header#bar.bar,html body.on header#bar.bar.scrolled{background:rgba(0,0,0,.9)!important}
- html body.on #main .v2newb,html body.on #v2fab{background:#F2F2F7!important;color:#000!important}
+/* ---------- PC ---------- */
+@media (min-width:1000px){
+ html:not(#_) body.on nav#tabbar.tabbar{top:14px!important;left:14px!important;bottom:14px!important;height:auto!important;width:232px!important;border-radius:var(--da-r)!important;background:var(--da-glass)!important;-webkit-backdrop-filter:var(--da-blur)!important;backdrop-filter:var(--da-blur)!important;border:1px solid var(--da-glassB)!important;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 8px 30px rgba(40,30,20,.06)!important}
+ html:not(#_) body.on nav#tabbar.tabbar button{background:transparent!important;color:var(--da-sub)!important;box-shadow:none!important;font-weight:550!important;border-radius:12px!important}
+ html:not(#_) body.on nav#tabbar.tabbar button:hover{background:var(--da-soft)!important;color:var(--da-ink)!important}
+ html:not(#_) body.on nav#tabbar.tabbar button[aria-current=page]{background:rgba(255,255,255,.8)!important;color:var(--da-ink)!important;font-weight:600!important}
+ html:not(#_) body.on header#bar.bar,html:not(#_) body.on header#bar.bar.scrolled{top:14px!important;border-radius:var(--da-r)!important;background:var(--da-glass)!important;-webkit-backdrop-filter:var(--da-blur)!important;backdrop-filter:var(--da-blur)!important;border:1px solid var(--da-glassB)!important;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 8px 30px rgba(40,30,20,.06)!important}
+ html:not(#_) body.on #bar .search{background:var(--da-soft)!important;border:0!important;box-shadow:none!important;border-radius:14px!important}
+ html:not(#_) body.on #bar .search input{background:transparent!important;border:0!important;box-shadow:none!important}
+ html:not(#_) body.on #bar .navb,html:not(#_) body.on #bar .msgq,html:not(#_) body.on #bar .tool,html:not(#_) body.on #bar .pahide{background:transparent!important;box-shadow:none!important;border:0!important;color:var(--da-ink)!important}
+ html:not(#_) body.on.hidepa #bar .pahide{color:var(--da-acc)!important}
+ /* Équipe : grille de tuiles */
+ html:not(#_) body.on #main .hub2 .hgrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;max-width:1100px}
+ html:not(#_) body.on #main .hub2 .hgrid>.ht{display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important;gap:4px!important;min-height:132px!important;padding:18px 20px!important}
+ html:not(#_) body.on #main .hub2 .hgrid>.ht .htop{margin:0 0 10px!important}
+ html:not(#_) body.on #main .hub2 .hgrid>.ht .hti{width:42px!important;height:42px!important;border-radius:12px!important;display:flex!important;align-items:center;justify-content:center}
+ html:not(#_) body.on #main .hub2 .hgrid>.ht .htt{margin:0!important;font-size:16px!important;font-weight:650!important}
+}
+/* logo de la maquette A : deux losanges (trait + terre cuite) */
+html:not(#_) body.on .icbrand::before,html:not(#_) body.on .v2brand::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 22'%3E%3Crect x='4.5' y='4.5' width='11' height='11' rx='2' transform='rotate(45 10 10)' fill='none' stroke='%231B1D21' stroke-width='1.8'/%3E%3Crect x='13.5' y='4.5' width='11' height='11' rx='2' transform='rotate(45 19 10)' fill='%23A4482A'/%3E%3C/svg%3E") center/contain no-repeat!important;box-shadow:none!important;border-radius:0!important;width:30px!important;height:22px!important}
+/* lignes de la liste clients : opaques (le bouton Supprimer du balayage reste caché dessous) */
+html:not(#_) body.on #main .clrow{background:#F8F6F3!important}html:not(#_) body.on #main .clrow.on{background:#FFFFFF!important}
+@media (prefers-color-scheme:dark){html:not(#_) body.on #main .clrow{background:#202125!important}html:not(#_) body.on #main .clrow.on{background:#2A2B30!important}}
+@media (max-width:999px){
+ /* Résumé : 3 compteurs par ligne, alignés à gauche, comme la maquette */
+ html:not(#_) body.on #main .v2kpi{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;border:0!important;padding:0!important}
+ html:not(#_) body.on #main .v2kpi .v2t{display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important;min-height:92px!important;padding:12px!important;margin:0!important}
+ html:not(#_) body.on #main .v2kpi .v2t .v2tn{order:-1;font-size:22px!important;margin:0 0 2px!important}
+ html:not(#_) body.on #main .v2kpi .v2t .v2tl{font-size:12.5px!important;line-height:1.25!important;text-align:left!important;font-weight:600}
+ /* raccourcis : ronds en verre, sans carte autour */
+ html:not(#_) body.on #main .qt{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ html:not(#_) body.on #main .qt .ic,html:not(#_) body.on #main .qt>svg,html:not(#_) body.on #main .qt i{background:var(--da-glass)!important;-webkit-backdrop-filter:var(--da-blur)!important;backdrop-filter:var(--da-blur)!important;border:1px solid var(--da-glassB)!important}
+ /* Équipe : les lignes restent des lignes */
+ html:not(#_) body.on #main .hub2 .ht{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
+}
+/* sombre : verre fumé */
+@media (prefers-color-scheme:dark){
+ :root{--da-bg:#141518;--da-ink:#F2F2F4;--da-sub:#9A9EA6;--da-line:rgba(255,255,255,.1);--da-acc:#C9673F;--da-soft:rgba(255,255,255,.08);--da-glass:rgba(40,42,46,.6);--da-glassB:rgba(255,255,255,.1)}
+ html:not(#_) body.on::before{background:radial-gradient(900px 500px at 12% 8%,rgba(255,255,255,.05),transparent 60%),var(--da-bg)}
+ html:not(#_) body.on header#bar.bar,html:not(#_) body.on header#bar.bar.scrolled{background:rgba(20,21,24,.7)!important}
+ html:not(#_) body.on nav#tabbar.tabbar button[aria-current=page]{background:rgba(255,255,255,.14)!important}
+ html:not(#_) body.on #main .clrow{background:rgba(255,255,255,.05)!important}html:not(#_) body.on #main .clrow.on{background:rgba(255,255,255,.12)!important}
+ html:not(#_) body.on #main input:not([type=checkbox]):not([type=radio]),html:not(#_) body.on #main select,html:not(#_) body.on #main textarea{background:rgba(255,255,255,.06)!important}
 }
 /* AMELIO:END */
 </style>
