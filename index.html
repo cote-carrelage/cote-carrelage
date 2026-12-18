@@ -5953,6 +5953,20 @@ html:not(#_) body.on #main .clrow{background:#F8F6F3!important}html:not(#_) body
  html:not(#_) body.on #main input:not([type=checkbox]):not([type=radio]),html:not(#_) body.on #main select,html:not(#_) body.on #main textarea{background:rgba(255,255,255,.06)!important}
 }
 /* AMELIO:END */
+/* CONTOURS:BEGIN (18/12/2026) : contours nets des champs, listes, cases et pastilles coloris (invisibles sur iPhone en design A) */
+html:not(#_) body.on #main input:not([type=checkbox]):not([type=radio]):not([type=range]),html:not(#_) body.on #main select,html:not(#_) body.on #main textarea,html:not(#_) body.on input:not([type=checkbox]):not([type=radio]):not([type=range]),html:not(#_) body.on select,html:not(#_) body.on textarea{border:1px solid rgba(27,29,33,.24)!important}
+html:not(#_) body.on #main input:focus,html:not(#_) body.on #main select:focus,html:not(#_) body.on #main textarea:focus,html:not(#_) body.on input:focus,html:not(#_) body.on select:focus,html:not(#_) body.on textarea:focus{border-color:var(--da-acc)!important;box-shadow:0 0 0 3px rgba(164,72,42,.14)!important;outline:none}
+html:not(#_) body.on #bar .search input,html:not(#_) body.on #bar .search input:focus{border:0!important;box-shadow:none!important}
+html:not(#_) body.on .colc,html:not(#_) body.on .chip,html:not(#_) body.on .remc,html:not(#_) body.on .remise label{border:1px solid rgba(27,29,33,.2)!important}
+html:not(#_) body.on .colc.on,html:not(#_) body.on .colc[aria-pressed=true]{border-color:var(--da-ink)!important}
+html:not(#_) body.on input[type=checkbox],html:not(#_) body.on input[type=radio]{accent-color:var(--da-acc)}
+@media (prefers-color-scheme:dark){
+html:not(#_) body.on #main input:not([type=checkbox]):not([type=radio]):not([type=range]),html:not(#_) body.on #main select,html:not(#_) body.on #main textarea,html:not(#_) body.on input:not([type=checkbox]):not([type=radio]):not([type=range]),html:not(#_) body.on select,html:not(#_) body.on textarea{border:1px solid rgba(255,255,255,.24)!important}
+html:not(#_) body.on .colc,html:not(#_) body.on .chip,html:not(#_) body.on .remc,html:not(#_) body.on .remise label{border:1px solid rgba(255,255,255,.2)!important}
+html:not(#_) body.on .colc.on,html:not(#_) body.on .colc[aria-pressed=true]{border-color:var(--da-ink)!important}
+html:not(#_) body.on #main input:focus,html:not(#_) body.on #main select:focus,html:not(#_) body.on #main textarea:focus,html:not(#_) body.on input:focus,html:not(#_) body.on select:focus,html:not(#_) body.on textarea:focus{box-shadow:0 0 0 3px rgba(201,103,63,.22)!important}
+}
+/* CONTOURS:END */
 </style>
 <script id="amelio-js">
 /* AMELIO:BEGIN (17/12/2026) */
