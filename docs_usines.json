@@ -9431,5 +9431,649 @@
   "cat": "https://www.xclusiveceramica.com/_files/ugd/9fbe39_e5c1a95d43bf4d32843f765c47914837.pdf",
   "img": "https://static.wixstatic.com/media/9fbe39_5e19e001555e4a73b9f4af4aceee99ae~mv2.webp/v1/fill/w_1920,h_1208,al_c/9fbe39_5e19e001555e4a73b9f4af4aceee99ae~mv2.webp",
   "page": "https://www.xclusiveceramica.com/collection/timeless"
+ },
+ "Agrob Buchtal|AREA PRO": {
+  "cat": "https://agrob-buchtal.de/upload/media/downloads/0001/09/04376c2fedfbd9a5f14380d1e7ad65c1e67ec1f9/Area_Pro_Broschuere_FR_2023.pdf",
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/04/thumb_3064/Area_Pro_Treppe_ziegel_HF_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/area-pro"
+ },
+ "Agrob Buchtal|ASCONA": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/07/thumb_6413/Ascona_Schwimmbad_Entrance_mud_60x60_Perspektive_01_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/ascona"
+ },
+ "Agrob Buchtal|BASIS 2": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/03/thumb_2941/Olympia-Stadion-Berlin-2_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/basis-2"
+ },
+ "Agrob Buchtal|BASIS 3": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/03/thumb_2941/Olympia-Stadion-Berlin-2_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/basis-3"
+ },
+ "Agrob Buchtal|BASIS 4": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/03/thumb_2941/Olympia-Stadion-Berlin-2_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/basis-4"
+ },
+ "Agrob Buchtal|BASIS PRO": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/04/thumb_3638/B0570_Scena_01_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/basis-pro"
+ },
+ "Agrob Buchtal|CRAFT": {
+  "cat": "https://agrob-buchtal.de/upload/media/downloads/0001/07/5bebe1c32aac05b28d963def093f3ae95e8b20f5/Craft_Broschuere_FR.pdf",
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/03/thumb_2048/Bar_Bardem_Helsinki_4_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/craft"
+ },
+ "Agrob Buchtal|EMOTION BODEN": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/03/thumb_2046/Mensa_082_1_cut_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/emotion"
+ },
+ "Agrob Buchtal|EMOTION GRIP": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/03/thumb_2046/Mensa_082_1_cut_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/emotion"
+ },
+ "Agrob Buchtal|FERRUM": {
+  "cat": "https://agrob-buchtal.de/upload/media/downloads/0001/09/5ac6ff6613b6e3aa18c2cf56df2711d0f05a4914/Ferrum-Broschuere-fr.pdf",
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/03/thumb_2047/Lehr_und_Versuchsanstalt_Weinsberg_1_Ferrum_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/ferrum"
+ },
+ "Agrob Buchtal|FRESH": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/03/thumb_2049/Fresh_Ankleidezimmer_HF_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/fresh"
+ },
+ "Agrob Buchtal|KARL": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/02/thumb_1485/Karl_Loft_indigo_HF_1_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/karl"
+ },
+ "Agrob Buchtal|LOOP": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/03/thumb_2051/Loop_Wandgestaltung_Welle_Detail_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/loop"
+ },
+ "Agrob Buchtal|MARBLE & MORE": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/07/thumb_6409/Marble_More_Wellness_MOS_labradorit_blue_BF_Ascona_graphit_Perspektive_02_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/marble-more"
+ },
+ "Agrob Buchtal|NOVA": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/02/thumb_1549/Nova_New_Venetian_anthrazit_HF_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/nova"
+ },
+ "Agrob Buchtal|PLURAL": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/03/thumb_2035/ChromaPlural_Waschraum_Original_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/plural"
+ },
+ "Agrob Buchtal|PLURAL NON-SLIP": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/03/thumb_2035/ChromaPlural_Waschraum_Original_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/plural"
+ },
+ "Agrob Buchtal|PLURAL UNGLASIERT": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/03/thumb_2035/ChromaPlural_Waschraum_Original_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/plural"
+ },
+ "Agrob Buchtal|QUARZIT": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/02/thumb_1770/Quarzit_Poolside_Patio_HF_weissgrau_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/quarzit"
+ },
+ "Agrob Buchtal|SAVONA": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/02/thumb_1782/Savona_Wellness_braun_HF_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/savona"
+ },
+ "Agrob Buchtal|SKILL": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/09/thumb_8928/Skill_Buero_Bodenfliese_60x60_warm_grey_darkanthracite_HF01_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/skill"
+ },
+ "Agrob Buchtal|VALLEY": {
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/01/thumb_248/wellness-hostel-valley-chroma-4_default_1080px.webp",
+  "page": "https://agrob-buchtal.de/fr/series/valley"
+ },
+ "Apavisa|ALMA": {
+  "img": "https://apavisa.com/storage/alma-bano-pared-blanca-circulos.jpg",
+  "page": "https://apavisa.com/fr/collections/alma"
+ },
+ "Apavisa|ARCHLAB": {
+  "img": "https://apavisa.com/storage/archlab-tienda-baldosas-suelo-cuadrados.jpg",
+  "page": "https://apavisa.com/fr/collections/archlab"
+ },
+ "Apavisa|ASHEN": {
+  "img": "https://apavisa.com/storage/ashen-tienda-piedra-moderna-azulejos-1758104098hMYtm.jpg",
+  "page": "https://apavisa.com/fr/collections/ashen"
+ },
+ "Apavisa|ION": {
+  "img": "https://apavisa.com/storage/ion-fachada-exterior-azulejos-piedra.jpg",
+  "page": "https://apavisa.com/fr/collections/ion"
+ },
+ "Apavisa|MARBLE": {
+  "img": "https://apavisa.com/storage/marble-bano-azulejos-porcelanico-decorado-moderno.jpg",
+  "page": "https://apavisa.com/fr/collections/marble"
+ },
+ "Apavisa|MODULAR": {
+  "img": "https://apavisa.com/storage/modular-salon-marmol-cuadros-suelo-blanco-negro.jpg",
+  "page": "https://apavisa.com/fr/collections/modular"
+ },
+ "Apavisa|NAGEL": {
+  "img": "https://apavisa.com/storage/nagel-suelo-piedra-azulejos-interior-exterior.jpg",
+  "page": "https://apavisa.com/fr/collections/nagel"
+ },
+ "Apavisa|NEXO": {
+  "img": "https://apavisa.com/storage/nexo-tienda-dorada-azulejos-apavisa.jpg",
+  "page": "https://apavisa.com/fr/collections/nexo"
+ },
+ "Apavisa|PERLINO": {
+  "img": "https://apavisa.com/storage/perlino-tienda-galmur-baldosas-crema-suelo.jpg",
+  "page": "https://apavisa.com/fr/collections/perlino"
+ },
+ "Apavisa|TACTO": {
+  "img": "https://apavisa.com/storage/tacto-bano-luminoso-grande-elegante.jpg",
+  "page": "https://apavisa.com/fr/collections/tacto"
+ },
+ "Apavisa|TUSCANY": {
+  "img": "https://apavisa.com/storage/tuscany-boutique-moderno-suelo-gris-efecto-piedra.jpg",
+  "page": "https://apavisa.com/fr/collections/tuscany"
+ },
+ "Apavisa|ZINC": {
+  "img": "https://apavisa.com/storage/zinc-bano-elegante-con-azulejo-efecto-metal-verde.jpg",
+  "page": "https://apavisa.com/fr/collections/zinc"
+ },
+ "Caesar|ALCHEMY": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Alchemy-0525.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Catalogo-Alchemy-0326.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/Caesar-Alchemy-Atelier-2-SITO3.jpg",
+  "page": "https://www.caesar.it/fr/collections/alchemy/"
+ },
+ "Caesar|ARTHIS": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Arthis-0325.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Arthis-0222.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/Arthis-Natural-wood-effect-porcelain-tiles.jpg",
+  "page": "https://www.caesar.it/fr/collections/arthis/"
+ },
+ "Caesar|AUTORE": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Autore-0325.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Autore-0825.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/01-caesar-autore-camera-409-04-17-PP-2.jpg",
+  "page": "https://www.caesar.it/fr/collections/autore/"
+ },
+ "Caesar|BLOOMSTONE": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Bloomstone-0825.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Bloomstone-0526.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/Bloomstone-Bathroom-c1-HR-CShading-LightMix.jpg",
+  "page": "https://www.caesar.it/fr/collections/bloomstone/"
+ },
+ "Caesar|CCS 20MM": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-CCS-20-mm-1123.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-CCS-20mm-0224.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/Slab-coke-esterno-45x90-2.jpg",
+  "page": "https://www.caesar.it/fr/collections/20mm-ccs/"
+ },
+ "Caesar|CIVIC": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-CiViC-0525.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-CiViC-0126.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/Caesar-Civic-bathroom-c4.jpg",
+  "page": "https://www.caesar.it/fr/collections/civic/"
+ },
+ "Caesar|CLASH": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Clash-0226.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Clash-0524.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/Bagno-ceramica-effetto-pietra-scura.jpg",
+  "page": "https://www.caesar.it/fr/collections/clash/"
+ },
+ "Caesar|COCOON": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Cocoon-0526.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Cocoon-0526.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/joy-bliss-in-out-5.jpg",
+  "page": "https://www.caesar.it/fr/collections/cocoon/"
+ },
+ "Caesar|EIKON": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Eikon-0325.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Eikon-0523.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/Bagno-piastrelle-antiscivolo-effetto-pietra.jpg",
+  "page": "https://www.caesar.it/fr/collections/eikon/"
+ },
+ "Caesar|EXTRA.C": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-AExtra20-0425.pdf"
+   ]
+  ],
+  "img": "https://www.caesar.it/assets/Uploads/heart-1746-Modifica-small.jpg",
+  "page": "https://www.caesar.it/fr/collections/extra-c-stone/"
+ },
+ "Caesar|FIND": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Find-CCS-0726.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Find-CCS-0726.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/dove-bagno-3.jpg",
+  "page": "https://www.caesar.it/fr/collections/find/"
+ },
+ "Caesar|HAVEN": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Haven-0525-3.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Haven-CCS-0525.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/07-milk-earth-pubblico-01-5.jpg",
+  "page": "https://www.caesar.it/fr/collections/haven/"
+ },
+ "Caesar|HISTOIRE": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Histoire-0924.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Histoire-1025.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/FINAL-Caesar-Historie-AM04-Living-reims2.jpg",
+  "page": "https://www.caesar.it/fr/collections/histoire/"
+ },
+ "Caesar|HOLD": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesa-Hold-Scheda-Tecnica-1126.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Hold-Catalogo-1126.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/Caesar-Hold-Outdoor-C2.jpg",
+  "page": "https://www.caesar.it/fr/collections/hold/"
+ },
+ "Caesar|I.MAT": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-I.Mat-0325.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-I.Mat-0126.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/cube-bagno-5.jpg",
+  "page": "https://www.caesar.it/fr/collections/i-mat/"
+ },
+ "Caesar|ICONICA": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Iconica-0525.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Iconica-0525.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/Caesar-Iconica-NavonaContro-NavonaVerso-Living-copia.jpg",
+  "page": "https://www.caesar.it/fr/collections/iconica/"
+ },
+ "Caesar|INNER": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Inner-0325.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Inner-0923.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/Gres-Cerame-pour-sols-carrossables.jpg",
+  "page": "https://www.caesar.it/fr/collections/inner/"
+ },
+ "Caesar|JOIN": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Join-1024.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Join-1024.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/join-deco-44-office-hr.jpg",
+  "page": "https://www.caesar.it/fr/collections/join/"
+ },
+ "Caesar|LIFE CAE": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Life-0325.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Life-0223.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/Light-wood-look-tiles-bedroom.jpg",
+  "page": "https://www.caesar.it/fr/collections/life/"
+ },
+ "Caesar|LORE": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Lore-Tabella-tecnica-0926.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Lore-Catalogo-1026-.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/46-Caesar-Lore-Bragia-Hall-Close-Up.jpg",
+  "page": "https://www.caesar.it/fr/collections/lore/"
+ },
+ "Caesar|MARBLE INSPIRATION": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Marble-Inspiration-0525.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Marble-Inspiration-0526.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/CAESAR-Marble-Inspiration-24-Moodboard5.jpg",
+  "page": "https://www.caesar.it/fr/collections/marble-inspiration/"
+ },
+ "Caesar|PILLAR": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-CCS-Pillar-0226.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Pillar-CCS-227.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/CSR-NEGOZIO-PILLAR-AR.jpg",
+  "page": "https://www.caesar.it/fr/collections/pillar/"
+ },
+ "Caesar|PORTRAITS": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Portraits-0525.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Portraits-326.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/C1-R16-HomeOffice-HR2.jpg",
+  "page": "https://www.caesar.it/fr/collections/portraits/"
+ },
+ "Caesar|PRIMA": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Prima-0525.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Prima-0922.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/CAESAR-lancio-Prima-Concrete-120x278-Lead-120x120-Sienna-120x120-BAGNO-SITO2.jpg",
+  "page": "https://www.caesar.it/fr/collections/prima/"
+ },
+ "Caesar|PURE": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Pure-0925.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Pure-0126.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/CAESAR-Pure-Still-Life.jpg",
+  "page": "https://www.caesar.it/fr/collections/pure/"
+ },
+ "Caesar|QUARTZ ESSEN": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Quartz-Essence-0425.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Quartz-Essence-0425.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/CAESAR-Spa-Burnt.jpg",
+  "page": "https://www.caesar.it/fr/collections/quartz-essence/"
+ },
+ "Caesar|REVER": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Rever-0325.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Rever-0126.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/CAESAR-Rever-Wheat-20x120-BOUTIQUE3.jpg",
+  "page": "https://www.caesar.it/fr/collections/rever/"
+ },
+ "Caesar|ROXSTONES": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Roxstones-0120.pdf"
+   ]
+  ],
+  "img": "https://www.caesar.it/assets/Uploads/amb-3-white-quartz-spa-5.jpg",
+  "page": "https://www.caesar.it/fr/collections/roxstones/"
+ },
+ "Caesar|RUNE": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Rune-Tabella-tecnica-0926.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Rune-Catalogo-1026.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/Caesar-Rune-store-Sigil-03.jpg",
+  "page": "https://www.caesar.it/fr/collections/rune/"
+ },
+ "Caesar|STEP IN": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Stepin-0226.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Step-In-CCS-0226.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/CAESAR-STEP-IN-DUST-RETAIL.jpg",
+  "page": "https://www.caesar.it/fr/collections/step-in/"
+ },
+ "Caesar|TALE": {
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Catalogo-Tale-1021.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/Tale-Silver1.jpg",
+  "page": "https://www.caesar.it/fr/collections/tale/"
+ },
+ "Caesar|VIBE": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-Vibe-0719.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Catalogo-Vibe-0719.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/Wood-look-tiles-ceramic-bathroom-low-water-absorption.jpg",
+  "page": "https://www.caesar.it/fr/collections/vibe/"
+ },
+ "Caesar|WIDE": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.caesar.it/assets/Uploads/Caesar-Tabella-Tecnica-CCS-Wide-0226.pdf"
+   ]
+  ],
+  "cat": "https://www.caesar.it/assets/Uploads/Caesar-Wide-CCS-226.pdf",
+  "img": "https://www.caesar.it/assets/Uploads/Caesar-Wide-Fog-Patisserie-60x60-CMYK-OK3.jpg",
+  "page": "https://www.caesar.it/fr/collections/wide/"
+ },
+ "Coem|AFROMOSIA": {
+  "cat": "https://www.coem.it/wp-content/uploads/2017/09/COEM-Afromosia-2024.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2017/09/Ceramiche-Coem_Afromosia_OK.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/afromosia/"
+ },
+ "Coem|AQUITAINE": {
+  "cat": "https://www.coem.it/wp-content/uploads/2013/07/COEM-Aquitaine-2024.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2013/07/Ceramiche-Coem_Aquitaine_OK.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/aquitaine/"
+ },
+ "Coem|BALI": {
+  "cat": "https://www.coem.it/wp-content/uploads/2022/01/COEM-Bali-Catalogo-8.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2022/01/Ceramiche-Coem_Bali_OK.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/bali/"
+ },
+ "Coem|CARDOSO": {
+  "cat": "https://www.coem.it/wp-content/uploads/2016/09/COEM-Cardoso-2026.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2016/09/Ceramiche-Coem_Cardoso_OK.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/cardoso-gres-porcellanato-effetto-pietra/"
+ },
+ "Coem|COTTOCEMENTO": {
+  "cat": "https://www.coem.it/wp-content/uploads/2015/09/COEM-Cottocemento-2024.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2015/09/Ceramiche-Coem_Cottocemento_OK.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/cottocemento/"
+ },
+ "Coem|ENGLISH STONE": {
+  "cat": "https://www.coem.it/wp-content/uploads/2022/11/COEM-English-Stone-2024-2.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2022/11/Ceramiche-Coem_English-Stone_Ivory_pavimento-per-interni.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/english-stone/"
+ },
+ "Coem|GASCOGNE": {
+  "cat": "https://www.coem.it/wp-content/uploads/2023/12/COEM-Gascogne-2024-1.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2023/12/Piastrelle-effetto-pietra_Ceramiche-Coem_Gascogne_Bianco-906x906-1.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/gascogne/"
+ },
+ "Coem|GOLDENSTONE": {
+  "cat": "https://www.coem.it/wp-content/uploads/2018/09/COEM-Goldenstone-24.25.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2018/09/Ceramiche-Coem_Goldenstone_OK-1.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/goldenstone/"
+ },
+ "Coem|HABITA": {
+  "cat": "https://www.coem.it/wp-content/uploads/2014/09/COEM-Habita-2024.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2014/09/Ceramiche-Coem_Habita_OK.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/habita/"
+ },
+ "Coem|KAVASTONE": {
+  "cat": "https://www.coem.it/wp-content/uploads/2019/09/COEM-Kavastone-2024.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2019/09/Ceramiche-Coem_Kavastone_OK.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/kavastone/"
+ },
+ "Coem|LAGOS": {
+  "cat": "https://www.coem.it/wp-content/uploads/2018/09/COEM-Lagos-2024.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2018/09/Ceramiche-coem_Lagos_OK.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/lagos/"
+ },
+ "Coem|LIGNEA GRESX2": {
+  "cat": "https://www.coem.it/wp-content/uploads/2019/09/COEM-Lignea-2024.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2019/09/Ceramiche-Coem_Lignea_OK.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/lignea/"
+ },
+ "Coem|LOIRE": {
+  "cat": "https://www.coem.it/wp-content/uploads/2018/05/COEM-Loire-24.25.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2018/05/Ceramiche-Coem_Loire_OK.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/loire/"
+ },
+ "Coem|MASSIVE STONE": {
+  "cat": "https://www.coem.it/wp-content/uploads/2019/09/COEM-Massive-Stone-24.25.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2019/09/Ceramiche-Coem_Massive-Stone_OK.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/massivestone/"
+ },
+ "Coem|NOSTALGIA": {
+  "cat": "https://www.coem.it/wp-content/uploads/2022/01/COEM-Nostalgia-Catalogo-6.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2022/01/Ceramiche-Coem_Nostalgia_OK.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/nostalgia/"
+ },
+ "Coem|PIETRA VALMALENCO": {
+  "cat": "https://www.coem.it/wp-content/uploads/2013/03/COEM-Pietra-Valmalenco-2026.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2013/03/Ceramiche-Coem_Pietra-Valmalenco_OK.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/pietra-valmalenco/"
+ },
+ "Coem|REVERSO": {
+  "cat": "https://www.coem.it/wp-content/uploads/2015/09/COEM-Reverso-24.25.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2015/09/Ceramiche-Coem_Reverso_OK.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/reverso/"
+ },
+ "Coem|SASSIEPIETRE": {
+  "cat": "https://www.coem.it/wp-content/uploads/2022/11/COEM-Sassiepietre-2024.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2022/11/Piastrella-effetto-pietra_Ceramiche-Coem_Sassiepietre_Grigio-1208x1208-120x280-1.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/sassiepietre/"
+ },
+ "Coem|SINAI": {
+  "cat": "https://www.coem.it/wp-content/uploads/2023/12/COEM-Sinai.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2023/12/gres-effetto-pietra_Ceramiche-Coem_Sinai_Terra-604x1208-2.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/sinai/"
+ },
+ "Coem|TERRAZZO": {
+  "cat": "https://www.coem.it/wp-content/uploads/2017/09/COEM-Terrazzo-2024.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2017/09/Ceramiche-Coem_Terrazzo_OK.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/terrazzo-gres-porcellanato-effetto-granito/"
+ },
+ "Coem|TOUCH STONE+VEIN": {
+  "cat": "https://www.coem.it/wp-content/uploads/2022/11/COEM-Touch-Stone-2024-1.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2022/11/Pavimenti-interni_Ceramiche-Coem_Touch-Stone_Gold.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/touch-stone/"
+ },
+ "Coem|TUFFEAU": {
+  "cat": "https://www.coem.it/wp-content/uploads/2022/01/COEM-Tuffeau-2024-1.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2022/01/Ceramiche-Coem_Tuffeau_OK.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/tuffeau/"
+ },
+ "Coem|VERSATILE STONE": {
+  "cat": "https://www.coem.it/wp-content/uploads/2023/12/COEM-Versatile-Stone-Catalogo-2026.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2023/12/Gres-effetto-pietra_Ceramiche-Coem_Versatile_Stone-Grigio-1208x1208_Deco-Vein-Grigio-604x1208-2.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/versatile-stone/"
+ },
+ "Coem|VERSATILE STONE+VEIN": {
+  "cat": "https://www.coem.it/wp-content/uploads/2023/12/COEM-Versatile-Stone-Catalogo-2026.pdf",
+  "img": "https://www.coem.it/wp-content/uploads/2023/12/Gres-effetto-pietra_Ceramiche-Coem_Versatile_Stone-Grigio-1208x1208_Deco-Vein-Grigio-604x1208-2.jpg",
+  "page": "https://www.coem.it/pavimenti-rivestimenti/versatile-stone/"
+ },
+ "Cipa Gres|BORGHI MEDIEVALI OUTDOOR": {
+  "page": "https://www.cipagres.it/fr/31-borghi-medievali"
+ },
+ "Cipa Gres|COLOURSTYLE HI-TECH": {
+  "page": "https://www.cipagres.it/fr/25-colourstyle"
+ },
+ "Cipa Gres|CONTRACT HI-TECH": {
+  "page": "https://www.cipagres.it/fr/27-contract"
+ },
+ "Cipa Gres|GRANATI HI-TECH": {
+  "page": "https://www.cipagres.it/fr/24-granati"
+ },
+ "Cipa Gres|GRANITI HI-TECH": {
+  "page": "https://www.cipagres.it/fr/23-graniti"
+ },
+ "Cipa Gres|MARMO ANTICO OUTDOOR": {
+  "page": "https://www.cipagres.it/fr/32-marmo-antico"
+ },
+ "Cipa Gres|NODOTS HI-TECH": {
+  "page": "https://www.cipagres.it/fr/26-nodots"
+ },
+ "Cipa Gres|PIETRE OUTDOOR": {
+  "page": "https://www.cipagres.it/fr/29-pietre"
+ },
+ "Cipa Gres|PORFIDO OUTDOOR": {
+  "page": "https://www.cipagres.it/fr/30-porfido"
+ },
+ "Cipa Gres|PROGETTO INDUSTRIA": {
+  "page": "https://www.cipagres.it/fr/20-progetto-industria"
  }
 }
