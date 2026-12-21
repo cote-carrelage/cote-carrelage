@@ -10075,5 +10075,331 @@
  },
  "Cipa Gres|PROGETTO INDUSTRIA": {
   "page": "https://www.cipagres.it/fr/20-progetto-industria"
+ },
+ "Capri|BETON": {
+  "cat": "https://ceramichecapri.it/wp-content/uploads/2026/03/Catalogo-gres-porcellanato-effetto-cemento-per-pavimenti-esterni-ed-interni-Beton.pdf",
+  "img": "https://ceramichecapri.it/wp-content/uploads/2022/08/copertina_Beton.jpg",
+  "page": "https://ceramichecapri.it/collezione/beton/"
+ },
+ "Capri|BOTTEGA": {
+  "cat": "https://ceramichecapri.it/wp-content/uploads/2026/03/Catalogo-gres-porcellanato-effetto-legno-per-pavimenti-esterni-ed-interni-Bottega.pdf",
+  "img": "https://ceramichecapri.it/wp-content/uploads/2024/08/BOTTEGA_500x500.png",
+  "page": "https://ceramichecapri.it/collezioni/bottega/"
+ },
+ "Capri|BOWERY": {
+  "cat": "https://ceramichecapri.it/wp-content/uploads/2026/03/Catalogo-gres-porcellanato-effetto-cemento-per-pavimenti-esterni-ed-interni-Bowery.pdf",
+  "img": "https://ceramichecapri.it/wp-content/uploads/2025/09/copertina_BOWERY.jpg",
+  "page": "https://ceramichecapri.it/collezione/bowery/"
+ },
+ "Capri|BRERA": {
+  "cat": "https://ceramichecapri.it/wp-content/uploads/2026/03/Catalogo-gres-porcellanato-effetto-pietra-per-pavimenti-esterni-ed-interni-Brera.pdf",
+  "img": "https://ceramichecapri.it/wp-content/uploads/2022/09/copertina_Brera.jpg",
+  "page": "https://ceramichecapri.it/collezione/brera/"
+ },
+ "Capri|ETHOS": {
+  "cat": "https://ceramichecapri.it/wp-content/uploads/2026/03/Catalogo-gres-porcellanato-effetto-pietra-per-pavimenti-esterni-ed-interni-Ethos.pdf",
+  "img": "https://ceramichecapri.it/wp-content/uploads/2022/09/copertina_Ethos.jpg",
+  "page": "https://ceramichecapri.it/collezione/ethos/"
+ },
+ "Capri|KANSAS": {
+  "cat": "https://ceramichecapri.it/wp-content/uploads/2022/09/Catalogo-gres-porcellanato-concrete-per-pavimenti-esterni-ed-interni-Kansas.pdf",
+  "img": "https://ceramichecapri.it/wp-content/uploads/2022/09/copertina_Kansas_Vermont.jpg",
+  "page": "https://ceramichecapri.it/collezione/kansas/"
+ },
+ "Capri|KENSINGTON": {
+  "cat": "https://ceramichecapri.it/wp-content/uploads/2026/03/Catalogo-gres-porcellanato-effetto-pietra-per-pavimenti-esterni-ed-interni-Kensington.pdf",
+  "img": "https://ceramichecapri.it/wp-content/uploads/2025/09/copertina_Kensington.jpg",
+  "page": "https://ceramichecapri.it/collezione/kensington/"
+ },
+ "Capri|KONG": {
+  "cat": "https://ceramichecapri.it/wp-content/uploads/2026/03/Catalogo-gres-porcellanato-effetto-pietra-per-pavimenti-esterni-ed-interni-Kong.pdf",
+  "img": "https://ceramichecapri.it/wp-content/uploads/2022/09/copertina_Kong.jpg",
+  "page": "https://ceramichecapri.it/collezione/kong/"
+ },
+ "Capri|MAISON": {
+  "img": "https://ceramichecapri.it/wp-content/uploads/2025/09/copertina_MAISON-1.jpg",
+  "page": "https://ceramichecapri.it/collezione/maison/"
+ },
+ "Capri|MARMOREA": {
+  "cat": "https://ceramichecapri.it/wp-content/uploads/2026/03/Catalogo-gres-porcellanato-effetto-marmo-per-pavimenti-esterni-ed-interni-Marmorea.pdf",
+  "img": "https://ceramichecapri.it/wp-content/uploads/2022/09/copertina_Marmorea-1.jpg",
+  "page": "https://ceramichecapri.it/collezione/marmorea/"
+ },
+ "Capri|PIETRA DI MARAIS": {
+  "cat": "https://ceramichecapri.it/wp-content/uploads/2026/03/Catalogo-gres-porcellanato-effetto-pietra-per-pavimenti-esterni-ed-interni-Pietra-di-Marais.pdf",
+  "img": "https://ceramichecapri.it/wp-content/uploads/2022/09/copertina_Pietra_di_Marais.jpg",
+  "page": "https://ceramichecapri.it/collezione/pietra-di-marais/"
+ },
+ "Capri|STORICA": {
+  "cat": "https://ceramichecapri.it/wp-content/uploads/2026/03/Catalogo-gres-porcellanato-effetto-marmo-per-pavimenti-esterni-ed-interni-Storica.pdf",
+  "img": "https://ceramichecapri.it/wp-content/uploads/2022/09/copertina_Storica.jpg",
+  "page": "https://ceramichecapri.it/collezione/storica/"
+ },
+ "Capri|TRIBECA": {
+  "cat": "https://ceramichecapri.it/wp-content/uploads/2026/03/Catalogo-gres-porcellanato-effetto-cemento-per-pavimenti-esterni-ed-interni-Tribeca.pdf",
+  "img": "https://ceramichecapri.it/wp-content/uploads/2023/09/copertina_Tribeca.jpg",
+  "page": "https://ceramichecapri.it/collezione/tribeca/"
+ },
+ "Capri|WOODLIKE": {
+  "cat": "https://ceramichecapri.it/wp-content/uploads/2026/03/Catalogo-gres-porcellanato-effetto-legno-per-pavimenti-esterni-ed-interni-Woodlike.pdf",
+  "img": "https://ceramichecapri.it/wp-content/uploads/2022/09/copertina_Woodlike.jpg",
+  "page": "https://ceramichecapri.it/collezione/woodlike/"
+ },
+ "Capri|YORK": {
+  "cat": "https://ceramichecapri.it/wp-content/uploads/2026/03/Catalogo-gres-porcellanato-effetto-pietra-per-pavimenti-esterni-ed-interni-York.pdf",
+  "img": "https://ceramichecapri.it/wp-content/uploads/2024/08/YORK_500x500.png",
+  "page": "https://ceramichecapri.it/collezioni/york/"
+ },
+ "Cevica|ALASKA": {
+  "cat": "https://www.cevica.es/es/download-file/4112",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-alaska-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/alaska"
+ },
+ "Cevica|AMAZON": {
+  "cat": "https://www.cevica.es/es/download-file/3833",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-amazon-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/amazon"
+ },
+ "Cevica|ANTIC MATE": {
+  "cat": "https://www.cevica.es/es/download-file/5881",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-antic-mate-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/antic-mate"
+ },
+ "Cevica|ANTIC PASTELS": {
+  "cat": "https://www.cevica.es/es/download-file/4826",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-antic-pastels-1-1768474817ByiAZ.webp",
+  "page": "https://www.cevica.es/es/colecciones/antic-pastels"
+ },
+ "Cevica|ANTIC SPECIAL": {
+  "cat": "https://www.cevica.es/es/download-file/4847",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-antic-special-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/antic-special"
+ },
+ "Cevica|BECOLORS": {
+  "cat": "https://www.cevica.es/es/download-file/4828",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-becolors-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/becolors"
+ },
+ "Cevica|BOHÊME": {
+  "cat": "https://www.cevica.es/es/download-file/3837",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-boheme-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/boheme"
+ },
+ "Cevica|BOOM": {
+  "cat": "https://www.cevica.es/es/download-file/3826",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-boom-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/boom"
+ },
+ "Cevica|CELOSIA SYMBOL": {
+  "cat": "https://www.cevica.es/es/download-file/4119",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-symbol-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/celosia-symbol"
+ },
+ "Cevica|DRAGON": {
+  "cat": "https://www.cevica.es/es/download-file/3841",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-dragon-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/dragon"
+ },
+ "Cevica|GOOD VIBES": {
+  "cat": "https://www.cevica.es/es/download-file/3827",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-good-vibes-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/good-vibes"
+ },
+ "Cevica|HABANA": {
+  "cat": "https://www.cevica.es/es/download-file/3828",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-habana-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/habana"
+ },
+ "Cevica|HARMONY": {
+  "cat": "https://www.cevica.es/es/download-file/3847",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-harmony-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/harmony"
+ },
+ "Cevica|JAZZ": {
+  "cat": "https://www.cevica.es/es/download-file/3829",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-jazz-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/jazz"
+ },
+ "Cevica|KARMA": {
+  "cat": "https://www.cevica.es/es/download-file/3839",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-karma-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/karma"
+ },
+ "Cevica|KROMATIC": {
+  "cat": "https://www.cevica.es/es/download-file/3845",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-kromatic1.webp",
+  "page": "https://www.cevica.es/es/colecciones/kromatic"
+ },
+ "Cevica|LISTELOS": {
+  "cat": "https://www.cevica.es/es/download-file/4829",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-listelos.webp",
+  "page": "https://www.cevica.es/es/colecciones/listelos"
+ },
+ "Cevica|MALLAS": {
+  "cat": "https://www.cevica.es/es/download-file/4129",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-malla-piano-5.webp",
+  "page": "https://www.cevica.es/es/colecciones/mallas"
+ },
+ "Cevica|METRO": {
+  "cat": "https://www.cevica.es/es/download-file/4830",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-metro-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/metro"
+ },
+ "Cevica|NATURAL": {
+  "cat": "https://www.cevica.es/es/download-file/4831",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-natural-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/natural"
+ },
+ "Cevica|NEW YORK": {
+  "cat": "https://www.cevica.es/es/download-file/3846",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-new-york-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/new-york"
+ },
+ "Cevica|ROCK STAR": {
+  "cat": "https://www.cevica.es/es/download-file/4832",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-rock-star1.webp",
+  "page": "https://www.cevica.es/es/colecciones/rock-star"
+ },
+ "Cevica|RUSTIC": {
+  "cat": "https://www.cevica.es/es/download-file/4880",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-rustic-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/rustic"
+ },
+ "Cevica|TENDER": {
+  "cat": "https://www.cevica.es/es/download-file/4834",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-tender-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/tender"
+ },
+ "Cevica|TERRE": {
+  "cat": "https://www.cevica.es/es/download-file/3835",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-terre-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/terre"
+ },
+ "Cevica|TRENDING COLORS": {
+  "cat": "https://www.cevica.es/es/download-file/3830",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-trending-colors-2019-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/trending-colors"
+ },
+ "Cevica|VINTAGE": {
+  "cat": "https://www.cevica.es/es/download-file/4835",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-vintage-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/vintage"
+ },
+ "Cevica|WAVES": {
+  "cat": "https://www.cevica.es/es/download-file/3842",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-waves-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/waves"
+ },
+ "Cevica|ZELIJ": {
+  "cat": "https://www.cevica.es/es/download-file/3831",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-zelij-10x10-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/zelij"
+ },
+ "Cevica|ZELIJ MATE": {
+  "cat": "https://www.cevica.es/es/download-file/4836",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-zelij-mate-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/zelij-mate"
+ },
+ "Cevica|ZELIJ SPECIAL": {
+  "cat": "https://www.cevica.es/es/download-file/3832",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-zelij-special-5x20-1.webp",
+  "page": "https://www.cevica.es/es/colecciones/zelij-special"
+ },
+ "Armonie|ATMOSPHERE": {
+  "img": "https://www.armonieceramiche.com/wp-content/uploads/2022/10/Atmosphere_Pro_Gré_A_Armonie_Pro_Deep-home.jpg",
+  "page": "https://www.armonieceramiche.com/pavimenti-rivestimenti/atmosphere/"
+ },
+ "Armonie|COLORS": {
+  "img": "https://www.armonieceramiche.com/wp-content/uploads/2023/10/Colors_Energy_Carioca_A_Armonie_Zaffiro_Tube_10x30_Unika_Cenere_60x120-copia-1-scaled.jpg",
+  "page": "https://www.armonieceramiche.com/pavimenti-rivestimenti/rivestimento-lucido-colors-collection/"
+ },
+ "Armonie|DECO ART": {
+  "img": "https://www.armonieceramiche.com/wp-content/uploads/2023/10/Deco-Art_A_Armonie_Clorofilla_Work_Ardesia_Loop-Titanio-min-scaled.jpg",
+  "page": "https://www.armonieceramiche.com/pavimenti-rivestimenti/collezione-deco-art/"
+ },
+ "Armonie|DIAMANTE": {
+  "img": "https://www.armonieceramiche.com/wp-content/uploads/2017/04/diamante-rivestimento-cucina-bianco-01.jpg",
+  "page": "https://www.armonieceramiche.com/pavimenti-rivestimenti/rivestimento-cucina-diamante-collection/"
+ },
+ "Armonie|HURRICANE": {
+  "img": "https://www.armonieceramiche.com/wp-content/uploads/2020/03/Hurricane_A_Armonie_Silver_Muretto-Antracite.jpg",
+  "page": "https://www.armonieceramiche.com/pavimenti-rivestimenti/collezione-hurricane/"
+ },
+ "Armonie|I LEGNI": {
+  "img": "https://www.armonieceramiche.com/wp-content/uploads/2023/03/I-Legni_Elegance_A_Armonie_Miele_20x120_Grip_30x120_Boiserie-Beige.jpg",
+  "page": "https://www.armonieceramiche.com/pavimenti-rivestimenti/i-legni/"
+ },
+ "Armonie|LARIX": {
+  "img": "https://www.armonieceramiche.com/wp-content/uploads/2018/10/Larix_A_armonie_miele_compressed.jpg",
+  "page": "https://www.armonieceramiche.com/pavimenti-rivestimenti/larix-gres-larice/"
+ },
+ "Armonie|LOOP": {
+  "img": "https://www.armonieceramiche.com/wp-content/uploads/2023/03/Loop_A_Armonie_Bosco_I-Legni_Elegance_Walnut_20x120.jpg",
+  "page": "https://www.armonieceramiche.com/pavimenti-rivestimenti/loop/"
+ },
+ "Armonie|OFICINA": {
+  "img": "https://www.armonieceramiche.com/wp-content/uploads/2020/06/Oficina_Industrial_Fabrika_a_Armonie_silver_compressed.jpg",
+  "page": "https://www.armonieceramiche.com/pavimenti-rivestimenti/oficina/"
+ },
+ "Armonie|PICCADILLY": {
+  "img": "https://www.armonieceramiche.com/wp-content/uploads/2017/04/Brush_Resina_A_Armonie_titanio_piccadilly_blu_compressed.jpg",
+  "page": "https://www.armonieceramiche.com/pavimenti-rivestimenti/rivestimenti-bagni-cucine-piccadilly-collection/"
+ },
+ "Armonie|PRISMA": {
+  "img": "https://www.armonieceramiche.com/wp-content/uploads/2023/10/Prisma_A_Armonie_sunset_vanilla-i-legni_intense_walnut-medium.jpg",
+  "page": "https://www.armonieceramiche.com/pavimenti-rivestimenti/prisma/"
+ },
+ "Armonie|UNIKA": {
+  "img": "https://www.armonieceramiche.com/wp-content/uploads/2023/10/Unika_A_Armonie_Cenere_80x80_mosaic_30x30-5x5-3-scaled.jpg",
+  "page": "https://www.armonieceramiche.com/pavimenti-rivestimenti/unika/"
+ },
+ "Buzon|PB (plots réglables)": {
+  "cat": "https://www.buzon-world.com/wp-content/uploads/2026/01/BUZON_CATALOG-PB-2026_FR_HQ.pdf",
+  "img": "https://www.buzon-world.com/wp-content/uploads/2023/05/overview-page-PB-PEDESTAL-PB.png",
+  "page": "https://www.buzon-world.com/fr/produits/plots/gamme-pb/"
+ },
+ "Buzon|U-Edge": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.buzon-world.com/wp-content/uploads/2024/01/Fiche-Technique-U-EDGE.pdf"
+   ]
+  ],
+  "img": "https://www.buzon-world.com/wp-content/uploads/2022/08/U-EDGE-1.jpg",
+  "page": "https://www.buzon-world.com/fr/produits/accessoires/u-edge/"
+ },
+ "Buzon|U-Tabs": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.buzon-world.com/wp-content/uploads/2024/01/Fiche-Technique-U-TABS-4.5MM.pdf"
+   ]
+  ],
+  "img": "https://www.buzon-world.com/wp-content/uploads/2022/08/U-TABS-3MM-PACKSHOT-01.jpg",
+  "page": "https://www.buzon-world.com/fr/produits/accessoires/u-tabs/"
+ },
+ "Buzon|U-Tiles": {
+  "img": "https://www.buzon-world.com/wp-content/uploads/2022/08/U-TILES-PACKSHOT-01.jpg",
+  "page": "https://www.buzon-world.com/fr/produits/accessoires/u-tiles/"
+ },
+ "Buzon|U-Wall": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.buzon-world.com/wp-content/uploads/2024/01/Fiche-Technique-U-WALL.pdf"
+   ]
+  ],
+  "img": "https://www.buzon-world.com/wp-content/uploads/2022/08/U-WALL-PACKSHOT-01.jpg",
+  "page": "https://www.buzon-world.com/fr/produits/accessoires/u-wall/"
+ },
+ "Buzon|U-Washer": {
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.buzon-world.com/wp-content/uploads/2024/01/Fiche-Technique-U-WASHER-35MM.pdf"
+   ]
+  ],
+  "img": "https://www.buzon-world.com/wp-content/uploads/2022/08/U-WASHER-50MM-INOX316-PACKSHOT-01.jpg",
+  "page": "https://www.buzon-world.com/fr/produits/accessoires/u-washer/"
  }
 }
