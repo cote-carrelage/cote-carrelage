@@ -1065,87 +1065,108 @@
  },
  "Cinca|ARQUITECTOS": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-arquitectos.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/colortech/arquitectos/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/2026/ambientes/arquitectos-2269-m15x15x058-2228-m10x30x075-area-publica-a1903.webp"
  },
  "Cinca|ASSOUAN STONE": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-assouan-stone.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/residencial/assouan-stone/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/ambientes/ambientes4212.webp"
  },
  "Cinca|BLOOM": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-bloom.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/residencial/bloom/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/series/prod_serie3953.webp"
  },
  "Cinca|BRICK ROAD": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-brick-road.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/residencial/brick-road/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/series/prod_serie40.webp"
  },
  "Cinca|COFFRAGE": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-coffrage.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/residencial/coffrage/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/2026/ambientes/coffrage-3094-m30x60x0-8-bege-wc-a2355-1024x724.webp"
  },
  "Cinca|ESSENCE": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-essence.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/residencial/essence/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/2026/ambientes/essence-40002-60x120x09rtf-cinza-outro-interior-a2215.webp"
  },
  "Cinca|FACTORY": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-factory.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/residencial/factory/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/2026/ambientes/factory-6114-m30x60x0-8-betao-wc-a2357-1024x724.webp"
  },
  "Cinca|HERITAGE": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-heritage.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/residencial/heritage/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/2026/ambientes/heritage-9216-m20x20x0-8-cinza-azul-cozinha-a2333-1024x725.webp"
  },
  "Cinca|HIGHLANDER": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-highlander.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/residencial/highlander/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/cms/highlander/Highlander861060x60x09begeexteriorA2098-1024x725.webp"
  },
  "Cinca|IMAGINE SOUL": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-imagine-soul.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/residencial/imagine-soul/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/2026/ambientes/imagine-soul-9101-20x120x0-9rtf-caju-outro-interior-a2361-1024x756.webp"
  },
  "Cinca|INFINITY": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-infinity.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/residencial/infinity/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/ambientes/ambientes4498.webp"
  },
  "Cinca|METRO": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-metro.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/residencial/metro/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/series/prod_serie3948.webp"
  },
  "Cinca|NOVA ARQUITECTURA": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-novaarquitectura.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/colortech/novaarquitectura/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/2026/ambientes/nova-arquitectura-5507-5510-5512-5514-5518-m20x20-am-iad-outr-ext-a1462.webp"
  },
  "Cinca|RETRO": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-retro.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/residencial/retro/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/2026/ambientes/retro-9462-60x120x09-ad-rtf-areia-area-publica-a1851.webp"
  },
  "Cinca|SOHO": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-soho.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/residencial/soho/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/series/prod_serie3933.webp"
  },
  "Cinca|TIMBER": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-timber.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/residencial/timber/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/2026/ambientes/timber-9413-20x120x0-9-rtf-mel-outro-interior-a2365-1024x725.webp"
  },
  "Cinca|TIMBER DECK": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-timber-deck.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/residencial/timber-deck/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/ambientes/ambientes4074.webp"
  },
  "Cinca|TIVOLI": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-tivoli.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/residencial/tivoli/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/series/prod_serie61597.webp"
  },
  "Cinca|BLANCS REVÊTEMENT": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-brancos.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/residencial/brancos/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/2026/ambientes/brancos-16001-30x90x1-16001-450-brc-industrial-stone-9242-m60x60x08-m30x60x08-cnz-a1506.webp"
  },
  "Cinca|BLANCS SOL": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-brancos.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/residencial/brancos/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/2026/ambientes/brancos-16001-30x90x1-16001-450-brc-industrial-stone-9242-m60x60x08-m30x60x08-cnz-a1506.webp"
  },
  "Cinca|MOSAÏQUE GRÈS CÉRAME": {
   "cat": "https://www.cinca.pt/app/uploads/downloads/2026-10/cinca-mosaico-porcelanico.pdf",
-  "page": "https://www.cinca.pt/downloads/"
+  "page": "https://www.cinca.pt/colortech/mosaico-porcelanico/",
+  "img": "https://www.cinca.pt/app/uploads/catalog/2026/ambientes/mosaico-porcelanico-0100-0201-0309-0344-area-publica-a1904.webp"
  },
  "Edimax|BLOOM": {
   "cat": "https://edimaxastor.it/wp-content/uploads/2026/09/ED_BLOOM_Catalogo_Settembre_2026.pdf",
@@ -1217,107 +1238,133 @@
  },
  "Equipe|ART NOUVEAU": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/ArtNouveau.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/art-nouveau/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2018/03/ArtNoveau_WoadBlue_PalaisBlue.jpg"
  },
  "Equipe|ARTISAN": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Artisan.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/artisan/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2018/03/Artisan_132x132_MoosGreen_2.jpg"
  },
  "Equipe|BAMBOO": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Bamboo.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/bamboo/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2025/09/OCEANO-DET-1-890x1024.jpg"
  },
  "Equipe|COSTA NOVA": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Costanova.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/costanova/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2022/09/Costa-Nova-Grey-Gloss-5x20-cm-1024x504.jpg"
  },
  "Equipe|COUNTRY": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Country.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/country/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2014/04/Country-Tobacco-y-vison-65x4-cm.jpg"
  },
  "Equipe|CURVE": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Curve.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/curve/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2022/09/Curve-AQUARIUM-GLOSS-MATT-baño-1.jpg"
  },
  "Equipe|EARTH": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Earth.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/earth/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2025/09/32308-75X60-Earth-Cashmere-amb-1-scaled.jpg"
  },
  "Equipe|EVOLUTION": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Evolution.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/evolution/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2026/04/Evolution-blanco-brillo-75x15-victorian-green-75x15-cm-1.jpg"
  },
  "Equipe|HEXATILE": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Hexatile.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/hexatile/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2018/04/harmony_BW_kitchen.jpg"
  },
  "Equipe|HIKARI": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/HIKARI.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/hikari/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2026/02/YING-ALMOND-10x10_DET-scaled.jpg"
  },
  "Equipe|HOPP": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Hopp.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/hopp/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2024/02/HOPP-BRO-TERRA-5X40CM.jpg"
  },
  "Equipe|KOTA": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/KOTA.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/kota/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2026/09/00-MARCA-AGUA-indesign5.jpg"
  },
  "Equipe|LANSE": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Lanse.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/lanse/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2021/08/Lanse_SILVER_bath.jpg"
  },
  "Equipe|MAREA": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/MAREA.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/marea/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2026/10/Marea-ecru-olive-5x15-1.jpg"
  },
  "Equipe|MASÍA": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Masia.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/masia/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2015/09/Masia-blanco-75x30cm.jpg"
  },
  "Equipe|METRO": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Metro.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/metro/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2018/05/PARLAMENT_13.jpg"
  },
  "Equipe|NARA": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/NARA.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/nara/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2026/09/00-MARCA-AGUA-indesign8.jpg"
  },
  "Equipe|OCTAGON": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Octagon.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/octagon/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2018/04/Octagon-Marmol-Blanco-y-negro.jpg"
  },
  "Equipe|PICCOLA": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/PICCOLA.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/piccola/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2026/09/00-MARCA-AGUA-indesign-3.jpg"
  },
  "Equipe|PORTO": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Porto.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/porto/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2023/09/PORTO-STARCROSS-AZURE.jpg"
  },
  "Equipe|RAKU": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Raku.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/raku/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2023/09/RAKU-SEA-10x10-1.jpg"
  },
  "Equipe|SABINE": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/SABINE.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/sabine/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2026/10/Sabine-mustard-5x30-1.jpg"
  },
  "Equipe|SCALE": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Scale.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/scale/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2018/04/Scale-hexagon_cold.jpg"
  },
  "Equipe|STROMBOLI": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Stromboli.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/stromboli/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2019/09/STROMBOLI-92x368_Canyon_bath.jpg"
  },
  "Equipe|VILLAGE": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Village.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/village/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2019/04/Village_65x200_Esmerald-Green_Baño.jpg"
  },
  "Equipe|WAVE": {
   "cat": "https://www.equipeceramicas.com/wp-content/uploads/catalogos/Wave.pdf",
-  "page": "https://www.equipeceramicas.com/descargas/"
+  "page": "https://www.equipeceramicas.com/fr/portfolio-item/wave/",
+  "img": "https://www.equipeceramicas.com/wp-content/uploads/2022/09/Wave-MINT-Gloss.jpg"
  },
  "Durstone|XTRA TILE – DURSLAB": {
   "cat": "https://www.durstone.es/wp-content/uploads/DURSLAB-DURSTONE-2026-mail.pdf",
@@ -10401,5 +10448,552 @@
   ],
   "img": "https://www.buzon-world.com/wp-content/uploads/2022/08/U-WASHER-50MM-INOX316-PACKSHOT-01.jpg",
   "page": "https://www.buzon-world.com/fr/produits/accessoires/u-washer/"
+ },
+ "Fanal|ALBI": {
+  "page": "https://www.fanal.com/coleccion/albi/",
+  "img": "https://www.fanal.com/wp-content/uploads/2025/11/ALBI_8-scaled.jpg"
+ },
+ "Fanal|ARQSTONE": {
+  "page": "https://www.fanal.com/coleccion/arqstone/",
+  "cat": "https://www.fanal.com/wp-content/uploads/2026/09/FANAL-Desplegable-Arqstone.pdf",
+  "img": "https://www.fanal.com/wp-content/uploads/2026/07/ARQSTONE_1-scaled.jpg"
+ },
+ "Fanal|ARTIC": {
+  "page": "https://www.fanal.com/coleccion/artic/",
+  "img": "https://www.fanal.com/wp-content/uploads/2020/12/ARTIC_1.jpg"
+ },
+ "Fanal|BELLAGIO": {
+  "page": "https://www.fanal.com/coleccion/bellagio/",
+  "img": "https://www.fanal.com/wp-content/uploads/2026/03/BELLAGIO_1.jpg"
+ },
+ "Fanal|BOSCO": {
+  "page": "https://www.fanal.com/coleccion/bosco/",
+  "img": "https://www.fanal.com/wp-content/uploads/2024/05/BOSCO_1-scaled.jpg"
+ },
+ "Fanal|CALACATTA": {
+  "page": "https://www.fanal.com/coleccion/calacatta/",
+  "img": "https://www.fanal.com/wp-content/uploads/2023/08/CALACATTA_1-scaled.jpg"
+ },
+ "Fanal|CALM": {
+  "page": "https://www.fanal.com/coleccion/calm/",
+  "img": "https://www.fanal.com/wp-content/uploads/2025/10/CALM_5.jpg"
+ },
+ "Fanal|CHILE": {
+  "page": "https://www.fanal.com/coleccion/chile/",
+  "img": "https://www.fanal.com/wp-content/uploads/2023/11/CHILE_2-scaled.jpg"
+ },
+ "Fanal|CITY": {
+  "page": "https://www.fanal.com/coleccion/city/",
+  "img": "https://www.fanal.com/wp-content/uploads/2024/01/CITY_3-scaled.jpg"
+ },
+ "Fanal|CORALINA": {
+  "page": "https://www.fanal.com/coleccion/coralina/",
+  "img": "https://www.fanal.com/wp-content/uploads/2025/02/CORALINA_1-scaled.jpg"
+ },
+ "Fanal|ETERNA": {
+  "page": "https://www.fanal.com/coleccion/eterna/",
+  "img": "https://www.fanal.com/wp-content/uploads/2025/05/ETERNA_5-1-scaled.jpg"
+ },
+ "Fanal|GALA": {
+  "page": "https://www.fanal.com/coleccion/gala/",
+  "img": "https://www.fanal.com/wp-content/uploads/2023/09/GALA_1-scaled.jpg"
+ },
+ "Fanal|GLASSY": {
+  "page": "https://www.fanal.com/coleccion/glassy/",
+  "cat": "https://www.fanal.com/wp-content/uploads/2026/09/FANAL-Desplegable-Glassy.pdf",
+  "img": "https://www.fanal.com/wp-content/uploads/2026/07/GLASSY_1-scaled.jpg"
+ },
+ "Fanal|GOLDEN": {
+  "page": "https://www.fanal.com/coleccion/golden/",
+  "img": "https://www.fanal.com/wp-content/uploads/2025/08/GOLDEN_1.jpg"
+ },
+ "Fanal|HYDRA": {
+  "page": "https://www.fanal.com/coleccion/hydra/",
+  "img": "https://www.fanal.com/wp-content/uploads/2023/04/HYDRA_2-scaled.jpg"
+ },
+ "Fanal|IROKO": {
+  "page": "https://www.fanal.com/coleccion/iroko/",
+  "img": "https://www.fanal.com/wp-content/uploads/2023/09/IROKO_1-scaled.jpg"
+ },
+ "Fanal|KUBRIK": {
+  "page": "https://www.fanal.com/coleccion/kubrik/",
+  "img": "https://www.fanal.com/wp-content/uploads/2023/04/KUBRIK_1-scaled.jpg"
+ },
+ "Fanal|LIVO": {
+  "page": "https://www.fanal.com/coleccion/livo/",
+  "img": "https://www.fanal.com/wp-content/uploads/2025/08/LIVO_2.jpg"
+ },
+ "Fanal|MADISON": {
+  "page": "https://www.fanal.com/coleccion/madison/",
+  "cat": "https://www.fanal.com/wp-content/uploads/2025/03/CATALOGO-MADISON-2025.pdf",
+  "img": "https://www.fanal.com/wp-content/uploads/2024/05/MADISON_8-scaled.jpg"
+ },
+ "Fanal|MAJESTIC": {
+  "page": "https://www.fanal.com/coleccion/majestic/",
+  "cat": "https://www.fanal.com/wp-content/uploads/2026/10/Alta_MAJESTIC.pdf",
+  "img": "https://www.fanal.com/wp-content/uploads/2026/09/MAJESTIC_1-1-scaled.jpg"
+ },
+ "Fanal|MONTBLANC": {
+  "page": "https://www.fanal.com/coleccion/montblanc/",
+  "img": "https://www.fanal.com/wp-content/uploads/2020/12/MONTBLANC_4-scaled.jpg"
+ },
+ "Fanal|MOON": {
+  "page": "https://www.fanal.com/coleccion/moon/",
+  "img": "https://www.fanal.com/wp-content/uploads/2023/08/MOON_1-scaled.jpg"
+ },
+ "Fanal|NATURA": {
+  "page": "https://www.fanal.com/coleccion/natura/",
+  "img": "https://www.fanal.com/wp-content/uploads/2025/02/NATURA_1-scaled.jpg"
+ },
+ "Fanal|NEBULA": {
+  "page": "https://www.fanal.com/coleccion/nebula/",
+  "img": "https://www.fanal.com/wp-content/uploads/2023/09/NEBULA_1-scaled.jpg"
+ },
+ "Fanal|NEW ICE": {
+  "page": "https://www.fanal.com/coleccion/new-ice/",
+  "img": "https://www.fanal.com/wp-content/uploads/2024/04/NEW-ICE_2-scaled.jpg"
+ },
+ "Fanal|ONIX": {
+  "page": "https://www.fanal.com/coleccion/onix/",
+  "img": "https://www.fanal.com/wp-content/uploads/2024/01/ONIX_1-scaled.jpg"
+ },
+ "Fanal|OPERA": {
+  "page": "https://www.fanal.com/coleccion/opera/",
+  "img": "https://www.fanal.com/wp-content/uploads/2023/09/OPERA_1-scaled.jpg"
+ },
+ "Fanal|ORIGIN": {
+  "page": "https://www.fanal.com/coleccion/origin/",
+  "img": "https://www.fanal.com/wp-content/uploads/2025/08/ORIGIN_1.jpg"
+ },
+ "Fanal|OROBICO": {
+  "page": "https://www.fanal.com/coleccion/orobico/",
+  "img": "https://www.fanal.com/wp-content/uploads/2023/04/OROBICO_1-scaled.jpg"
+ },
+ "Fanal|PEARL": {
+  "page": "https://www.fanal.com/coleccion/pearl/",
+  "img": "https://www.fanal.com/wp-content/uploads/2023/04/PEARL_12.jpg"
+ },
+ "Fanal|PETRA": {
+  "page": "https://www.fanal.com/coleccion/petra/",
+  "img": "https://www.fanal.com/wp-content/uploads/2023/08/PETRA_1-scaled.jpg"
+ },
+ "Fanal|PLANET": {
+  "page": "https://www.fanal.com/coleccion/planet/",
+  "img": "https://www.fanal.com/wp-content/uploads/2024/09/PLANET_1-scaled.jpg"
+ },
+ "Fanal|PULPIS": {
+  "page": "https://www.fanal.com/coleccion/pulpis/",
+  "img": "https://www.fanal.com/wp-content/uploads/2024/01/PULPIS_1-scaled.jpg"
+ },
+ "Fanal|PURROY": {
+  "page": "https://www.fanal.com/coleccion/purroy/",
+  "cat": "https://www.fanal.com/wp-content/uploads/2026/09/FANAL-Desplegable-Paula-Purroy.pdf",
+  "img": "https://www.fanal.com/wp-content/uploads/2026/09/PURROY_1-scaled.jpg"
+ },
+ "Fanal|SNOW": {
+  "page": "https://www.fanal.com/coleccion/snow/",
+  "img": "https://www.fanal.com/wp-content/uploads/2024/01/SNOW_2-scaled.jpg"
+ },
+ "Fanal|STARDUST": {
+  "page": "https://www.fanal.com/coleccion/stardust/",
+  "img": "https://www.fanal.com/wp-content/uploads/2023/08/STARDUST_3-scaled.jpg"
+ },
+ "Fanal|TAJMAHAL": {
+  "page": "https://www.fanal.com/coleccion/tajmahal/",
+  "cat": "https://www.fanal.com/wp-content/uploads/2026/09/FANAL-Desplegable-Taj-Mahal.pdf",
+  "img": "https://www.fanal.com/wp-content/uploads/2026/05/TAJMAHAL_1-scaled.jpg"
+ },
+ "Fanal|TRAVERTINO": {
+  "page": "https://www.fanal.com/coleccion/travertino/",
+  "img": "https://www.fanal.com/wp-content/uploads/2024/07/TRAVERTINO_1-scaled.jpg"
+ },
+ "Fanal|TYNDALL": {
+  "page": "https://www.fanal.com/coleccion/tyndall/",
+  "img": "https://www.fanal.com/wp-content/uploads/2024/01/TYNDALL_3-scaled.jpg"
+ },
+ "Fanal|VERA": {
+  "page": "https://www.fanal.com/coleccion/vera/",
+  "img": "https://www.fanal.com/wp-content/uploads/2024/09/VERA_1-scaled.jpg"
+ },
+ "Fanal|VIBE": {
+  "page": "https://www.fanal.com/coleccion/vibe/",
+  "cat": "https://www.fanal.com/wp-content/uploads/2026/09/FANAL-Desplegable-Vibe.pdf",
+  "img": "https://www.fanal.com/wp-content/uploads/2026/07/VIBE_1-scaled.jpg"
+ },
+ "Fanal|VIOLA": {
+  "page": "https://www.fanal.com/coleccion/viola/",
+  "cat": "https://www.fanal.com/wp-content/uploads/2026/09/FANAL-Desplegable-Calacatta-Viola.pdf",
+  "img": "https://www.fanal.com/wp-content/uploads/2026/05/VIOLA_1-scaled.jpg"
+ },
+ "Fanal|WINDSOR": {
+  "page": "https://www.fanal.com/coleccion/windsor/",
+  "img": "https://www.fanal.com/wp-content/uploads/2023/08/WINDSOR_2.jpg"
+ },
+ "Ermes Aurelia|ARK": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/ark-213",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/20.ark/1775227949_57_ARK.pdf",
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.ermesaurelia.it/user/pages/06.serie/20.ark/1709220135_79_SchedatecnicaArkCluster.pdf"
+   ]
+  ],
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/20.ark/1662739581_7_1200x500Ermes_Ark_Polvere80x80-Gesso60x120-Polvere60x120DecoroEsagona-Piombo10x30-Corda60x120_Living.jpg"
+ },
+ "Ermes Aurelia|BOSCO": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/bosco-214",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/21.bosco/Ermes_BOSCO_19.11.26_LR.pdf",
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.ermesaurelia.it/user/pages/06.serie/21.bosco/1709220195_90_SchedatecnicaBosco.pdf"
+   ]
+  ],
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/21.bosco/1662998613_35_1200x500ERMES_BOSCO_Living-in-out.jpg"
+ },
+ "Ermes Aurelia|CHIANCA": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/chianca-202",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/13.chianca/Ermes_Forme_19.11.26_LR_compressed.pdf",
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.ermesaurelia.it/user/pages/06.serie/13.chianca/1709220492_49_SchedatecnicaChianca.pdf"
+   ]
+  ],
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/13.chianca/1675935400_77_ERMES_chianca_interna_1200x500.jpg"
+ },
+ "Ermes Aurelia|CLASSY": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/classy-229",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/30.classy/1775228358_7_CLASSY.pdf",
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/30.classy/1747929296_79_1747916803_69_Classy_IceWhite_Y3A3975.jpg"
+ },
+ "Ermes Aurelia|CLUE": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/clue-224",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/28.clue/1775228549_71_CLUE.pdf",
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/28.clue/1725614262_21_1200x500ermesaurelia_clue_30x60_pearl_60x120_pearl_60x120_decnoclue_living.jpg"
+ },
+ "Ermes Aurelia|COTTO": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/cotto-208",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/17.cotto/Ermes_Forme_19.11.26_LR.pdf",
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.ermesaurelia.it/user/pages/06.serie/17.cotto/1709220627_97_SchedatecnicaCotto.pdf"
+   ]
+  ],
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/17.cotto/1633965777_79_1200x500-cotto-3.jpg"
+ },
+ "Ermes Aurelia|CROSSOVER": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/crossover-wall-195",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/09.crossover-wall/1775228669_34_CROSSOVER.pdf",
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.ermesaurelia.it/user/pages/06.serie/09.crossover-wall/1709220658_82_SchedatecnicaCrossover.pdf"
+   ]
+  ],
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/09.crossover-wall/1548263978_69_1200x800ERMES_AURELIA_BAGNO_CROSSOVER_GREY_HIGHcopia.jpg"
+ },
+ "Ermes Aurelia|DOMINO": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/dom-ino-197",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/11.dom-ino/1775661633_82_Ermes_DOMINO.pdf",
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.ermesaurelia.it/user/pages/06.serie/11.dom-ino/1709220675_72_SchedatecnicaDom.inoExtra.pdf"
+   ]
+  ],
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/11.dom-ino/1775661313_32_1200x500Ermes_DOM.INO_30x60_menta_sabbia_60x60_menta_BOSCO_30x120_quercia_LIVING.jpg"
+ },
+ "Ermes Aurelia|DOMINO WALL": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/dom-ino-wall-223",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/27.dom-ino-wall/1775547392_69_DOMINO.pdf",
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/27.dom-ino-wall/1725609661_50_1200x500Ermes_DOM.INO_257x5_fragments_indaco_platino_60x120_indaco_bagno.jpg"
+ },
+ "Ermes Aurelia|MARNA": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/marna-188",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/06.marna/Ermes_Forme_19.11.26_LR_compressed.pdf",
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.ermesaurelia.it/user/pages/06.serie/06.marna/1709220932_82_SchedatecnicaMarna.pdf"
+   ]
+  ],
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/06.marna/1633964429_32_1200x500marna-1.jpg"
+ },
+ "Ermes Aurelia|OLTRE": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/oltre-221",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/26.oltre/1792155547_15_Ermes_OLTRE.pdf",
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/26.oltre/1714998986_58_1200x800_ermesaurelia_oltre_avorio_30x60_60x60_Cucina.png"
+ },
+ "Ermes Aurelia|PIERRE BLEU": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/pierre-bleue-200",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/12.pierre-bleue/Ermes_Forme_19.11.26_LR_compressed.pdf",
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.ermesaurelia.it/user/pages/06.serie/12.pierre-bleue/1709220965_6_SchedatecnicaPierreBleuGrip.pdf"
+   ]
+  ],
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/12.pierre-bleue/1638177999_11_Ermes_ottobre-2021_Pierre-Blue_Gris-80x80+50x50+30x50+30x30-modulo-A_Living_PART_1200x500.jpg"
+ },
+ "Ermes Aurelia|PIERRE ETERNELLE": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/pierre-eternelle-226",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/29.pierre-eternelle/Ermes_Forme_19.11.26_LR_compressed.pdf",
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/29.pierre-eternelle/1746014859_80_ERMES_Forme_Living-Grigio_Part.jpg"
+ },
+ "Ermes Aurelia|PIETRA": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/pietra-209",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/18.pietra/1775229501_80_20x40.pdf",
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.ermesaurelia.it/user/pages/06.serie/18.pietra/1707918510_11_SchedatecnicaPietra.pdf"
+   ]
+  ],
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/18.pietra/1648461067_81_ER_PIETRA-SERIZZO_ESTERNO_ALTA_V3_1200x500.jpg"
+ },
+ "Ermes Aurelia|PIETRA DI LECCE": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/pietra-di-lecce-173",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/03.pietra-di-lecce/Ermes_Forme_19.11.26_LR_compressed.pdf",
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.ermesaurelia.it/user/pages/06.serie/03.pietra-di-lecce/1709287801_48_SchedatecnicaPietradiLecce.pdf"
+   ]
+  ],
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/03.pietra-di-lecce/1633959280_71_1200X500-3.jpg"
+ },
+ "Ermes Aurelia|PORFIDI": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/i-porfidi-230",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/31.i-porfidi/1775229088_26_I_PORFIDI.pdf",
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/31.i-porfidi/1748248756_63_1200x800ERMES_I_PORFIDI_RED_TECH_20x40_CLOSEUP.jpg"
+ },
+ "Ermes Aurelia|QUARTZ STONE": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/quartz-stone-149",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/02.quartz-stone/Ermes_Forme_19.11.26_LR_compressed.pdf",
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/02.quartz-stone/1638178859_36_Ermes_Quartz-Stone-Beige-60x90-20-mm_Terrazza_1200x500.jpg"
+ },
+ "Ermes Aurelia|QUARZITE": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/quarzite-128",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/01.quarzite/1775229594_35_20x40.pdf",
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.ermesaurelia.it/user/pages/06.serie/01.quarzite/1709287965_16_SchedatecnicaQuarzite.pdf"
+   ]
+  ],
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/01.quarzite/1579087483_40_quarzite-grey-20x40_500.jpg"
+ },
+ "Ermes Aurelia|ROCHE": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/roche-233",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/34.roche/1777283520_85_Ermes_ROCHE.pdf",
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/34.roche/1766484867_91_1200x500ERMES_Roche_ErmesRocheBeige60x120-60x60-CannetéBeige60x120_BAGNO.jpg"
+ },
+ "Ermes Aurelia|SO FANCY": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/so-fancy-211",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/19.so-fancy/Ermes_SO%20FANCY_19.11.26_LR_compressed.pdf",
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.ermesaurelia.it/user/pages/06.serie/19.so-fancy/1709287767_48_SchedatecnicaSoFancy.pdf"
+   ]
+  ],
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/19.so-fancy/1650381018_12_ERMES_ProgettoDecori_Winter_Bagno_1200x500.jpg"
+ },
+ "Ermes Aurelia|SOHO": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/soho-45x45-206",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/16.soho-45x45/Ermes_SOHO_20.11.26_compressed.pdf",
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.ermesaurelia.it/user/pages/06.serie/16.soho-45x45/1709287916_77_SchedatecnicaSoho45x45.pdf"
+   ]
+  ],
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/16.soho-45x45/1611063731_64_soho-dust-45x45-basic_1200x500.jpg"
+ },
+ "Ermes Aurelia|SOHO WALL": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/soho-wall-205",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/15.soho-wall/Ermes_SOHO_20.11.26_compressed.pdf",
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/15.soho-wall/1610728005_17_amb-soho-wall_bagno_lime_powder_decoro_bloom_1200x500.jpg"
+ },
+ "Ermes Aurelia|TERRE TOSCANE": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/terre-toscane-217",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/23.terre-toscane/1775229804_16_20x40.pdf",
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.ermesaurelia.it/user/pages/06.serie/23.terre-toscane/1709287705_59_SchedatecnicaTerreToscane.pdf"
+   ]
+  ],
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/23.terre-toscane/1688743011_82_RD_SET03COTTO_1200x500.jpg"
+ },
+ "Ermes Aurelia|TIMBER": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/timber-185",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/05.timber/1775229856_91_TIMBER.pdf",
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.ermesaurelia.it/user/pages/06.serie/05.timber/1709287852_95_SchedatecnicaTimber.pdf"
+   ]
+  ],
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/05.timber/1653645944_11_ER_TIMBER_ROVERE_LIVING_BASSA_V1_500x1200.jpg"
+ },
+ "Ermes Aurelia|TRAVERTINO": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/travertino-220",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/25.travertino/Ermes_TRAVERTINO_onlinesito.pdf",
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.ermesaurelia.it/user/pages/06.serie/25.travertino/1709287647_4_SchedatecnicaTravertino.pdf"
+   ]
+  ],
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/25.travertino/1693216218_11_1200x500ERMES_Travertino23_Acero26,6x180-Bianco120x120_STUDIO.jpg"
+ },
+ "Ermes Aurelia|VERTIGO": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/vertigo-231",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/32.vertigo/1775229942_45_VERTIGO.pdf",
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/32.vertigo/1763733346_63_1200X500ERMES_Vertigo_FRAMETHREE_Vertigo_20x20.jpg"
+ },
+ "Ermes Aurelia|XYLA": {
+  "page": "https://www.ermesaurelia.it/fr/collezioni/xyla-196",
+  "cat": "https://www.ermesaurelia.it/user/pages/06.serie/10.xyla/1775229985_14_XYLA.pdf",
+  "ft": [
+   [
+    "Fiche technique",
+    "https://www.ermesaurelia.it/user/pages/06.serie/10.xyla/1709287996_85_SchedatecnicaXyla.pdf"
+   ]
+  ],
+  "img": "https://www.ermesaurelia.it/user/pages/06.serie/10.xyla/1555583135_45_Xyla_faggio_PostProduzione_1200x500.jpg"
+ },
+ "Estilker|BALANCE": {
+  "page": "https://www.ceramicaestilker.com/balance/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2020/08/BALANCE-AMBIENTE-1-1.jpg"
+ },
+ "Estilker|CADAQUÉS": {
+  "page": "https://www.ceramicaestilker.com/cadaques/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2020/08/Cadaques-omg-e1749106904451.jpg"
+ },
+ "Estilker|CENEFAS": {
+  "page": "https://www.ceramicaestilker.com/cenefas-sin-fin/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2021/02/809-Cafe-8x25-1.jpg"
+ },
+ "Estilker|CENEFAS RECTIFICADAS": {
+  "page": "https://www.ceramicaestilker.com/cenefas-sin-fin-recto/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2021/02/7302-Sin-Fin-Recto-7x30-1.jpg"
+ },
+ "Estilker|COMPOSICIONES": {
+  "page": "https://www.ceramicaestilker.com/composiciones-digitalker/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2020/11/Composicion-Aquarium-20x60-Set-x2-299x205.jpg"
+ },
+ "Estilker|CONCEPT": {
+  "page": "https://www.ceramicaestilker.com/concept-digitalker/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2021/01/HP16-Malla_final-scaled.jpg"
+ },
+ "Estilker|CUBIK": {
+  "page": "https://www.ceramicaestilker.com/cubik/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2025/04/CUBIK-AZUL-ML-2203-e1746008790600.jpg"
+ },
+ "Estilker|DECORACIÓN ESMALTADA": {
+  "page": "https://www.ceramicaestilker.com/esmaltado-manual/"
+ },
+ "Estilker|DREAM": {
+  "page": "https://www.ceramicaestilker.com/dream/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2024/12/DREAM-2-2v-1-scaled-e1749118881187.jpg"
+ },
+ "Estilker|DUBLÍN": {
+  "page": "https://www.ceramicaestilker.com/dublin/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2025/03/BAJA_Dublin-soft-green-y-light-blue-e1749112640775.jpg"
+ },
+ "Estilker|ESSENCE": {
+  "page": "https://www.ceramicaestilker.com/essence/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2021/10/Ambiente_Essence-600x600.jpg"
+ },
+ "Estilker|EVOQUE": {
+  "page": "https://www.ceramicaestilker.com/evoque/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2020/08/Evoque-Ambiente_1.jpg"
+ },
+ "Estilker|GERONA": {
+  "page": "https://www.ceramicaestilker.com/gerona-brillo/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2020/11/75x30-Amarillo.jpg"
+ },
+ "Estilker|HIDRÁULICO": {
+  "page": "https://www.ceramicaestilker.com/hidraulico/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2020/11/Cenefa-6362-6x30-1.jpg"
+ },
+ "Estilker|JUNGLE": {
+  "page": "https://www.ceramicaestilker.com/jungle/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2021/09/Ambiente_JungleSoft-scaled.jpg"
+ },
+ "Estilker|LOOK": {
+  "page": "https://www.ceramicaestilker.com/look/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2020/08/Ambiente-Puzzle-Look-HP-37-20x20-Porcelanico-Copy.jpg"
+ },
+ "Estilker|MYSTIC": {
+  "page": "https://www.ceramicaestilker.com/mystic/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2020/08/Ambiente-Mystic-Turquesa.jpg"
+ },
+ "Estilker|MÁLAGA": {
+  "page": "https://www.ceramicaestilker.com/malaga-brillo/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2020/11/15x15-Amarillo-1.jpg"
+ },
+ "Estilker|OLAMBRILLAS": {
+  "page": "https://www.ceramicaestilker.com/olambrillas/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2021/03/O-3301-75x75-3-1-100x100.jpg"
+ },
+ "Estilker|RAINBOW": {
+  "page": "https://www.ceramicaestilker.com/rainbow/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2024/12/Rainbow_Rose-1.jpg"
+ },
+ "Estilker|SERIE 31,6": {
+  "page": "https://www.ceramicaestilker.com/pavimento-316/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2021/03/CD-1115-16X316-224x111.jpg"
+ },
+ "Estilker|SERIE 33,3": {
+  "page": "https://www.ceramicaestilker.com/pavimento-333/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2021/02/CD-1155-15x333-1-224x100.jpg"
+ },
+ "Estilker|SEVILLA": {
+  "page": "https://www.ceramicaestilker.com/sevilla-brillo/"
+ },
+ "Estilker|SEVILLANO TÉCNICO": {
+  "page": "https://www.ceramicaestilker.com/sevillano-tecnico/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2020/11/panel-4_00001.jpg"
+ },
+ "Estilker|TABICAS": {
+  "page": "https://www.ceramicaestilker.com/tabica-12x333/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2021/03/CT-3301-12x333-1-225x81.jpg"
+ },
+ "Estilker|TECNIKER": {
+  "page": "https://www.ceramicaestilker.com/tecniker/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2020/11/Decorado-ML-3300-30x30-1.jpg"
+ },
+ "Estilker|TUMBLR": {
+  "page": "https://www.ceramicaestilker.com/tumblr-digitalker/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2026/01/ML-3372-1.jpg"
+ },
+ "Estilker|VENICE": {
+  "page": "https://www.ceramicaestilker.com/venice/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2021/10/Ambiente_Venice1-ok.jpg"
+ },
+ "Estilker|VICTORIA": {
+  "page": "https://www.ceramicaestilker.com/victoria/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2021/10/Ambiente_VictoriaBlack.jpg"
+ },
+ "Estilker|ZEL": {
+  "page": "https://www.ceramicaestilker.com/zel/",
+  "img": "https://www.ceramicaestilker.com/wp-content/uploads/2021/01/Zel-caramelo_final-scaled-e1749032891710.jpg"
+ },
+ "Eterno Ivica|Accessoires dalles sur plots": {
+  "page": "https://www.pedestal-eternoivica.com/fr/produire/c/accessoires"
+ },
+ "Eterno Ivica|Plots Eterno (Adjust Pav)": {
+  "page": "https://www.pedestal-eternoivica.com/fr/produire/c/plots-reglables-pedestal"
+ },
+ "Dune|Lavabos": {
+  "page": "https://duneceramics.com/lavabos-ceramicos"
+ },
+ "Dune|Vasques": {
+  "page": "https://duneceramics.com/lavabos-sobre-encimera"
  }
 }
