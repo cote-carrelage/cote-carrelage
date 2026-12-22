@@ -600,6 +600,7 @@ body.gate .navpn,body.present .navpn{display:none}
 .vaf{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(19,35,63,.05);overflow:hidden;min-width:0}.vaf>.vapl{margin:0 14px 12px}.vafb{display:flex;width:100%;gap:12px;justify-content:space-between;align-items:flex-start;text-align:left;border:0;background:none;padding:14px;margin:0;cursor:pointer;color:var(--ink);font:inherit}.vafb:hover{background:rgba(19,35,63,.03)}.vaf1{min-width:0;display:flex;flex-direction:column;gap:3px}.vaf1 b{font-size:15.5px;font-weight:650}.vaf1 small{font-size:13px;color:var(--ink2);overflow-wrap:anywhere}.vaf2{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px}.vaf2>b:first-child{font-size:17px;font-weight:700;white-space:nowrap}.vaf2 .camb{font-size:12px;margin:0}.vafn{margin:0!important;padding:0 14px 12px;font-size:12.5px;color:#A85A00}.vaf>.vapl.vacf{background:#13233F;border-color:#13233F;color:#fff;font-weight:600}.vaf>.vapl+.vapl{margin-left:-6px}.vavide{text-align:center;padding:28px 12px;color:var(--ink2)}.vavide b{display:block;color:var(--ink);margin-bottom:4px}
 #vavue{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column}#vavue header{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--surface);border-bottom:1px solid var(--line)}#vavue header div{flex:1;min-width:0;color:var(--ink)}#vavue header b,#vavue header small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#vavue header small{color:var(--ink2);font-size:13px}.vavb{flex:1;overflow:auto;padding:12px 12px calc(16px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}.vavb canvas,.vavb img{display:block;width:100%;max-width:900px;height:auto;margin:0 auto 12px;background:#fff;border-radius:6px;box-shadow:0 1px 6px rgba(19,35,63,.18)}.vawt{max-width:340px;margin:22vh auto 0;text-align:center;color:var(--ink)}.vawt small{color:var(--ink2)}.vawt i{display:block;width:34px;height:34px;margin:0 auto 14px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc,#B5532C);animation:vatr 1s linear infinite}@keyframes vatr{to{transform:rotate(1turn)}}.vach{margin-top:6vh;max-width:420px;text-align:left}.vach h2{font-size:20px;margin:0 0 8px}.vach ol{padding-left:20px;line-height:1.6}.vach .btn2{margin:6px 0 20px}.vach .vadt{color:#A85A00;font-weight:600}
 .ctfl{margin:6px 0;padding-left:18px;line-height:1.45}.ctfl li{overflow-wrap:anywhere}
+#vaup{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:9999;display:none;flex-direction:column;gap:2px;padding:12px 16px;border-radius:14px;background:#1D1D1F;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px}#vaup.on{display:flex}#vaup.ok{background:#2E7D4F}#vaup span{font-size:12.5px;opacity:.85}@media(min-width:1000px){#vaup{left:auto;right:24px;bottom:24px;max-width:360px}}
 /* SUIVI:END */
 </style>
 <style id="design-v2">
@@ -3861,6 +3862,24 @@ document.addEventListener('click',async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* SUIVI:BEGIN calep */
 /* CALEPINAGES MULTIFORMAT (14/12/2026) : plans de pose avec % par format publiés par l'usine, copiés en image dans calepinages/ du site
    (pages du catalogue de la série). Bouton « Calepinage (% par format) » sur la fiche série (en-tête du groupe) et sur l'article.
@@ -4986,7 +5005,8 @@ if(typeof syFlush==='function'&&typeof syDirty==='function'){const sd=syDirty;le
       const m=del?Date.now():c&&(c.m||c.d),done=()=>{if(ver[id]!==v)return;if(!del&&ty&&ty!=='img'){const l=kept(ty,id);if(l&&c&&(l.m||0)>(c.m||0))return}const d=LS.get('cc_sync_dirty',{});if(d[id]!==st0)return;delete d[id];LS.set('cc_sync_dirty',d)};
       if(!del&&(!c||(!ty&&!c.name&&!(c.items||[]).length))){done();continue}
       let r;try{const body=JSON.stringify({t:SY.t,id,m,del:del?1:0,c:del?'':await syEnc(c)});r=await fetch(SY.u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body})}catch(e){syStat('☁ Hors ligne : envoi en attente');return}
-      if(r.ok)done();else if(++bad>2)break}
+      let bon=false;if(r.ok){try{const j=await r.json();bon=!!(j&&j.ok)}catch(e){}}      /* 22/12 : réponse HTML du relais (serveur occupé) = PAS envoyé */
+      if(bon)done();else if(++bad>2)break}
     if(bad){syStat('☁ Envoi en attente');return}
     if(Object.keys(LS.get('cc_sync_dirty',{})).length)setTimeout(()=>syFlush(),1500);
     syStat('☁ Synchronisé '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))};
@@ -5131,20 +5151,22 @@ function net(c){const x=c.getContext('2d'),w=c.width,h=c.height,I=x.getImageData
   for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){const H=new Uint16Array(256);let n=0;for(let y=by*B;y<Math.min(h,by*B+B);y+=2)for(let q=bx*B;q<Math.min(w,bx*B+B);q+=2){H[p[(y*w+q)*4]]++;n++}let a=0,v=255;while(v>0&&a<n*.2)a+=H[v--];m[by*bw+bx]=Math.max(60,v)}
   for(let y=0;y<h;y++){const fy=Math.max(0,Math.min(bh-1.001,y/B-.5)),y0=fy|0,ty=fy-y0,y1=Math.min(bh-1,y0+1);for(let q=0;q<w;q++){const fx=Math.max(0,Math.min(bw-1.001,q/B-.5)),x0=fx|0,tx=fx-x0,x1=Math.min(bw-1,x0+1),bg=(m[y0*bw+x0]*(1-tx)+m[y0*bw+x1]*tx)*(1-ty)+(m[y1*bw+x0]*(1-tx)+m[y1*bw+x1]*tx)*ty,i=(y*w+q)*4,r=p[i]/bg,g=r>.9?255:r<.35?0:(r-.35)/.55*255;p[i]=p[i+1]=p[i+2]=g}}
   x.putImageData(I,0,0);return c}
+/* 22/12/2026 : relevé plus léger (1300 px de large ≈ 150 ppp, toujours lisible ; ~7 morceaux au lieu de 12-14) : chaque morceau = un envoi de 5 à 12 s */
+function jpegR(c,pages){const max=200000*(pages||1);let w=Math.min(1300,c.width),q=.55,d='';for(let t=0;t<12;t++){const k=cnv(w,c.height*w/c.width);k.getContext('2d').drawImage(c,0,0,k.width,k.height);d=k.toDataURL('image/jpeg',q).split(',')[1];if(d.length<=max)break;if(q>.41)q-=.05;else w*=.9}return d}
 function jpeg(c,max){let s=Math.min(1,1700/Math.max(c.width,Math.min(c.height,c.width*1.5))),q=.72,d='';for(let t=0;t<8;t++){const k=cnv(c.width*s,c.height*s);k.getContext('2d').drawImage(c,0,0,k.width,k.height);d=k.toDataURL('image/jpeg',q).split(',')[1];if(d.length<=max)break;s*=.85;q=Math.max(.45,q-.05)}return d}
 async function ocr(c,prog){await loadTess();const w=await Tesseract.createWorker('fra',1,{logger:m=>{if(m.status==='recognizing text')prog(Math.round(m.progress*100))}});
   try{await w.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});return (await w.recognize(c)).data.text||''}finally{try{await w.terminate()}catch(e){}}}
 async function lire(f,prog){const pdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
-  if(!pdf){const c=net(await img(f)),b64=jpeg(c,400000);return {b64,mt:'image/jpeg',txt:await ocr(c,prog)}}
+  if(!pdf){const c=net(await img(f)),b64=jpegR(c);return {b64,mt:'image/jpeg',txt:await ocr(c,prog)}}
   const L=await pdfL(),buf=new Uint8Array(await f.arrayBuffer()),doc=await L.getDocument({data:buf.slice()}).promise,n=Math.min(4,doc.numPages);let txt='';const C=[];
   for(let i=1;i<=n;i++){const pg=await doc.getPage(i),it=(await pg.getTextContent()).items.filter(x=>x.str&&x.str.trim()),R=[];it.forEach(x=>{const y=x.transform[5];let r=R.find(r=>Math.abs(r.y-y)<3.5);if(!r)R.push(r={y,t:[]});r.t.push([x.transform[4],x.str])});
     txt+=R.sort((a,b)=>b.y-a.y).map(r=>r.t.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(' | ')).join('\n')+'\n'}
-  const scan=txt.replace(/\s/g,'').length<60;
-  if(!scan&&f.size<=1.5e6){}else for(let i=1;i<=n;i++){const pg=await doc.getPage(i),v=pg.getViewport({scale:1800/pg.getViewport({scale:1}).width}),c=cnv(v.width,v.height);await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;C.push(c)}
+  const scan=txt.replace(/\s/g,'').length<60,keep=f.size<=2.5e5||(f.size<=1.5e6&&doc.numPages>4);
+  if(!scan&&keep){}else for(let i=1;i<=n;i++){const pg=await doc.getPage(i),v=pg.getViewport({scale:1800/pg.getViewport({scale:1}).width}),c=cnv(v.width,v.height);await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;C.push(c)}
   if(scan){txt='';for(const c of C)txt+=await ocr(net(c),prog)+'\n'}
-  if(f.size<=1.5e6){let s='';for(let i=0;i<buf.length;i+=8192)s+=String.fromCharCode.apply(null,buf.subarray(i,i+8192));return {b64:btoa(s),mt:'application/pdf',txt}}
+  if(keep){let s='';for(let i=0;i<buf.length;i+=8192)s+=String.fromCharCode.apply(null,buf.subarray(i,i+8192));return {b64:btoa(s),mt:'application/pdf',txt}}
   if(doc.numPages>4)throw new Error('PDF trop lourd (plus de 1,5 Mo et plus de 4 pages)');
-  const T=cnv(Math.max(...C.map(c=>c.width)),C.reduce((a,c)=>a+c.height,0));let y=0;C.forEach(c=>{T.getContext('2d').drawImage(c,0,y);y+=c.height});return {b64:jpeg(T,400000*C.length),mt:'image/jpeg',txt}}
+  const T=cnv(Math.max(...C.map(c=>c.width)),C.reduce((a,c)=>a+c.height,0));let y=0;C.forEach(c=>{T.getContext('2d').drawImage(c,0,y);y+=c.height});return {b64:jpegR(T,C.length),mt:'image/jpeg',txt}}
 const why=p=>[p.multi?p.f.length+' factures qui font ce total':p.tot?'même montant':'montant lu sur la facture, total à vérifier',p.l?'même fournisseur ou groupement':'nom différent',p.ec?'échéance qui correspond':'',p.pris?'déjà sur un autre relevé':'',p.reg?'déjà classée réglée':''].filter(Boolean).join(' · ');
 const facH=f=>`<b>${esc(f[1]||'Usine ?')}</b> · ${f[7]?'avoir':'facture'} ${f[2]?'n° '+esc(f[2]):'(n° non lu)'} du ${fd(f[3])||'?'} · <b>${f[4]==null?'?':eur(f[4])}</b>${(f[6]||[]).length?` <small class="muted">· éch. ${f[6].map(fd).join(', ')}</small>`:''}<small class="muted vafi">${esc(f[0].replace(/^FF\//,''))}</small>`;
 /* facture déplacée depuis (rangée dans reglees) : retrouvée par son nom FCT-… */
@@ -5207,8 +5229,12 @@ function saisie(){const M=document.getElementById('main'),q=s=>M.querySelector(s
    ${D.L.length&&!ok?'<p class="muted">En attente : vous serez prévenu si une facture de ce montant arrive dans le dossier.</p>':''}${D.txt?`<details class="colfold"><summary>Texte lu</summary><pre class="vatx">${esc(D.txt)}</pre></details>`:''}`;
   M.querySelectorAll('[data-vl]').forEach(c=>{const l=D.L[+c.dataset.vl],up=()=>{l.nom=c.querySelector('[data-vn]').value.trim();l.mt=num(c.querySelector('[data-vm]').value);l.ech=c.querySelector('[data-ve]').value;calc(l);saisie()};
     c.querySelectorAll('.vaed input').forEach(i=>i.onchange=up);c.querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{l.p=+r.value;saisie()});c.querySelector('[data-vdel]').onclick=()=>{D.L.splice(+c.dataset.vl,1);saisie()}});
-  q('#vaadd').onclick=()=>{const l={nom:'',mt:0,ech:''};calc(l);D.L.push(l);saisie()};q('#vacan').onclick=()=>{D=null;valPage()};if(q('#vasave'))q('#vasave').onclick=()=>garde(ok);if(q('#vasavr'))q('#vasavr').onclick=()=>garde(ok,1)}
-function garde(ok,rg){const now=Date.now(),old=D.id&&GS.inf[D.id],id=D.id||'inf:val:'+now+'-'+Math.random().toString(36).slice(2,6);let im=old&&old.img;
+  q('#vaadd').onclick=()=>{const l={nom:'',mt:0,ech:''};calc(l);D.L.push(l);saisie()};q('#vacan').onclick=()=>{annule(D);D=null;try{syFlush()}catch(e){}valPage()};if(q('#vasave'))q('#vasave').onclick=()=>garde(ok);if(q('#vasavr'))q('#vasavr').onclick=()=>garde(ok,1)}
+/* 22/12/2026 : la photo part au bureau dès qu'elle est lue, pendant la vérification des lignes ; « Valider » n'envoie plus que la fiche */
+function preEnvoi(d){if(!d||!d.b64||d.im||(d.id&&GS.inf[d.id]&&GS.inf[d.id].img))return;const now=Date.now(),mid='va'+now+'-'+Math.random().toString(36).slice(2,6),n=Math.ceil(d.b64.length/CH);
+  for(let i=0;i<n;i++){const k='inf:img:'+mid+':'+i,v={p:d.b64.slice(i*CH,(i+1)*CH),m:now};GS.img[k]=v;idbPut(k,v);syDirty(k)}d.im={id:mid,n,mt:d.mt};try{syFlush()}catch(e){}}
+const annule=d=>{if(d&&d.im&&!d.gard)for(let i=0;i<d.im.n;i++)gsDel('inf:img:'+d.im.id+':'+i)};
+function garde(ok,rg){const now=Date.now(),old=D.id&&GS.inf[D.id],id=D.id||'inf:val:'+now+'-'+Math.random().toString(36).slice(2,6);let im=old&&old.img;if(!im&&D.im){im=D.im;D.gard=1}
   if(!D.L.every(l=>l.mt>0)){toast('Écrivez le montant de chaque ligne.');return}
   if(old&&old.fic){toast('Ce relevé vient d’être rangé, il n’est plus modifiable.');D=null;valPage();return}
   if(!im&&D.b64){const mid='va'+now+'-'+Math.random().toString(36).slice(2,6),n=Math.ceil(D.b64.length/CH);for(let i=0;i<n;i++){const k='inf:img:'+mid+':'+i,v={p:D.b64.slice(i*CH,(i+1)*CH),m:now};GS.img[k]=v;idbPut(k,v);syDirty(k)}im={id:mid,n,mt:D.mt}}
@@ -5217,9 +5243,10 @@ function garde(ok,rg){const now=Date.now(),old=D.id&&GS.inf[D.id],id=D.id||'inf:
   if(ch)gsPut('inf:_valapp',{m:ap},1);
   gsPut(id,{...(old&&old.src?{src:old.src,scan:old.scan,tot:old.tot}:{}),d:old?old.d:now,by:old?old.by:(myName()||'Admin'),st:ok?'ok':'att',img:im||null,L},1);syFlush();D=null;toast(ok?'Relevé validé.':'Relevé gardé en attente.');if(ok&&rg)regle(L.flatMap(l=>l.f),0);valPage()}
 async function recu(f){if(!f)return;const t=D={id:null,L:[],txt:''},r=document.querySelector('#main #vares');r.innerHTML='<p class="vaok" id="vapr">Lecture du relevé…</p>';
-  try{const x=await lire(f,p=>{const e=document.getElementById('vapr');if(e)e.textContent='Lecture du relevé… '+p+' %'});if(D!==t)return;Object.assign(D,x);D.L=VALO.parse(x.txt);D.tot=VALO.parse.tot;D.lu=1;D.L.forEach(calc);if(document.querySelector('.valp'))saisie()}
+  try{const x=await lire(f,p=>{const e=document.getElementById('vapr');if(e)e.textContent='Lecture du relevé… '+p+' %'});if(D!==t)return;Object.assign(D,x);preEnvoi(D);D.L=VALO.parse(x.txt);D.tot=VALO.parse.tot;D.lu=1;D.L.forEach(calc);if(document.querySelector('.valp'))saisie()}
   catch(e){if(D===t)D=null;r.innerHTML=`<p class="vadt">Lecture impossible : ${esc(e.message||e)}</p>`}}
-const etat=o=>o.mail?'<b class="camb grn">envoyé à la comptable</b>':o.fic?'<b class="camb grn">rangé</b>':o.st!=='ok'?'<b class="camb org">facture à trouver</b>':!o.img?'<b class="camb grn">validé</b>':cfg().dossier?'<b class="camb grn">validé, rangement en cours</b>':'<b class="camb org">validé, dossier à choisir</b>';
+const etat=o=>{const v=o&&o.img&&!o.fic&&Object.entries(GS.inf||{}).find(([k,x])=>k.startsWith('inf:_vman:')&&x&&x.img===o.img.id);if(v&&(v[1].man||[]).length)return `<b class="camb org">photo incomplète au bureau (${o.img.n-v[1].man.length}/${o.img.n})</b>`;return etat0(o)};
+const etat0=o=>o.mail?'<b class="camb grn">envoyé à la comptable</b>':o.fic?'<b class="camb grn">rangé</b>':o.st!=='ok'?'<b class="camb org">facture à trouver</b>':!o.img?'<b class="camb grn">validé</b>':cfg().dossier?'<b class="camb grn">validé, rangement en cours</b>':'<b class="camb org">validé, dossier à choisir</b>';
 async function voir(o){if(!o.img)return;const w=window.open('','_blank'),P=[];for(let i=0;i<o.img.n;i++){const k='inf:img:'+o.img.id+':'+i,v=GS.img[k]||await idbGet(k);if(!v){if(w)w.close();toast('Scan pas encore reçu sur cet appareil.');return}P.push(v.p)}
   const s=atob(P.join('')),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const url=URL.createObjectURL(new Blob([u],{type:o.img.mt}));if(w)w.location=url;else location.href=url;setTimeout(()=>URL.revokeObjectURL(url),12e4)}
 function valPage(open){if(!valOK())return;if(/^inf:_vpdf:/.test(open||'')){const o=(GS.inf||{})[open];if(o&&o.k)setTimeout(()=>facture(o.k),0),Object.assign(Q,{u:'',mo:'',pm:0,se:0,st:'',n:20,q:o.k.split('/').pop().replace(/\.\w+$/,'')});open=undefined}try{navRec({n:'valPage',a:open?[open]:[]})}catch(e){}setTab('hub');scrollTo(0,0);const M=document.getElementById('main'),F=FAC(),B=byF(),L=REL(),n=valPage.more||8,maj=Math.max(0,...Object.entries(GS.inf).filter(([k])=>k.startsWith('inf:_fac:')).map(([k,o])=>o.m||0));
@@ -5266,6 +5293,22 @@ setTimeout(()=>{const wrap=(n,f)=>{const o=window[n];if(typeof o==='function')wi
 if(typeof AGDEF!=='undefined'&&!AGDEF.some(a=>a.id==='valoche'))AGDEF.push({id:'valoche',nom:'VALOCHE',src:['VALOCHE (auto)'],role:'Relevés de banque',quand:'recherche immédiate dans l’appli · liste des factures mise à jour toutes les 30 min, de 7 h 15 à 19 h, du lundi au samedi',
   fait:['Lit toutes les factures de FACTURES EN ATTENTES, celles d’ALFRED et celles ajoutées à la main, scans compris','Lit le relevé (photo, scan ou PDF) dans l’onglet VALOCHE et retrouve la facture par le montant, le nom et l’échéance','Gère les groupements (Atlas Concorde = Marca Corona, Supergres…) et un montant qui couvre plusieurs factures','Dans le doute, propose 3 factures au maximum','Relevé validé : PDF « relevé + copie de la facture » dans le dossier choisi, puis notification au profil','Recherche par montant, n°, usine ou groupe dans les factures en attente et réglées (depuis 2025), et liste des échéances à venir','« Confirmer réglée » (recherche ou relevé) : la facture passe de FACTURES EN ATTENTES à FACTURE FOUNISSEUR\\reglees\\USINE\\année, par le PC du bureau d’ici 2 min, avec journal et notification','Relevé scanné posé dans le dossier VALOCHE (sans nom) : lu, renommé, factures retrouvées ; tout trouvé = factures en réglées, relevé + factures envoyés à la comptable, notification à Judicaël ; sinon notification « facture non retrouvée »','Ne modifie jamais une facture, ne la déplace que sur « Confirmer réglée » ou un relevé scanné validé']});
 })();
+/* VALOCHE iPhone (22/12/2026) : bandeau « Envoi du relevé… garde l'appli ouverte » tant que la photo ou la fiche du relevé n'est pas
+   arrivée au serveur, puis « Relevé envoyé ». Morceaux que le PC n'a pas reçus (inf:_vman:<id> {img,man:[n°]}) : renvoyés par le téléphone qui les a. */
+(function(){if(typeof LS==='undefined'||typeof syFlush!=='function')return;
+  const mine=k=>k.startsWith('inf:img:va')||k.startsWith('inf:val:');let tot=0,fin=0;
+  const bar=()=>{let e=document.getElementById('vaup');if(!e){e=document.createElement('div');e.id='vaup';e.setAttribute('role','status');document.body.appendChild(e)}return e};
+  const tick=()=>{const d=LS.get('cc_sync_dirty',{}),r=Object.keys(d).filter(mine).length;
+    if(r){tot=Math.max(tot,r);const e=bar();e.className='on';e.innerHTML=`<b>Envoi du relevé au bureau… ${tot-r}/${tot}</b><span>Garde l’appli ouverte jusqu’à « Envoyé ».</span>`;fin=0;return}
+    if(tot){tot=0;fin=Date.now();const e=bar();e.className='on ok';e.innerHTML='<b>✓ Relevé envoyé</b><span>Le bureau s’occupe de la suite.</span>'}
+    const e=document.getElementById('vaup');if(e&&fin&&Date.now()-fin>4500){e.className='';fin=0}};
+  setInterval(tick,700);
+  const vu={};const redemande=async()=>{if(!SY||typeof idbGet!=='function')return;const d=LS.get('cc_sync_dirty',{});let n=0;
+    for(const [k,o] of Object.entries(GS.inf||{})){if(!k.startsWith('inf:_vman:')||!o||!o.img)continue;
+      for(const i of o.man||[]){const x='inf:img:'+o.img+':'+i;if(d[x]||Date.now()-(vu[x]||0)<6e5)continue;const v=GS.img[x]||await idbGet(x);if(v){GS.img[x]=v;vu[x]=Date.now();syDirty(x);n++}}}
+    if(n)try{syFlush()}catch(e){}};
+  setInterval(()=>redemande().catch(()=>{}),20000);setTimeout(()=>redemande().catch(()=>{}),4000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>redemande().catch(()=>{}),1500)})})();
 /* SUIVI:END */
 /* SUIVI:BEGIN Sélection : la page ne remonte plus quand on change la remise, une case, une ligne… (08/12/2026)
    selPage() redessine toute la page ; si on reste sur la même sélection, on garde la position. */
