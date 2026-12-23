@@ -5344,6 +5344,52 @@ if(typeof AGDEF!=='undefined'&&!AGDEF.some(a=>a.id==='valoche'))AGDEF.push({id:'
   const r=sp0.apply(this,a);last=SEL().cur;if(same&&y>0){scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y));setTimeout(()=>{if(Math.abs(scrollY-y)>40)scrollTo(0,y)},60)}return r};
   const sb=document.getElementById('selbtn');if(sb)sb.onclick=()=>{last='';selPage()};})();
 /* SUIVI:END */
+/* SUIVI:BEGIN produits associés (23/12/2026, Capri seulement) : plinthe, colle et joint conseillés sur la fiche article.
+   Colle : tableau COLLE (surfaces maxi des fiches VPI 06/2026) + règle de la Sélection (côté >= 100 cm : pas de V310).
+   Joint : le vendeur choisit la marque (VPI V645 ou Kerakoll Fugabella Color) puis la couleur ; l'appli ne propose AUCUN coloris, seulement la quantité
+   = formule des fiches techniques (JOINTS), format + épaisseur du carreau, joint de référence 2 mm (demande de l'utilisateur, 23/12/2026). */
+(function(){
+const USINES=new Set(['Capri']);
+const LJ=2;
+const MARQ={VPI:{n:'VPI V645',c:1.5,f:r=>r[0]==='VPI'&&String(r[1]).startsWith('V645')},KK:{n:'Kerakoll Fugabella',c:1.9,f:r=>r[0]==='Kerakoll'&&/^fugabella color/i.test(r[1])}};
+const mural=r=>isWall(r)||/p[aâ]te blanche/i.test(String(r[14]||''));
+const dims=i=>(FK[i]||'').split('x').map(v=>parseFloat(String(v).replace(',','.')));
+const ok=i=>{const r=R[i],f=dims(i);return USINES.has(r[0])&&r[6]==='m²'&&r[5]!=null&&!is20(r)&&f[0]>0&&f[1]>0};
+const kg=j=>{const m=String(R[j][2]||'').replace(',','.').match(/([\d.]+)\s*kg/i);return m?+m[1]:0};
+const colle=(f,u)=>{const a=f[0]*f[1],long=Math.max(f[0],f[1])>=100;for(const c of ['V310','V410','V440'])if(COLLE[c][u]>=a&&!(long&&c==='V310')){const j=glueRow(c);if(j!=null)return j}return null};
+const jrows=m=>R.map((r,j)=>j).filter(j=>R[j][5]!=null&&kg(j)>0&&MARQ[m].f(R[j]));
+/* conditionnements de la couleur choisie : le moins cher qui couvre la quantité (un seul type de sac) */
+const sac=(m,col,q)=>jrows(m).filter(j=>R[j][4]===col).map(j=>({j,n:Math.max(1,Math.ceil(q/kg(j)-1e-9))})).sort((a,b)=>{const p=x=>x.n*((saleOf(R[x.j])||{}).ht||1e9);return p(a)-p(b)})[0]||null;
+const prix=j=>{const s=saleOf(R[j]);return s?`${eur(s.ht)} HT · ${eur(s.ttc)} TTC`:'prix à définir'};
+const cur=i0=>{const v=document.getElementById('v'+i0);return v&&v.value!==''?+v.value:i0};
+const surf=(i0,i)=>{const n=document.getElementById('c'+i0),q=n&&parseFloat(String(n.value).replace(',','.'))||0,ch=document.querySelector(`[data-chute="${i0}"]`);if(!q)return 0;const per=R[i][10],t=q*(1+(ch?+ch.value:0)/100);return per?Math.ceil(t/per-1e-9)*per:t};
+const line=(t,b,s,btn)=>`<div class="asl"><span class="ast">${t}</span><div class="asx"><b>${b}</b><small>${s}</small></div>${btn||''}</div>`;
+function corps(i0,st){const i=cur(i0);if(!ok(i))return '';const r=R[i],f=dims(i),mur=mural(r),u=mur?2:st.u,m2=surf(i0,i);let h='';
+  if(!mur&&u!==2){const p=R.find(x=>x[0]===r[0]&&x[1]===r[1]&&/plinthe/i.test(String(x[16]||'')));
+    h+=line('Plinthe',p?`${esc(r[1])} ${esc(p[2])} assortie`:'Plinthe découpée',p&&p[5]==null?'Prix usine à demander. Sinon, découpe dans le carreau.':'Découpe dans le carreau.',`<button class="btn2 light" data-plin="${i}">Découper</button>`)}
+  const g=colle(f,u);
+  if(g==null)h+=line('Colle','À voir avec VPI','Format au-delà des colles du tarif pour cet usage.');
+  else{const k=kg(g)/25,a=m2?Math.ceil(m2/(6*k)-1e-9):0,b=m2?Math.ceil(m2/(5*k)-1e-9):0,n=b||1;
+    h+=line('Colle',esc(R[g][1]),`${m2?(a===b?b:a+' à '+b)+' sacs de '+kg(g)+' kg · ':''}${prix(g)} le sac`,`<button class="btn2" data-asadd="${g}|${n}">+ ${n} sac${n>1?'s':''}</button>`)}
+  const e=parseFloat(String(r[3]).replace(',','.')),A=f[0]*10,B=f[1]*10,M=MARQ[st.m],q=M&&m2&&e?(A+B)/(A*B)*LJ*e*M.c*m2:0;
+  const cols=M?[...new Set(jrows(st.m).map(j=>R[j][4]))]:[],x=M&&st.j?sac(st.m,st.j,q):null,ds=`joint de ${LJ} mm, carreau ${nb(f[0])}x${nb(f[1])} ép. ${nb(e)} mm`;
+  h+=line('Joint',`<span class="asj"><select data-asm aria-label="Marque du joint"><option value="">Marque</option>${Object.entries(MARQ).map(([k,v])=>`<option value="${k}"${k===st.m?' selected':''}>${v.n}</option>`).join('')}</select>${M?`<select data-asj aria-label="Couleur du joint"><option value="">Couleur</option>${cols.map(c=>`<option${c===st.j?' selected':''}>${esc(c)}</option>`).join('')}</select>`:''}</span>`,
+    `${!M?'Choisissez la marque, puis la couleur. ':''}${q?`<b>${nb(+q.toFixed(1))} kg</b> pour `:M?'Indiquez les m² : quantité pour ':'Quantité calculée pour '}${ds}.${x&&q?` ${x.n} sac${x.n>1?'s':''} de ${nb(kg(x.j))} kg · ${prix(x.j)} le sac.`:''}`,
+    x?`<button class="btn2" data-asadd="${x.j}|${x.n}">+ ${x.n} sac${x.n>1?'s':''}</button>`:'');
+  return `<div class="ash"><b>À proposer avec</b>${mur?'<small>pose murale intérieure</small>':`<select data-asu aria-label="Usage">${[[0,'Sol intérieur'],[2,'Mur intérieur'],[1,'Sol extérieur']].map(([v,l])=>`<option value="${v}"${v===st.u?' selected':''}>${l}</option>`).join('')}</select>`}</div>${h}<small class="asn">Conseil pour support courant. Plancher chauffant, bois, plâtre : vérifier la fiche VPI.</small>`}
+const lire=b=>{try{return JSON.parse(b.dataset.st)}catch(e){return {u:0,m:'',j:''}}};
+const maj=b=>{b.innerHTML=corps(+b.dataset.assoc,lire(b))};
+const boite=e=>{const d=e.target.closest&&e.target.closest('.detail');return d&&d.querySelector('[data-assoc]')};
+if(typeof detailHtml==='function'){const d0=detailHtml;detailHtml=function(i){const h=d0(i);try{if(ok(i)){const st={u:0,m:'',j:''},k=h.indexOf('<details class="dmore">');
+  if(k>=0)return h.slice(0,k)+`<div class="assoc" data-assoc="${i}" data-st='${JSON.stringify(st)}'>${corps(i,st)}</div>`+h.slice(k)}}catch(e){}return h}}
+document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('[data-calc]')){const b=boite(e);if(b)maj(b)}});
+document.addEventListener('change',e=>{const b=boite(e);if(!b)return;const t=e.target,st=lire(b);
+  if(t.matches('[data-asu]'))st.u=+t.value;else if(t.matches('[data-asm]')){st.m=t.value;st.j=''}else if(t.matches('[data-asj]'))st.j=t.value;else if(!/^v\d+$/.test(t.id)&&!t.matches('[data-chute]'))return;
+  b.dataset.st=JSON.stringify(st);maj(b)});
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-asadd]');if(!x)return;e.preventDefault();e.stopPropagation();const [j,n]=x.dataset.asadd.split('|').map(Number);selAddRow(j,n);selBadge();toast(`✓ Ajouté : ${n} × ${R[j][1]} ${R[j][4]||''}`);addFly(-1)},true);
+const s=document.createElement('style');s.textContent='.assoc{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;background:var(--surface)}.ash{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:2px}.ash>b{flex:1 1 auto}.assoc select{width:auto;min-height:0;height:32px;padding:2px 8px;font-size:13px;margin:0}.asl{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.ast{flex:0 0 52px;color:var(--ink2);font-size:13px}.asx{flex:1;min-width:0}.asx b{font-size:14px}.asx small{display:block;color:var(--ink2)}.asl .btn2{margin:0;padding:7px 12px;font-size:13px;width:auto;min-height:0;white-space:nowrap;flex:none}.asj{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}.asx small b{font-size:inherit;color:var(--ink)}.asn{color:var(--ink2)}';document.head.appendChild(s);
+})();
+/* SUIVI:END */
 </script>
 <script id="design-v2-js">
 /* DESIGN-V2-JS:BEGIN (lot 2, 2026-12-08) : récap Sélection à droite sur PC + bouton devis fixe sur iPhone */
