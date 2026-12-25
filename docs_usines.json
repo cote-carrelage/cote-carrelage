@@ -14573,5 +14573,186 @@
   "page": "https://www.nandatiles.es/fr/series/urbino/",
   "cat": "https://www.nandatiles.es/wp-content/uploads/TRIPTICO-URBINO-COLLECTION-A4.pdf",
   "img": "https://www.nandatiles.es/wp-content/uploads/AMBIENTE-TERRAZO-GEO-BEIGE-MADERA-677x1024.jpg"
+ },
+ "Sottocer|BLOCK": {
+  "page": "https://sottocer.eu/fr/block-glossy/",
+  "img": "https://sottocer.eu/wp-content/uploads/2018/04/Sottocer-Wall-Tiles-Block-CrispLinnen-50x200.jpg"
+ },
+ "Sottocer|BRICKX": {
+  "page": "https://sottocer.eu/fr/brickx/",
+  "img": "https://sottocer.eu/wp-content/uploads/2021/09/SOTTOCER-Brickx-Terra-2.jpg"
+ },
+ "Sottocer|CONCEPT": {
+  "page": "https://sottocer.eu/fr/concept/",
+  "img": "https://sottocer.eu/wp-content/uploads/2018/04/SOTTOCER_CONCEPT_LILY_1_20X20.jpg"
+ },
+ "Sottocer|EARTH": {
+  "page": "https://sottocer.eu/fr/earth/",
+  "img": "https://sottocer.eu/wp-content/uploads/2026/05/1-Sottocer-Earth-Cedar-Tegels.jpg"
+ },
+ "Sottocer|EGMONT": {
+  "page": "https://sottocer.eu/fr/egmont/",
+  "img": "https://sottocer.eu/wp-content/uploads/2019/09/Sottocer-Egmont-Header-1.jpg"
+ },
+ "Sottocer|FLOW": {
+  "page": "https://sottocer.eu/fr/flow-2/",
+  "img": "https://sottocer.eu/wp-content/uploads/2023/09/Sottocer-Flow-Header01.jpg"
+ },
+ "Revoir Paris|ATELIER": {
+  "page": "https://www.revoirparis.be/collecties/atelier-wall-glossy-62x25",
+  "img": "https://www.revoirparis.be/sites/default/files/styles/270x270/public/tegel/2023-02/Blanc%20de%20lin%206.2X25%20-%209pcs.png?itok=jCycXqWl"
+ },
+ "Revoir Paris|ATELIER LUXE": {
+  "page": "https://www.revoirparis.be/collecties/luxe-atelier-62x25",
+  "img": "https://www.revoirparis.be/sites/default/files/styles/270x270/public/tegel/2022-09/copper.png?itok=avORe4H_"
+ },
+ "Revoir Paris|BEL-AIR": {
+  "page": "https://www.revoirparis.be/collecties/bel-air-15x15-not-rectified-available-until-end-stock",
+  "img": "https://www.revoirparis.be/sites/default/files/styles/270x270/public/tegel/2021-04/ANCOLIE_0.jpg?itok=-NlJXmF3"
+ },
+ "Revoir Paris|SORBONNE *END OF SERIES": {
+  "page": "https://www.revoirparis.be/collecties/sorbonne-elysee-60x60x1-rectified-available-until-end-stock",
+  "img": "https://www.revoirparis.be/sites/default/files/styles/270x270/public/tegel/2021-08/MELANIE%20001.JPG?itok=PbQU5a3e"
+ },
+ "Cevica|ALASKA CRAQUELE": {
+  "page": "https://www.cevica.es/es/colecciones/alaska",
+  "cat": "https://www.cevica.es/es/download-file/4112",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-alaska-1.webp"
+ },
+ "Cevica|ANTIC 13X13": {
+  "page": "https://www.cevica.es/es/colecciones/antic",
+  "cat": "https://www.cevica.es/es/download-file/3836",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-antic-7-5x15-1.webp"
+ },
+ "Cevica|ANTIC 7,5X15": {
+  "page": "https://www.cevica.es/es/colecciones/antic",
+  "cat": "https://www.cevica.es/es/download-file/3836",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-antic-7-5x15-1.webp"
+ },
+ "Cevica|HAWAI": {
+  "page": "https://www.cevica.es/es/colecciones/hawaii",
+  "cat": "https://www.cevica.es/es/download-file/3834",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-hawaii-1.webp"
+ },
+ "Cevica|PROVENZA (CRAQUELE) 10X10": {
+  "page": "https://www.cevica.es/es/colecciones/provenza-craquele",
+  "cat": "https://www.cevica.es/es/download-file/3838",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-provenza-1.webp"
+ },
+ "Cevica|PROVENZA (CRAQUELE) 13X13": {
+  "page": "https://www.cevica.es/es/colecciones/provenza-craquele",
+  "cat": "https://www.cevica.es/es/download-file/3838",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-provenza-1.webp"
+ },
+ "Cevica|TRENDING COLORS 23": {
+  "page": "https://www.cevica.es/es/colecciones/trending-colors",
+  "cat": "https://www.cevica.es/es/download-file/3830",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-trending-colors-2019-1.webp"
+ },
+ "Cevica|ZELIJ 5X20": {
+  "page": "https://www.cevica.es/es/colecciones/zelij",
+  "cat": "https://www.cevica.es/es/download-file/3831",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-zelij-10x10-1.webp"
+ },
+ "Cevica|ZELIJ SPECIAL 5X20": {
+  "page": "https://www.cevica.es/es/colecciones/zelij-special",
+  "cat": "https://www.cevica.es/es/download-file/3832",
+  "img": "https://d3au5qe81x3g0y.cloudfront.net/productos/amb-zelij-special-5x20-1.webp"
+ },
+ "Agrob Buchtal|BASIS 1": {
+  "page": "https://agrob-buchtal.de/fr/series/basis-1-1",
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/03/thumb_2941/Olympia-Stadion-Berlin-2_default_1080px.webp"
+ },
+ "Agrob Buchtal|BASIS 1 PLUS": {
+  "page": "https://agrob-buchtal.de/fr/series/basis-1-1",
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/03/thumb_2941/Olympia-Stadion-Berlin-2_default_1080px.webp"
+ },
+ "Agrob Buchtal|ELADUCT": {
+  "page": "https://agrob-buchtal.de/fr/series/eladuct-keraion-ela-10-6",
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/07/thumb_6028/Eladuct_default_1080px.webp"
+ },
+ "Agrob Buchtal|KERAION ELA 10.6": {
+  "page": "https://agrob-buchtal.de/fr/series/eladuct-keraion-ela-10-6",
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/07/thumb_6028/Eladuct_default_1080px.webp"
+ },
+ "Agrob Buchtal|STREETLIFE": {
+  "page": "https://agrob-buchtal.de/fr/series/streetlife-metallic",
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/10/thumb_9762/Streetlife_Living_BF_60x120_rostgruen_HF_default_1080px.webp"
+ },
+ "Agrob Buchtal|NKERAMIK UNGL": {
+  "page": "https://agrob-buchtal.de/fr/series/ceramique-naturelle",
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/02/thumb_1891/Privat_Wohnraeme_Appartement_Bazillion_Vilnius_7_default_1080px.webp"
+ },
+ "Agrob Buchtal|CHROMA POOL": {
+  "page": "https://agrob-buchtal.de/fr/series/chroma",
+  "cat": "https://agrob-buchtal.de/upload/media/downloads/0001/11/1c9b32640e4c449baa1377d3c1ca3fb984bd533a/2025-Broschuere-Chroma-Plural-en.pdf",
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/03/thumb_2034/ChromaPlural_Schwimmbad_default_1080px.webp"
+ },
+ "Agrob Buchtal|BLINDENLEITS": {
+  "page": "https://agrob-buchtal.de/fr/series/systeme-de-bandes-d-eveil",
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/04/thumb_3097/Maximiliancenter_Bonn_1_default_1080px.webp"
+ },
+ "Agrob Buchtal|CRAFT EXTENDED": {
+  "page": "https://agrob-buchtal.de/fr/series/craft",
+  "cat": "https://agrob-buchtal.de/upload/media/downloads/0001/07/5bebe1c32aac05b28d963def093f3ae95e8b20f5/Craft_Broschuere_FR.pdf",
+  "img": "https://agrob-buchtal.de/upload/media/default/0001/03/thumb_2048/Bar_Bardem_Helsinki_4_default_1080px.webp"
+ },
+ "Sottocer|FUSION": {
+  "page": "https://sottocer.eu/fr/fusion-floor/",
+  "img": "https://sottocer.eu/wp-content/uploads/2024/09/Sottocer-Fusion-Header-Floor-Ghost.jpg"
+ },
+ "Sottocer|HARMONY": {
+  "page": "https://sottocer.eu/fr/harmony/",
+  "img": "https://sottocer.eu/wp-content/uploads/2018/09/Sottocer-harmony-olive-Slider.jpg"
+ },
+ "Sottocer|LAMORAL": {
+  "page": "https://sottocer.eu/fr/lamoral/",
+  "img": "https://sottocer.eu/wp-content/uploads/2018/09/Sottocer-lamoral-Slider.jpg"
+ },
+ "Sottocer|LUMEN": {
+  "page": "https://sottocer.eu/fr/lumen-mur/",
+  "img": "https://sottocer.eu/wp-content/uploads/2025/09/sottocer-slider-Lumen-08-Aurore-2.jpg"
+ },
+ "Sottocer|MATRIX": {
+  "page": "https://sottocer.eu/fr/matrix/",
+  "img": "https://sottocer.eu/wp-content/uploads/2019/09/Sottocer-Matrix-Header-1.jpg"
+ },
+ "Sottocer|METRO": {
+  "page": "https://sottocer.eu/fr/metro-glossy/",
+  "img": "https://sottocer.eu/wp-content/uploads/2018/04/WallTiles-Metro-White-5.jpg"
+ },
+ "Sottocer|SENSE": {
+  "page": "https://sottocer.eu/fr/sense/",
+  "img": "https://sottocer.eu/wp-content/uploads/2021/03/Sottocer-Sense-Army-Header-1.jpg"
+ },
+ "Sottocer|SHADOW": {
+  "page": "https://sottocer.eu/fr/shadow/",
+  "img": "https://sottocer.eu/wp-content/uploads/2018/09/Sottocer-shadow-silk-decor-Slider.jpg"
+ },
+ "Sottocer|URBAN": {
+  "page": "https://sottocer.eu/fr/urban/",
+  "img": "https://sottocer.eu/wp-content/uploads/2021/09/SOTTOCER-Urban-Ginger-01-2.jpg"
+ },
+ "Revoir Paris|ELYSEE *END OF SERIES": {
+  "page": "https://www.revoirparis.be/collecties/sorbonne-elysee-60x60x1-rectified-available-until-end-stock"
+ },
+ "Revoir Paris|LA ROCHE": {
+  "page": "https://www.revoirparis.be/collecties/la-roche-80x80-gros"
+ },
+ "Revoir Paris|PETIT GRIS DE PARIS": {
+  "page": "https://www.revoirparis.be/collecties/petit-gris-de-paris-15x15-not-rectified-available-until-end-stock",
+  "img": "https://www.revoirparis.be/sites/default/files/styles/270x270/public/tegel/2021-04/PGDP%20ANNA.png?itok=bk8neJyN"
+ },
+ "Revoir Paris|RE-BEL": {
+  "page": "https://www.revoirparis.be/collecties/re-bel-60x60-rectified",
+  "img": "https://www.revoirparis.be/sites/default/files/styles/270x270/public/tegel/2025-02/RE%20BEL%20CUIVRE%20%282%29.jpg?itok=ruwYUld0"
+ },
+ "Revoir Paris|SI-BEL": {
+  "page": "https://www.revoirparis.be/collecties/si-bel-15x15-60x60-cm-rectified",
+  "img": "https://www.revoirparis.be/sites/default/files/styles/270x270/public/tegel/2024-09/Alouette%2015x15_4.jpg?itok=Ktyd2X_M"
+ },
+ "Revoir Paris|STUDIO": {
+  "page": "https://www.revoirparis.be/collecties/studio-62x25",
+  "img": "https://www.revoirparis.be/sites/default/files/styles/270x270/public/tegel/2025-09/Camargue%205%20x.jpg?itok=aQv1uUyf"
  }
 }
